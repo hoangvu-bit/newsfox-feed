@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Static RSS news feed aggregator for NEWSFOX bilingual reading app.
 
-Fetches metadata and short RSS summaries only (never full article text,
-hasFullText=false), filters low-quality/media-only links, extracts clean
-cover images, balances across 5 categories, batch-translates English titles
-to Vietnamese via Google Translate GTX, and writes docs/latest_feed.json.
+Maintains a 120-article rolling pool (up to 24 per category, 5-day retention
+for cached articles) using metadata and short RSS summaries only (never full
+article text, hasFullText=false). Preserves cached Vietnamese titles so only
+newly discovered articles are sent to Google Translate GTX.
 """
 
 from __future__ import annotations
@@ -43,12 +43,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = ROOT_DIR / "docs" / "latest_feed.json"
 
 SCHEMA_VERSION = 1
-MAX_ARTICLES = 50
-MIN_VALID_ARTICLES = 10
+MAX_PER_CATEGORY = 24
+MAX_ARTICLES = 120
+MIN_VALID_ARTICLES = 15
+RETENTION_DAYS = 5
 TRANSLATE_BATCH_SIZE = 15
 REQUEST_TIMEOUT = 15
 MAX_SUMMARY_LENGTH = 340
-MAX_PER_SOURCE_IN_CATEGORY = 4
+MAX_PER_SOURCE_IN_CATEGORY = 10
 
 CATEGORIES = [
     "Technology",
@@ -615,24 +617,168 @@ def fetch_single_feed(
     return feed, articles, None
 
 
-def deduplicate_articles(raw_articles: list[Article]) -> list[Article]:
-    """Deduplicate by canonical URL and normalized title, keeping best record."""
-    by_url: dict[str, Article] = {}
-    for art in raw_articles:
-        existing = by_url.get(art.canonical_key)
+def load_existing_articles(
+    now_utc: datetime,
+) -> tuple[dict[str, Article], dict[str, str]]:
+    """Load non-expired articles (within RETENTION_DAYS) from docs/latest_feed.json,
+    keyed by normalized canonical URL to preserve existing titleVi translations.
+    Also returns a fallback canonical_key -> titleVi map for all cached items so
+    older articles still present in an RSS feed never trigger duplicate GTX calls.
+    """
+    if not OUTPUT_PATH.exists():
+        logger.info("No existing %s found; starting fresh rolling pool.", OUTPUT_PATH)
+        return {}, {}
+
+    try:
+        payload = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("Failed to read existing %s (%s); starting fresh.", OUTPUT_PATH, exc)
+        return {}, {}
+
+    raw_items = payload.get("articles")
+    if not isinstance(raw_items, list):
+        return {}, {}
+
+    cutoff = now_utc - timedelta(days=RETENTION_DAYS)
+    retained: dict[str, Article] = {}
+    cached_vi: dict[str, str] = {}
+    expired_count = 0
+
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+
+        title = str(item.get("title") or "").strip()
+        category = str(item.get("category") or "").strip()
+        if not title or category not in CATEGORIES:
+            continue
+
+        clean_url, canonical_key = normalize_url(str(item.get("url") or ""))
+        if not clean_url or not canonical_key:
+            continue
+        if is_blocked_media_link(clean_url, title):
+            continue
+
+        title_vi = str(item.get("titleVi") or "").strip()
+        if title_vi:
+            cached_vi[canonical_key] = title_vi
+
+        raw_pub = str(item.get("publishedAt") or "").strip()
+        if not raw_pub:
+            continue
+        try:
+            published_at = datetime.fromisoformat(raw_pub.replace("Z", "+00:00"))
+            if published_at.tzinfo is None:
+                published_at = published_at.replace(tzinfo=timezone.utc)
+            published_at = published_at.astimezone(timezone.utc)
+        except ValueError:
+            continue
+
+        if published_at < cutoff:
+            expired_count += 1
+            continue
+
+        raw_img = str(item.get("imageUrl") or "").strip()
+        image_url = raw_img if is_valid_image_url(raw_img) else ""
+        article_id = (
+            str(item.get("id") or "").strip()
+            or hashlib.sha256(canonical_key.encode("utf-8")).hexdigest()[:16]
+        )
+
+        art = Article(
+            id=article_id,
+            title=title,
+            title_vi=title_vi,
+            summary=str(item.get("summary") or "").strip(),
+            url=clean_url,
+            canonical_key=canonical_key,
+            image_url=image_url,
+            source=str(item.get("source") or "").strip(),
+            category=category,
+            cefr_level=str(item.get("cefrLevel") or "B1").strip(),
+            published_at=published_at,
+        )
+
+        existing = retained.get(canonical_key)
         if existing is None:
+            retained[canonical_key] = art
+        else:
+            retained[canonical_key] = _merge_duplicate(existing, art)
+
+    logger.info(
+        "Loaded %d valid cached articles from %s (within %d days; %d expired).",
+        len(retained),
+        OUTPUT_PATH.name,
+        RETENTION_DAYS,
+        expired_count,
+    )
+    return retained, cached_vi
+
+
+def _merge_duplicate(existing: Article, incoming: Article) -> Article:
+    """Merge two articles sharing the same canonical URL, preserving any
+    already-translated titleVi and preferring the better cover image.
+    """
+    if existing.title_vi and not incoming.title_vi:
+        title, title_vi = existing.title, existing.title_vi
+    elif incoming.title_vi and not existing.title_vi:
+        title, title_vi = incoming.title, incoming.title_vi
+    elif incoming.published_at > existing.published_at:
+        title = incoming.title
+        title_vi = incoming.title_vi or existing.title_vi
+    else:
+        title = existing.title
+        title_vi = existing.title_vi or incoming.title_vi
+
+    # Prefer valid cover image; keep existing valid image to avoid needless churn
+    image_url = existing.image_url or incoming.image_url
+    summary = existing.summary or incoming.summary
+    published_at = max(existing.published_at, incoming.published_at)
+
+    # Prefer metadata from the record with richer signals
+    existing_rank = (1 if existing.title_vi else 0, 1 if existing.image_url else 0, existing.published_at)
+    incoming_rank = (1 if incoming.title_vi else 0, 1 if incoming.image_url else 0, incoming.published_at)
+    base = existing if existing_rank >= incoming_rank else incoming
+
+    return Article(
+        id=base.id,
+        title=title,
+        title_vi=title_vi,
+        summary=summary,
+        url=base.url,
+        canonical_key=base.canonical_key,
+        image_url=image_url,
+        source=base.source,
+        category=base.category,
+        cefr_level=base.cefr_level,
+        published_at=published_at,
+    )
+
+
+def merge_and_deduplicate(
+    existing_by_url: dict[str, Article],
+    fresh_articles: list[Article],
+    cached_vi: dict[str, str] | None = None,
+) -> list[Article]:
+    """Merge cached valid articles with freshly fetched RSS articles.
+    Deduplicates by canonical URL (preserving titleVi and best imageUrl)
+    and then by normalized headline.
+    """
+    by_url: dict[str, Article] = dict(existing_by_url)
+    for art in fresh_articles:
+        if cached_vi and not art.title_vi and art.canonical_key in cached_vi:
+            art.title_vi = cached_vi[art.canonical_key]
+        current = by_url.get(art.canonical_key)
+        if current is None:
             by_url[art.canonical_key] = art
         else:
-            existing_score = (1 if existing.image_url else 0, existing.published_at)
-            new_score = (1 if art.image_url else 0, art.published_at)
-            if new_score > existing_score:
-                by_url[art.canonical_key] = art
+            by_url[art.canonical_key] = _merge_duplicate(current, art)
 
     seen_titles: set[str] = set()
     unique: list[Article] = []
     candidates = sorted(
         by_url.values(),
-        key=lambda a: (1 if a.image_url else 0, a.published_at),
+        key=lambda a: (1 if a.title_vi else 0, 1 if a.image_url else 0, a.published_at),
         reverse=True,
     )
     for art in candidates:
@@ -646,9 +792,9 @@ def deduplicate_articles(raw_articles: list[Article]) -> list[Article]:
 
 
 def select_balanced_articles(articles: list[Article]) -> list[Article]:
-    """Within each category prioritize cover image + recency (with source variety),
-    then round-robin across all 5 categories up to MAX_ARTICLES,
-    and finally sort by publishedAt descending.
+    """Within each category keep up to MAX_PER_CATEGORY (24) newest articles
+    prioritizing cover images (with source diversity), round-robin across
+    all 5 categories up to MAX_ARTICLES (120), then sort by publishedAt descending.
     """
     by_category: dict[str, list[Article]] = defaultdict(list)
     for art in articles:
@@ -677,7 +823,7 @@ def select_balanced_articles(articles: list[Article]) -> list[Article]:
                 (primary_no_img if within_cap else overflow_no_img).append(art)
         ordered_queues[cat] = (
             primary_img + overflow_img + primary_no_img + overflow_no_img
-        )
+        )[:MAX_PER_CATEGORY]
 
     selected: list[Article] = []
     indices = {cat: 0 for cat in CATEGORIES}
@@ -718,15 +864,35 @@ def _gtx_translate(session: requests.Session, text: str) -> str:
     return "".join(parts)
 
 
-def translate_titles_batch(articles: list[Article]) -> None:
-    """Batch-translate titles (en -> vi) in chunks of 15 via Google Translate GTX.
+def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
+    """Batch-translate ONLY untranslated titles (en -> vi) in chunks of 15 via
+    Google Translate GTX. Articles that already have titleVi are untouched.
     Fault-tolerant: leaves titleVi as '' on error without crashing.
+    Returns (cached_reused_count, newly_translated_count).
     """
+    pending = [art for art in articles if not art.title_vi.strip()]
+    reused_count = len(articles) - len(pending)
+
+    if not pending:
+        logger.info(
+            "All %d article titles already have cached titleVi; skipping Google GTX calls.",
+            len(articles),
+        )
+        return reused_count, 0
+
+    logger.info(
+        "Translating %d new titles in batches of %d (%d cached titles reused)...",
+        len(pending),
+        TRANSLATE_BATCH_SIZE,
+        reused_count,
+    )
+
+    newly_translated = 0
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
     try:
-        for start in range(0, len(articles), TRANSLATE_BATCH_SIZE):
-            batch = articles[start : start + TRANSLATE_BATCH_SIZE]
+        for start in range(0, len(pending), TRANSLATE_BATCH_SIZE):
+            batch = pending[start : start + TRANSLATE_BATCH_SIZE]
             sanitized = [re.sub(r"[\r\n]+", " ", art.title).strip() for art in batch]
             joined = "\n".join(sanitized)
 
@@ -736,6 +902,8 @@ def translate_titles_batch(articles: list[Article]) -> None:
                 if len(lines) == len(batch):
                     for art, vi in zip(batch, lines):
                         art.title_vi = vi
+                        if vi:
+                            newly_translated += 1
                 else:
                     logger.warning(
                         "Batch %d line-count mismatch (%d != %d); falling back per-item",
@@ -745,7 +913,10 @@ def translate_titles_batch(articles: list[Article]) -> None:
                     )
                     for art, src_title in zip(batch, sanitized):
                         try:
-                            art.title_vi = _gtx_translate(session, src_title).strip()
+                            vi = _gtx_translate(session, src_title).strip()
+                            art.title_vi = vi
+                            if vi:
+                                newly_translated += 1
                         except Exception as item_exc:
                             logger.warning("Single translation failed: %s", item_exc)
                             art.title_vi = ""
@@ -759,10 +930,12 @@ def translate_titles_batch(articles: list[Article]) -> None:
                 for art in batch:
                     art.title_vi = ""
 
-            if start + TRANSLATE_BATCH_SIZE < len(articles):
+            if start + TRANSLATE_BATCH_SIZE < len(pending):
                 time.sleep(0.3)
     finally:
         session.close()
+
+    return reused_count, newly_translated
 
 
 def write_feed_json(articles: list[Article], now_utc: datetime) -> bool:
@@ -809,14 +982,20 @@ def write_feed_json(articles: list[Article], now_utc: datetime) -> bool:
 
 def main() -> int:
     now_utc = datetime.now(timezone.utc).replace(microsecond=0)
+
+    # 1. Load & preserve non-expired articles (last 5 days) from existing feed
+    existing_by_url, cached_vi = load_existing_articles(now_utc)
+    existing_keys = set(existing_by_url.keys())
+
+    # 2. Fetch fresh RSS/Atom feeds (in parallel, collected in deterministic order)
     logger.info("Fetching %d RSS/Atom feeds...", len(FEEDS))
 
-    all_raw: list[Article] = []
+    all_fresh: list[Article] = []
     failed_feeds: list[tuple[FeedSource, str]] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
         futures = [executor.submit(fetch_single_feed, feed, now_utc) for feed in FEEDS]
-        for future in concurrent.futures.as_completed(futures):
+        for future in futures:
             feed, items, err = future.result()
             if err:
                 failed_feeds.append((feed, err))
@@ -830,14 +1009,15 @@ def main() -> int:
                     len(items),
                     img_count,
                 )
-                all_raw.extend(items)
+                all_fresh.extend(items)
 
-    deduped = deduplicate_articles(all_raw)
-    selected = select_balanced_articles(deduped)
+    # 3. Merge old + new and balance into rolling pool (max 24/category, max 120 total)
+    merged = merge_and_deduplicate(existing_by_url, all_fresh, cached_vi)
+    selected = select_balanced_articles(merged)
 
     if len(selected) < MIN_VALID_ARTICLES:
         logger.error(
-            "Only %d valid articles collected (minimum required: %d). "
+            "Only %d valid articles in rolling pool (minimum required: %d). "
             "Aborting without overwriting %s.",
             len(selected),
             MIN_VALID_ARTICLES,
@@ -845,23 +1025,32 @@ def main() -> int:
         )
         return 1
 
-    logger.info(
-        "Translating %d article titles in batches of %d...",
-        len(selected),
-        TRANSLATE_BATCH_SIZE,
-    )
-    translate_titles_batch(selected)
+    # 4. Translate ONLY articles missing titleVi
+    reused_vi, newly_translated_vi = translate_titles_batch(selected)
 
     changed = write_feed_json(selected, now_utc)
+    file_size_kb = OUTPUT_PATH.stat().st_size / 1024 if OUTPUT_PATH.exists() else 0.0
 
     # Summary stats
+    kept_from_old = sum(1 for a in selected if a.canonical_key in existing_keys)
+    newly_added = len(selected) - kept_from_old
     cat_counts = Counter(a.category for a in selected)
     cefr_counts = Counter(a.cefr_level for a in selected)
     with_images = sum(1 for a in selected if a.image_url)
     with_vi = sum(1 for a in selected if a.title_vi)
 
-    logger.info("=== FEED SUMMARY ===")
+    logger.info("=== ROLLING POOL FEED SUMMARY ===")
     logger.info("Total articles: %d (file updated: %s)", len(selected), changed)
+    logger.info(
+        "Pool composition: %d retained from existing file, %d newly added",
+        kept_from_old,
+        newly_added,
+    )
+    logger.info(
+        "Translation stats: %d reused from cache, %d newly translated via GTX",
+        reused_vi,
+        newly_translated_vi,
+    )
     logger.info(
         "By category: %s",
         ", ".join(f"{c}={cat_counts.get(c, 0)}" for c in CATEGORIES),
@@ -882,6 +1071,7 @@ def main() -> int:
         len(selected),
         100.0 * with_vi / len(selected),
     )
+    logger.info("Output file size: %.2f KB (%s)", file_size_kb, OUTPUT_PATH)
     if failed_feeds:
         logger.warning(
             "Failed feeds (%d): %s",
