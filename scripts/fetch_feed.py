@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Static RSS news feed aggregator for NEWSFOX bilingual reading app.
 
-Maintains a 120-article rolling pool (up to 24 per category, 5-day retention
-for cached articles) using metadata and short RSS summaries only (never full
-article text, hasFullText=false). Preserves cached Vietnamese titles so only
-newly discovered articles are sent to Google Translate GTX.
+Reads whitelisted official sources from scripts/approved_sources.json,
+maintains a 200-article rolling pool (up to 40 per category, 3-day retention
+for cached articles) prioritizing articles published today in Vietnam time
+(UTC+7), using metadata and short RSS summaries only (hasFullText=false).
+Reuses cached Vietnamese titles so only newly discovered articles are sent
+to Google Translate GTX (batches of 15 with 0.6s delay).
 """
 
 from __future__ import annotations
@@ -40,17 +42,21 @@ logging.basicConfig(
 logger = logging.getLogger("newsfox.fetch_feed")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+APPROVED_SOURCES_PATH = ROOT_DIR / "scripts" / "approved_sources.json"
 OUTPUT_PATH = ROOT_DIR / "docs" / "latest_feed.json"
 
 SCHEMA_VERSION = 1
-MAX_PER_CATEGORY = 24
-MAX_ARTICLES = 120
-MIN_VALID_ARTICLES = 15
-RETENTION_DAYS = 5
+MAX_PER_CATEGORY = 40
+MAX_ARTICLES = 200
+MAX_ITEMS_PER_FEED = 15
+RETENTION_DAYS = 3
+MIN_VALID_ARTICLES = 30
 TRANSLATE_BATCH_SIZE = 15
+TRANSLATE_BATCH_DELAY = 0.6
 REQUEST_TIMEOUT = 15
 MAX_SUMMARY_LENGTH = 340
-MAX_PER_SOURCE_IN_CATEGORY = 10
+
+VN_TZ = timezone(timedelta(hours=7))
 
 CATEGORIES = [
     "Technology",
@@ -70,113 +76,11 @@ USER_AGENT = (
 class FeedSource:
     name: str
     url: str
+    domain: str
     category: str
     cefr_level: str
+    source_tier: str = "official"
 
-
-FEEDS: list[FeedSource] = [
-    # Technology
-    FeedSource(
-        name="TechCrunch",
-        url="https://techcrunch.com/feed/",
-        category="Technology",
-        cefr_level="B2",
-    ),
-    FeedSource(
-        name="BBC Technology",
-        url="https://feeds.bbci.co.uk/news/technology/rss.xml",
-        category="Technology",
-        cefr_level="B1",
-    ),
-    FeedSource(
-        name="NPR Technology",
-        url="https://feeds.npr.org/1019/rss.xml",
-        category="Technology",
-        cefr_level="B2",
-    ),
-    # Science
-    FeedSource(
-        name="BBC Science",
-        url="https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-        category="Science",
-        cefr_level="B1",
-    ),
-    FeedSource(
-        name="NPR Science",
-        url="https://feeds.npr.org/1007/rss.xml",
-        category="Science",
-        cefr_level="B2",
-    ),
-    FeedSource(
-        name="The Conversation",
-        url="https://theconversation.com/global/articles.atom",
-        category="Science",
-        cefr_level="C1",
-    ),
-    # World
-    FeedSource(
-        name="BBC World",
-        url="https://feeds.bbci.co.uk/news/world/rss.xml",
-        category="World",
-        cefr_level="B1",
-    ),
-    FeedSource(
-        name="NPR World",
-        url="https://feeds.npr.org/1004/rss.xml",
-        category="World",
-        cefr_level="B2",
-    ),
-    FeedSource(
-        name="VnExpress International",
-        url="https://e.vnexpress.net/rss/news.rss",
-        category="World",
-        cefr_level="B1",
-    ),
-    FeedSource(
-        name="BBC Newsround",
-        url="https://feeds.bbci.co.uk/newsround/rss.xml",
-        category="World",
-        cefr_level="A2",
-    ),
-    # Business
-    FeedSource(
-        name="BBC Business",
-        url="https://feeds.bbci.co.uk/news/business/rss.xml",
-        category="Business",
-        cefr_level="B2",
-    ),
-    FeedSource(
-        name="NPR Business",
-        url="https://feeds.npr.org/1006/rss.xml",
-        category="Business",
-        cefr_level="B2",
-    ),
-    FeedSource(
-        name="The Guardian Business",
-        url="https://www.theguardian.com/uk/business/rss",
-        category="Business",
-        cefr_level="C1",
-    ),
-    # Lifestyle
-    FeedSource(
-        name="VnExpress International",
-        url="https://e.vnexpress.net/rss/life.rss",
-        category="Lifestyle",
-        cefr_level="A2",
-    ),
-    FeedSource(
-        name="The Guardian Life & Style",
-        url="https://www.theguardian.com/lifeandstyle/rss",
-        category="Lifestyle",
-        cefr_level="B2",
-    ),
-    FeedSource(
-        name="NPR Health & Life",
-        url="https://feeds.npr.org/1128/rss.xml",
-        category="Lifestyle",
-        cefr_level="B1",
-    ),
-]
 
 BLOCKED_HOSTS = {
     "youtube.com",
@@ -272,6 +176,7 @@ class Article:
     canonical_key: str
     image_url: str
     source: str
+    source_tier: str
     category: str
     cefr_level: str
     published_at: datetime
@@ -285,6 +190,7 @@ class Article:
             "url": self.url,
             "imageUrl": self.image_url,
             "source": self.source,
+            "sourceTier": self.source_tier,
             "category": self.category,
             "cefrLevel": self.cefr_level,
             "originalLanguage": "en",
@@ -293,6 +199,77 @@ class Article:
             ),
             "hasFullText": False,
         }
+
+
+def load_approved_sources() -> list[FeedSource]:
+    """Load verified official RSS feeds from scripts/approved_sources.json."""
+    if not APPROVED_SOURCES_PATH.exists():
+        raise FileNotFoundError(
+            f"Approved sources file not found: {APPROVED_SOURCES_PATH}. "
+            "Run scripts/verify_sources.py first."
+        )
+
+    raw = json.loads(APPROVED_SOURCES_PATH.read_text(encoding="utf-8"))
+    items = raw.get("sources") if isinstance(raw, dict) else raw
+    if not isinstance(items, list):
+        raise ValueError(f"Invalid JSON format in {APPROVED_SOURCES_PATH}")
+
+    feeds: list[FeedSource] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").strip()
+        source = str(item.get("source") or "").strip()
+        domain = str(item.get("domain") or "").strip().lower()
+        category = str(item.get("category") or "").strip()
+        cefr = str(item.get("cefr") or "B1").strip()
+        source_tier = str(item.get("sourceTier") or "official").strip()
+        if not (url and source and domain and category in CATEGORIES):
+            continue
+        feeds.append(
+            FeedSource(
+                name=source,
+                url=url,
+                domain=domain,
+                category=category,
+                cefr_level=cefr,
+                source_tier=source_tier,
+            )
+        )
+
+    if not feeds:
+        raise ValueError(f"No valid approved sources found in {APPROVED_SOURCES_PATH}")
+    return feeds
+
+
+def extract_host(url: str) -> str:
+    host = urlsplit(url).netloc.lower().strip()
+    if ":" in host:
+        host = host.split(":", 1)[0]
+    for prefix in ("www.", "m.", "amp."):
+        if host.startswith(prefix):
+            host = host[len(prefix) :]
+    return host
+
+
+def matches_domain(url: str, approved_domain: str) -> bool:
+    """Return True if url's host matches approved_domain (or subdomain of it)."""
+    host = extract_host(url)
+    dom = approved_domain.lower().strip()
+    if not host or not dom:
+        return False
+    if host == dom or host.endswith(f".{dom}"):
+        return True
+    # BBC feeds occasionally mix bbc.co.uk and bbc.com
+    if dom == "bbc.co.uk" and (host == "bbc.com" or host.endswith(".bbc.com")):
+        return True
+    if dom == "bbc.com" and (host == "bbc.co.uk" or host.endswith(".bbc.co.uk")):
+        return True
+    return False
+
+
+def matches_any_approved_domain(url: str, approved_domains: set[str]) -> bool:
+    return any(matches_domain(url, dom) for dom in approved_domains)
 
 
 def make_http_session() -> requests.Session:
@@ -337,7 +314,11 @@ def normalize_url(raw_url: str) -> tuple[str, str]:
     dedup_host = netloc.removeprefix("www.")
     dedup_path = path.rstrip("/") or "/"
     dedup_query = urlencode(sorted(filtered_query), doseq=True)
-    canonical_key = f"{dedup_host}{dedup_path}?{dedup_query}" if dedup_query else f"{dedup_host}{dedup_path}"
+    canonical_key = (
+        f"{dedup_host}{dedup_path}?{dedup_query}"
+        if dedup_query
+        else f"{dedup_host}{dedup_path}"
+    )
 
     return clean_url, canonical_key
 
@@ -488,10 +469,13 @@ def extract_image_url(entry: dict[str, Any], article_url: str) -> str:
 def clean_text(raw_html: str) -> str:
     if not raw_html:
         return ""
-    soup = BeautifulSoup(raw_html, "html.parser")
-    for tag in soup(["script", "style", "figcaption"]):
-        tag.decompose()
-    text = soup.get_text(" ", strip=True)
+    if "<" in raw_html and ">" in raw_html:
+        soup = BeautifulSoup(raw_html, "html.parser")
+        for tag in soup(["script", "style", "figcaption"]):
+            tag.decompose()
+        text = soup.get_text(" ", strip=True)
+    else:
+        text = raw_html
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
@@ -557,7 +541,9 @@ def fetch_single_feed(
     feed: FeedSource,
     now_utc: datetime,
 ) -> tuple[FeedSource, list[Article], str | None]:
-    """Download and parse one RSS/Atom source, returning (feed, articles, error)."""
+    """Download and parse one approved RSS/Atom source, enforcing domain whitelist
+    and taking up to MAX_ITEMS_PER_FEED (15) newest valid articles.
+    """
     session = make_http_session()
     try:
         resp = session.get(feed.url, timeout=REQUEST_TIMEOUT)
@@ -590,6 +576,10 @@ def fetch_single_feed(
         if not clean_url or not canonical_key:
             continue
 
+        # Enforce approved domain whitelist
+        if not matches_domain(clean_url, feed.domain):
+            continue
+
         if is_blocked_media_link(clean_url, raw_title):
             continue
 
@@ -608,22 +598,25 @@ def fetch_single_feed(
                 canonical_key=canonical_key,
                 image_url=image_url,
                 source=feed.name,
+                source_tier=feed.source_tier,
                 category=feed.category,
                 cefr_level=feed.cefr_level,
                 published_at=published_at,
             )
         )
 
-    return feed, articles, None
+    articles.sort(key=lambda a: a.published_at, reverse=True)
+    return feed, articles[:MAX_ITEMS_PER_FEED], None
 
 
 def load_existing_articles(
     now_utc: datetime,
+    approved_domains: set[str],
 ) -> tuple[dict[str, Article], dict[str, str]]:
-    """Load non-expired articles (within RETENTION_DAYS) from docs/latest_feed.json,
-    keyed by normalized canonical URL to preserve existing titleVi translations.
-    Also returns a fallback canonical_key -> titleVi map for all cached items so
-    older articles still present in an RSS feed never trigger duplicate GTX calls.
+    """Load non-expired whitelisted articles (within RETENTION_DAYS = 3 days)
+    from docs/latest_feed.json, keyed by canonical URL to preserve titleVi.
+    Also returns a canonical_key -> titleVi map for all cached entries so
+    existing translations are reused 100% without redundant GTX calls.
     """
     if not OUTPUT_PATH.exists():
         logger.info("No existing %s found; starting fresh rolling pool.", OUTPUT_PATH)
@@ -643,6 +636,7 @@ def load_existing_articles(
     retained: dict[str, Article] = {}
     cached_vi: dict[str, str] = {}
     expired_count = 0
+    unapproved_count = 0
 
     for item in raw_items:
         if not isinstance(item, dict):
@@ -662,6 +656,10 @@ def load_existing_articles(
         title_vi = str(item.get("titleVi") or "").strip()
         if title_vi:
             cached_vi[canonical_key] = title_vi
+
+        if not matches_any_approved_domain(clean_url, approved_domains):
+            unapproved_count += 1
+            continue
 
         raw_pub = str(item.get("publishedAt") or "").strip()
         if not raw_pub:
@@ -694,6 +692,7 @@ def load_existing_articles(
             canonical_key=canonical_key,
             image_url=image_url,
             source=str(item.get("source") or "").strip(),
+            source_tier=str(item.get("sourceTier") or "official").strip(),
             category=category,
             cefr_level=str(item.get("cefrLevel") or "B1").strip(),
             published_at=published_at,
@@ -706,11 +705,12 @@ def load_existing_articles(
             retained[canonical_key] = _merge_duplicate(existing, art)
 
     logger.info(
-        "Loaded %d valid cached articles from %s (within %d days; %d expired).",
+        "Loaded %d valid cached articles from %s (within %d days; %d expired, %d dropped unapproved domain).",
         len(retained),
         OUTPUT_PATH.name,
         RETENTION_DAYS,
         expired_count,
+        unapproved_count,
     )
     return retained, cached_vi
 
@@ -730,12 +730,10 @@ def _merge_duplicate(existing: Article, incoming: Article) -> Article:
         title = existing.title
         title_vi = existing.title_vi or incoming.title_vi
 
-    # Prefer valid cover image; keep existing valid image to avoid needless churn
     image_url = existing.image_url or incoming.image_url
     summary = existing.summary or incoming.summary
     published_at = max(existing.published_at, incoming.published_at)
 
-    # Prefer metadata from the record with richer signals
     existing_rank = (1 if existing.title_vi else 0, 1 if existing.image_url else 0, existing.published_at)
     incoming_rank = (1 if incoming.title_vi else 0, 1 if incoming.image_url else 0, incoming.published_at)
     base = existing if existing_rank >= incoming_rank else incoming
@@ -749,6 +747,7 @@ def _merge_duplicate(existing: Article, incoming: Article) -> Article:
         canonical_key=base.canonical_key,
         image_url=image_url,
         source=base.source,
+        source_tier="official",
         category=base.category,
         cefr_level=base.cefr_level,
         published_at=published_at,
@@ -791,11 +790,25 @@ def merge_and_deduplicate(
     return unique
 
 
-def select_balanced_articles(articles: list[Article]) -> list[Article]:
-    """Within each category keep up to MAX_PER_CATEGORY (24) newest articles
-    prioritizing cover images (with source diversity), round-robin across
-    all 5 categories up to MAX_ARTICLES (120), then sort by publishedAt descending.
+def is_published_today_vn(dt: datetime, now_utc: datetime) -> bool:
+    return dt.astimezone(VN_TZ).date() == now_utc.astimezone(VN_TZ).date()
+
+
+def select_balanced_articles(
+    articles: list[Article],
+    now_utc: datetime,
+) -> list[Article]:
+    """Balance across 5 categories: up to MAX_PER_CATEGORY (40) per category,
+    total up to MAX_ARTICLES (200).
+    Within each category prioritize:
+      1) Articles published TODAY in Vietnam time (UTC+7)
+      2) Articles with clean cover images
+      3) Newest publishedAt descending
+    Round-robin across all 5 categories, then sort final pool by publishedAt descending
+    (keeping today's UTC+7 articles naturally at the very top).
     """
+    today_vn = now_utc.astimezone(VN_TZ).date()
+
     by_category: dict[str, list[Article]] = defaultdict(list)
     for art in articles:
         if art.category in CATEGORIES:
@@ -805,25 +818,14 @@ def select_balanced_articles(articles: list[Article]) -> list[Article]:
     for cat in CATEGORIES:
         cat_items = sorted(
             by_category.get(cat, []),
-            key=lambda a: (1 if a.image_url else 0, a.published_at),
+            key=lambda a: (
+                1 if a.published_at.astimezone(VN_TZ).date() == today_vn else 0,
+                1 if a.image_url else 0,
+                a.published_at,
+            ),
             reverse=True,
         )
-        primary_img: list[Article] = []
-        overflow_img: list[Article] = []
-        primary_no_img: list[Article] = []
-        overflow_no_img: list[Article] = []
-        source_counts: Counter[str] = Counter()
-        for art in cat_items:
-            within_cap = source_counts[art.source] < MAX_PER_SOURCE_IN_CATEGORY
-            if within_cap:
-                source_counts[art.source] += 1
-            if art.image_url:
-                (primary_img if within_cap else overflow_img).append(art)
-            else:
-                (primary_no_img if within_cap else overflow_no_img).append(art)
-        ordered_queues[cat] = (
-            primary_img + overflow_img + primary_no_img + overflow_no_img
-        )[:MAX_PER_CATEGORY]
+        ordered_queues[cat] = cat_items[:MAX_PER_CATEGORY]
 
     selected: list[Article] = []
     indices = {cat: 0 for cat in CATEGORIES}
@@ -841,7 +843,14 @@ def select_balanced_articles(articles: list[Article]) -> list[Article]:
         if not progressed:
             break
 
-    selected.sort(key=lambda a: a.published_at, reverse=True)
+    selected.sort(
+        key=lambda a: (
+            1 if a.published_at.astimezone(VN_TZ).date() == today_vn else 0,
+            a.published_at,
+            1 if a.image_url else 0,
+        ),
+        reverse=True,
+    )
     return selected
 
 
@@ -866,7 +875,8 @@ def _gtx_translate(session: requests.Session, text: str) -> str:
 
 def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
     """Batch-translate ONLY untranslated titles (en -> vi) in chunks of 15 via
-    Google Translate GTX. Articles that already have titleVi are untouched.
+    Google Translate GTX with 0.6s delay between batches to avoid HTTP 429.
+    Articles that already have titleVi are untouched.
     Fault-tolerant: leaves titleVi as '' on error without crashing.
     Returns (cached_reused_count, newly_translated_count).
     """
@@ -881,9 +891,10 @@ def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
         return reused_count, 0
 
     logger.info(
-        "Translating %d new titles in batches of %d (%d cached titles reused)...",
+        "Translating %d new titles in batches of %d (%.1fs delay; %d cached titles reused)...",
         len(pending),
         TRANSLATE_BATCH_SIZE,
+        TRANSLATE_BATCH_DELAY,
         reused_count,
     )
 
@@ -920,7 +931,7 @@ def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
                         except Exception as item_exc:
                             logger.warning("Single translation failed: %s", item_exc)
                             art.title_vi = ""
-                        time.sleep(0.15)
+                        time.sleep(0.2)
             except Exception as exc:
                 logger.warning(
                     "Batch %d translation failed (keeping empty titleVi): %s",
@@ -931,7 +942,7 @@ def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
                     art.title_vi = ""
 
             if start + TRANSLATE_BATCH_SIZE < len(pending):
-                time.sleep(0.3)
+                time.sleep(TRANSLATE_BATCH_DELAY)
     finally:
         session.close()
 
@@ -982,38 +993,57 @@ def write_feed_json(articles: list[Article], now_utc: datetime) -> bool:
 
 def main() -> int:
     now_utc = datetime.now(timezone.utc).replace(microsecond=0)
+    today_vn = now_utc.astimezone(VN_TZ).date()
+    yesterday_vn = today_vn - timedelta(days=1)
 
-    # 1. Load & preserve non-expired articles (last 5 days) from existing feed
-    existing_by_url, cached_vi = load_existing_articles(now_utc)
+    # 1. Load whitelisted official sources
+    try:
+        feeds = load_approved_sources()
+    except (OSError, ValueError) as exc:
+        logger.error("Cannot load approved sources: %s", exc)
+        return 1
+
+    approved_domains = {f.domain for f in feeds}
+    logger.info(
+        "Loaded %d approved official sources across %d domains from %s.",
+        len(feeds),
+        len(approved_domains),
+        APPROVED_SOURCES_PATH.name,
+    )
+
+    # 2. Load & preserve non-expired whitelisted articles (last 3 days)
+    existing_by_url, cached_vi = load_existing_articles(now_utc, approved_domains)
     existing_keys = set(existing_by_url.keys())
 
-    # 2. Fetch fresh RSS/Atom feeds (in parallel, collected in deterministic order)
-    logger.info("Fetching %d RSS/Atom feeds...", len(FEEDS))
+    # 3. Fetch fresh RSS/Atom feeds (up to 15 newest articles per channel)
+    logger.info("Fetching %d approved RSS/Atom feeds (up to %d items/feed)...", len(feeds), MAX_ITEMS_PER_FEED)
 
     all_fresh: list[Article] = []
     failed_feeds: list[tuple[FeedSource, str]] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
-        futures = [executor.submit(fetch_single_feed, feed, now_utc) for feed in FEEDS]
+        futures = [executor.submit(fetch_single_feed, feed, now_utc) for feed in feeds]
         for future in futures:
             feed, items, err = future.result()
             if err:
                 failed_feeds.append((feed, err))
-                logger.warning("FAIL  %-26s (%-10s) -> %s", feed.name, feed.category, err)
+                logger.warning("FAIL  %-27s (%-10s) -> %s", feed.name, feed.category, err)
             else:
                 img_count = sum(1 for a in items if a.image_url)
+                today_cnt = sum(1 for a in items if a.published_at.astimezone(VN_TZ).date() == today_vn)
                 logger.info(
-                    "OK    %-26s (%-10s) -> %2d valid articles (%2d with image)",
+                    "OK    %-27s (%-10s) -> %2d items (%2d today VN, %2d img)",
                     feed.name,
                     feed.category,
                     len(items),
+                    today_cnt,
                     img_count,
                 )
                 all_fresh.extend(items)
 
-    # 3. Merge old + new and balance into rolling pool (max 24/category, max 120 total)
+    # 4. Merge old + new and build balanced 200-article rolling pool (today UTC+7 first)
     merged = merge_and_deduplicate(existing_by_url, all_fresh, cached_vi)
-    selected = select_balanced_articles(merged)
+    selected = select_balanced_articles(merged, now_utc)
 
     if len(selected) < MIN_VALID_ARTICLES:
         logger.error(
@@ -1025,7 +1055,7 @@ def main() -> int:
         )
         return 1
 
-    # 4. Translate ONLY articles missing titleVi
+    # 5. Translate ONLY articles missing titleVi (15/batch, 0.6s delay)
     reused_vi, newly_translated_vi = translate_titles_batch(selected)
 
     changed = write_feed_json(selected, now_utc)
@@ -1034,13 +1064,26 @@ def main() -> int:
     # Summary stats
     kept_from_old = sum(1 for a in selected if a.canonical_key in existing_keys)
     newly_added = len(selected) - kept_from_old
+    today_count = sum(1 for a in selected if a.published_at.astimezone(VN_TZ).date() == today_vn)
+    yesterday_count = sum(1 for a in selected if a.published_at.astimezone(VN_TZ).date() == yesterday_vn)
+    older_count = len(selected) - today_count - yesterday_count
     cat_counts = Counter(a.category for a in selected)
+    cat_today_counts = Counter(
+        a.category for a in selected if a.published_at.astimezone(VN_TZ).date() == today_vn
+    )
     cefr_counts = Counter(a.cefr_level for a in selected)
     with_images = sum(1 for a in selected if a.image_url)
     with_vi = sum(1 for a in selected if a.title_vi)
 
-    logger.info("=== ROLLING POOL FEED SUMMARY ===")
+    logger.info("=== 200-ARTICLE ROLLING POOL SUMMARY ===")
     logger.info("Total articles: %d (file updated: %s)", len(selected), changed)
+    logger.info(
+        "Vietnam date (%s UTC+7): today=%d, yesterday=%d, older=%d",
+        today_vn.isoformat(),
+        today_count,
+        yesterday_count,
+        older_count,
+    )
     logger.info(
         "Pool composition: %d retained from existing file, %d newly added",
         kept_from_old,
@@ -1053,7 +1096,10 @@ def main() -> int:
     )
     logger.info(
         "By category: %s",
-        ", ".join(f"{c}={cat_counts.get(c, 0)}" for c in CATEGORIES),
+        ", ".join(
+            f"{c}={cat_counts.get(c, 0)} (today:{cat_today_counts.get(c, 0)})"
+            for c in CATEGORIES
+        ),
     )
     logger.info(
         "By CEFR: %s",

@@ -76,7 +76,7 @@ BROWSER_HEADERS = {
 }
 
 RSS_HEADERS = {
-    "User-Agent": BROWSER_HEADERS["User-Agent"],
+    "User-Agent": "Mozilla/5.0 (compatible; NEWSFOX-FeedBot/1.0; +https://github.com/newsfox-feed)",
     "Accept": (
         "application/rss+xml, application/atom+xml, "
         "application/xml, text/xml;q=0.9, */*;q=0.8"
@@ -94,50 +94,60 @@ class CandidateFeed:
 
 
 CANDIDATE_FEEDS: list[CandidateFeed] = [
-    # --- Technology (7) ---
+    # --- Technology (10) ---
     CandidateFeed("NPR Technology", "https://feeds.npr.org/1019/rss.xml", "Technology", "B1"),
+    CandidateFeed("Global News Tech", "https://globalnews.ca/tech/feed/", "Technology", "B1"),
     CandidateFeed("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", "Technology", "B2"),
-    CandidateFeed("The Guardian Tech", "https://www.theguardian.com/uk/technology/rss", "Technology", "B2"),
     CandidateFeed("CBC Technology", "https://www.cbc.ca/webfeed/rss/rss-technology", "Technology", "B2"),
+    CandidateFeed("ZDNet", "https://www.zdnet.com/news/rss.xml", "Technology", "B2"),
+    CandidateFeed("TechRadar", "https://www.techradar.com/rss", "Technology", "B2"),
+    CandidateFeed("The Guardian Tech", "https://www.theguardian.com/uk/technology/rss", "Technology", "B2"),
     CandidateFeed("TechCrunch", "https://techcrunch.com/feed/", "Technology", "B2"),
     CandidateFeed("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab", "Technology", "C1"),
-    CandidateFeed("PBS NewsHour Science & Tech", "https://www.pbs.org/newshour/feeds/rss/science", "Technology", "B2"),
-    # --- Science (7) ---
+    CandidateFeed("MIT News AI & Tech", "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml", "Technology", "C1"),
+    CandidateFeed("IEEE Spectrum", "https://spectrum.ieee.org/feeds/feed.rss", "Technology", "C1"),
+    # --- Science (9) ---
     CandidateFeed("NPR Science", "https://feeds.npr.org/1007/rss.xml", "Science", "B1"),
     CandidateFeed("BBC Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", "Science", "B2"),
+    CandidateFeed("Space.com", "https://www.space.com/feeds/all", "Science", "B2"),
+    CandidateFeed("Live Science", "https://www.livescience.com/feeds/all", "Science", "B2"),
     CandidateFeed("The Guardian Science", "https://www.theguardian.com/science/rss", "Science", "B2"),
     CandidateFeed("The Conversation", "https://theconversation.com/global/articles.atom", "Science", "C1"),
+    CandidateFeed("NASA News", "https://www.nasa.gov/news-release/feed/", "Science", "C1"),
     CandidateFeed("ScienceDaily", "https://www.sciencedaily.com/rss/top/science.xml", "Science", "C1"),
     CandidateFeed("Phys.org", "https://phys.org/rss-feed/", "Science", "C1"),
-    CandidateFeed("NASA News", "https://www.nasa.gov/news-release/feed/", "Science", "C1"),
-    # --- World (12) ---
+    # --- World (13) ---
     CandidateFeed("VOA Learning English", "https://learningenglish.voanews.com/api/zkm-ql-vomx-tpej-rqi", "World", "A2"),
-    CandidateFeed("BBC Newsround", "https://feeds.bbci.co.uk/newsround/rss.xml", "World", "A2"),
     CandidateFeed("VnExpress International", "https://e.vnexpress.net/rss/news.rss", "World", "B1"),
+    CandidateFeed("CNA World", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", "World", "B1"),
     CandidateFeed("NHK World-Japan", "https://www3.nhk.or.jp/nhkworld/en/news/rss/", "World", "B1"),
     CandidateFeed("NPR World", "https://feeds.npr.org/1004/rss.xml", "World", "B1"),
     CandidateFeed("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "World", "B2"),
-    CandidateFeed("The Guardian World", "https://www.theguardian.com/world/rss", "World", "B2"),
     CandidateFeed("ABC News Australia", "https://www.abc.net.au/news/feed/2942460/rss.xml", "World", "B2"),
+    CandidateFeed("CBC World", "https://www.cbc.ca/webfeed/rss/rss-world", "World", "B2"),
+    CandidateFeed("The Guardian World", "https://www.theguardian.com/world/rss", "World", "B2"),
     CandidateFeed("DW (Deutsche Welle)", "https://rss.dw.com/xml/rss-en-world", "World", "B2"),
     CandidateFeed("France 24", "https://www.france24.com/en/rss", "World", "B2"),
-    CandidateFeed("CBC World", "https://www.cbc.ca/webfeed/rss/rss-world", "World", "B2"),
     CandidateFeed("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "World", "B2"),
     CandidateFeed("PBS NewsHour World", "https://www.pbs.org/newshour/feeds/rss/world", "World", "B2"),
-    # --- Business (6) ---
+    # --- Business (8) ---
     CandidateFeed("VnExpress Business", "https://e.vnexpress.net/rss/business.rss", "Business", "B1"),
+    CandidateFeed("CNA Business", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936", "Business", "B1"),
     CandidateFeed("NPR Business", "https://feeds.npr.org/1006/rss.xml", "Business", "B1"),
     CandidateFeed("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "Business", "B2"),
-    CandidateFeed("The Guardian Business", "https://www.theguardian.com/uk/business/rss", "Business", "B2"),
+    CandidateFeed("ABC News Australia Business", "https://www.abc.net.au/news/feed/51892/rss.xml", "Business", "B2"),
     CandidateFeed("CBC Business", "https://www.cbc.ca/webfeed/rss/rss-business", "Business", "B2"),
+    CandidateFeed("The Guardian Business", "https://www.theguardian.com/uk/business/rss", "Business", "B2"),
     CandidateFeed("PBS NewsHour Economy", "https://www.pbs.org/newshour/feeds/rss/economy", "Business", "B2"),
-    # --- Lifestyle (6) ---
+    # --- Lifestyle (8) ---
     CandidateFeed("VnExpress Life", "https://e.vnexpress.net/rss/life.rss", "Lifestyle", "A2"),
+    CandidateFeed("VnExpress Travel", "https://e.vnexpress.net/rss/travel.rss", "Lifestyle", "A2"),
+    CandidateFeed("Global News Lifestyle", "https://globalnews.ca/lifestyle/feed/", "Lifestyle", "A2"),
     CandidateFeed("NPR Health & Life", "https://feeds.npr.org/1128/rss.xml", "Lifestyle", "B1"),
-    CandidateFeed("The Guardian Life & Style", "https://www.theguardian.com/lifeandstyle/rss", "Lifestyle", "B2"),
-    CandidateFeed("BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", "Lifestyle", "B2"),
+    CandidateFeed("Global News Health", "https://globalnews.ca/health/feed/", "Lifestyle", "B1"),
     CandidateFeed("CBC Health", "https://www.cbc.ca/webfeed/rss/rss-health", "Lifestyle", "B2"),
-    CandidateFeed("PBS NewsHour Health", "https://www.pbs.org/newshour/feeds/rss/health", "Lifestyle", "B2"),
+    CandidateFeed("BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", "Lifestyle", "B2"),
+    CandidateFeed("The Guardian Life & Style", "https://www.theguardian.com/lifeandstyle/rss", "Lifestyle", "B2"),
 ]
 
 BLOCKED_HOSTS = {
@@ -357,6 +367,9 @@ def extract_domain(url: str) -> str:
     for prefix in ("www.", "m.", "amp.", "feeds."):
         if host.startswith(prefix):
             host = host[len(prefix) :]
+    # Normalize multi-subdomain institutional hosts so all sibling articles match
+    if host.endswith(".nasa.gov"):
+        return "nasa.gov"
     return host
 
 
@@ -432,13 +445,25 @@ def _extract_dom_paragraphs(soup: BeautifulSoup) -> str:
 
 
 def probe_article_fulltext(session: requests.Session, url: str) -> tuple[int, str | None]:
-    """Fetch article HTML and return (extracted_text_length, error_reason)."""
-    try:
-        resp = session.get(url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT, allow_redirects=True)
-    except requests.Timeout:
-        return 0, "timeout"
-    except requests.RequestException as exc:
-        return 0, f"http_err({type(exc).__name__})"
+    """Fetch article HTML (with 1 retry on timeout) and return (extracted_text_length, error_reason)."""
+    resp: requests.Response | None = None
+    last_err = ""
+    for attempt in range(2):
+        try:
+            resp = session.get(
+                url,
+                headers=BROWSER_HEADERS,
+                timeout=REQUEST_TIMEOUT,
+                allow_redirects=True,
+            )
+            break
+        except requests.Timeout:
+            last_err = "timeout"
+        except requests.RequestException as exc:
+            return 0, f"http_err({type(exc).__name__})"
+
+    if resp is None:
+        return 0, last_err or "timeout"
 
     if resp.status_code in (401, 403):
         return 0, f"HTTP {resp.status_code}"
@@ -589,7 +614,7 @@ def main() -> int:
     logger.info("Verifying %d official RSS candidate sources...", len(CANDIDATE_FEEDS))
 
     results: list[VerificationResult] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
         futures = [executor.submit(verify_candidate, cand, now_utc) for cand in CANDIDATE_FEEDS]
         for future in futures:
             results.append(future.result())
