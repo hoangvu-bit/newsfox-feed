@@ -27,9 +27,17 @@
     "reason": "too_long: 11793 words > 4500",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "abc.net.au/news/2026-12-18/cricket-australia-new-zealand-second-test-adelaide-oval-day-two/107514876": {
+    "reason": "too_short: 47 words < 220",
+    "rejectedAt": "2026-12-19T19:37:16Z"
+  },
   "abc.net.au/news/2026-12-18/property-group-seeks-buyer-for-david-jones-rundle-mall-store/107518724": {
     "reason": "too_short: 69 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "abc.net.au/news/2026-12-18/rory-mcilory-almost-hits-hole-in-one-with-putter-donald-trump/107514956": {
+    "reason": "too_short: 41 words < 220",
+    "rejectedAt": "2026-12-19T19:37:16Z"
   },
   "abc.net.au/news/2026-12-19/australia-sri-lanka-odi-rained-out-medical-emergency/107519542": {
     "reason": "too_short: 74 words < 220",
@@ -259,6 +267,10 @@
     "reason": "too_short: 211 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "channelnewsasia.com/world/italy-lampedusa-shipwreck-migrants-death-toll-19-6727236": {
+    "reason": "too_short: 210 words < 220",
+    "rejectedAt": "2026-12-19T19:37:16Z"
+  },
   "e.vnexpress.net/infographics/business/hcmc-pushes-for-investment-in-six-industrial-parks-worth-over-2b-5157351.html": {
     "reason": "too_short: 36 words < 220",
     "rejectedAt": "2026-12-19T08:40:18Z"
@@ -418,6 +430,10 @@
   "livescience.com/space/black-holes/nasa-telescope-discovers-a-record-breaking-pair-of-black-holes-in-the-early-universe": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
     "rejectedAt": "2026-12-19T08:40:18Z"
+  },
+  "livescience.com/space/comets/farting-comet-does-something-never-seen-before": {
+    "reason": "paywall: jsonld isAccessibleForFree=false",
+    "rejectedAt": "2026-12-19T19:37:16Z"
   },
   "livescience.com/space/harvard-professor-claims-mysterious-spheres-on-ocean-floor-are-of-interstellar-origin-others-arent-convinced": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
