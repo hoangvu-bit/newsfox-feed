@@ -15,6 +15,7 @@ concurrency:
 jobs:
   update-feed:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -31,17 +32,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch and build latest_feed.json
+      - name: Fetch, validate, and build latest_feed.json
         run: python scripts/fetch_feed.py
 
-      - name: Commit and push if feed changed
+      - name: Commit and push if feed or rejected cache changed
         run: |
-          if [ -n "$(git status --porcelain docs/latest_feed.json)" ]; then
+          if [ -n "$(git status --porcelain docs/latest_feed.json scripts/rejected_urls.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/latest_feed.json
-            git commit -m "chore(feed): update latest_feed.json [skip ci]"
+            git add docs/latest_feed.json scripts/rejected_urls.json
+            git commit -m "chore(feed): update latest_feed.json and rejected cache [skip ci]"
             git push
           else
-            echo "No changes to docs/latest_feed.json; skipping commit."
+            echo "No changes to docs/latest_feed.json or scripts/rejected_urls.json; skipping commit."
           fi

@@ -1,0 +1,48 @@
+name: Weekly Verify NEWSFOX Sources
+
+on:
+  schedule:
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-newsfox-sources
+  cancel-in-progress: false
+
+jobs:
+  verify-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify official RSS sources
+        run: python scripts/verify_sources.py
+
+      - name: Commit and push if approved_sources.json changed
+        run: |
+          if [ -n "$(git status --porcelain scripts/approved_sources.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/approved_sources.json
+            git commit -m "chore(sources): update approved_sources.json [skip ci]"
+            git push
+          else
+            echo "No changes to scripts/approved_sources.json; skipping commit."
+          fi

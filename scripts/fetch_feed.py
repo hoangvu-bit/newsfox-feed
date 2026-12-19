@@ -2,11 +2,17 @@
 """Static RSS news feed aggregator for NEWSFOX bilingual reading app.
 
 Reads whitelisted official sources from scripts/approved_sources.json,
-maintains a 200-article rolling pool (up to 40 per category, 3-day retention
-for cached articles) prioritizing articles published today in Vietnam time
-(UTC+7), using metadata and short RSS summaries only (hasFullText=false).
-Reuses cached Vietnamese titles so only newly discovered articles are sent
-to Google Translate GTX (batches of 15 with 0.6s delay).
+validates newly discovered RSS candidates per-article via
+scripts/article_validator.py (trafilatura + BeautifulSoup DOM prose checks)
+while skipping already-verified rolling-pool articles and 4-day cached
+rejected URLs (scripts/rejected_urls.json).
+
+Maintains a balanced 200-article rolling pool (up to 40 per category,
+source-diversity capped at 8 per source per category with clean backfill,
+3-day retention) prioritizing articles published today in Vietnam time
+(UTC+7), storing metadata and short summaries only (hasFullText=false).
+Reuses cached Vietnamese titles only when English titles match unchanged,
+and translates new/updated titles via Google Translate GTX with retry/backoff.
 """
 
 from __future__ import annotations
@@ -24,15 +30,35 @@ import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import feedparser
 import requests
 from bs4 import BeautifulSoup
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from article_validator import (
+    DOMAIN_MIN_DELAY,
+    FETCH_TIMEOUT,
+    IMAGE_EXT_RE,
+    MAX_SUMMARY_LENGTH,
+    REJECT_REASON_CATEGORIES,
+    RSS_HEADERS,
+    RSS_USER_AGENT,
+    DomainPacer,
+    categorize_reject_reason,
+    clean_image_url,
+    fetch_and_validate_article,
+    is_valid_image_url,
+    truncate_summary,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -41,20 +67,25 @@ logging.basicConfig(
 )
 logger = logging.getLogger("newsfox.fetch_feed")
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = SCRIPT_DIR.parent
 APPROVED_SOURCES_PATH = ROOT_DIR / "scripts" / "approved_sources.json"
+REJECTED_CACHE_PATH = ROOT_DIR / "scripts" / "rejected_urls.json"
 OUTPUT_PATH = ROOT_DIR / "docs" / "latest_feed.json"
 
 SCHEMA_VERSION = 1
 MAX_PER_CATEGORY = 40
 MAX_ARTICLES = 200
-MAX_ITEMS_PER_FEED = 15
+MAX_ITEMS_PER_FEED = 25
+MAX_PER_SOURCE_IN_CATEGORY = 8
 RETENTION_DAYS = 3
+REJECTED_TTL_DAYS = 4
 MIN_VALID_ARTICLES = 30
+HTML_VALIDATE_WORKERS = 6
 TRANSLATE_BATCH_SIZE = 15
 TRANSLATE_BATCH_DELAY = 0.6
+TRANSLATE_MAX_RETRIES = 3
+TRANSLATE_BACKOFF_BASE = 2.0
 REQUEST_TIMEOUT = 15
-MAX_SUMMARY_LENGTH = 340
 
 VN_TZ = timezone(timedelta(hours=7))
 
@@ -66,10 +97,7 @@ CATEGORIES = [
     "Lifestyle",
 ]
 
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; NEWSFOX-FeedBot/1.0; "
-    "+https://github.com/newsfox-feed)"
-)
+USER_AGENT = RSS_USER_AGENT
 
 
 @dataclass(frozen=True)
@@ -80,6 +108,19 @@ class FeedSource:
     category: str
     cefr_level: str
     source_tier: str = "official"
+
+
+@dataclass
+class SourceDiagnostics:
+    candidates: int = 0
+    cached_reused: int = 0
+    skipped_rejected_cache: int = 0
+    newly_verified_accepted: int = 0
+    rejected_by_reason: Counter[str] = field(default_factory=Counter)
+
+    @property
+    def newly_rejected(self) -> int:
+        return sum(self.rejected_by_reason.values())
 
 
 BLOCKED_HOSTS = {
@@ -128,34 +169,6 @@ TRACKING_PARAMS = {
     "src",
 }
 
-JUNK_IMAGE_PATTERNS = (
-    ".svg",
-    ".ico",
-    "logo",
-    "avatar",
-    "1x1",
-    "pixel",
-    "spacer",
-    "blank.gif",
-    "beacon",
-    "gravatar",
-    "doubleclick",
-    "tracking",
-    "tracker",
-    "adsystem",
-    "feedburner",
-    "feedsportal",
-    "statcounter",
-    "scorecardresearch",
-    "smilies",
-    "emoji",
-    "sprite",
-    "icon-",
-    "/icons/",
-    "data:image/",
-)
-
-IMAGE_EXT_RE = re.compile(r"\.(jpe?g|png|webp|avif|gif)(\?|$)", re.IGNORECASE)
 TECHCRUNCH_BOILERPLATE_RE = re.compile(
     r"\s*The post .+ appeared first on .+\.?$",
     re.IGNORECASE,
@@ -180,9 +193,11 @@ class Article:
     category: str
     cefr_level: str
     published_at: datetime
+    word_count: int | None = None
+    reading_minutes: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "id": self.id,
             "title": self.title,
             "titleVi": self.title_vi,
@@ -199,6 +214,11 @@ class Article:
             ),
             "hasFullText": False,
         }
+        if self.word_count is not None and self.word_count > 0:
+            payload["wordCount"] = int(self.word_count)
+        if self.reading_minutes is not None and self.reading_minutes > 0:
+            payload["readingMinutes"] = int(self.reading_minutes)
+        return payload
 
 
 def load_approved_sources() -> list[FeedSource]:
@@ -268,22 +288,22 @@ def matches_domain(url: str, approved_domain: str) -> bool:
     return False
 
 
-def matches_any_approved_domain(url: str, approved_domains: set[str]) -> bool:
-    return any(matches_domain(url, dom) for dom in approved_domains)
+def matches_approved_source_domain(
+    source: str,
+    category: str,
+    url: str,
+    approved_source_domains: dict[tuple[str, str], set[str]],
+) -> bool:
+    """Enforce exact approved (source, category, domain) whitelist match."""
+    domains = approved_source_domains.get((source, category))
+    if not domains:
+        return False
+    return any(matches_domain(url, dom) for dom in domains)
 
 
 def make_http_session() -> requests.Session:
     session = requests.Session()
-    session.headers.update(
-        {
-            "User-Agent": USER_AGENT,
-            "Accept": (
-                "application/rss+xml, application/atom+xml, "
-                "application/xml, text/xml;q=0.9, */*;q=0.8"
-            ),
-            "Accept-Language": "en-US,en;q=0.9",
-        }
-    )
+    session.headers.update(RSS_HEADERS)
     return session
 
 
@@ -343,38 +363,12 @@ def _parse_int(val: Any) -> int:
         return 0
 
 
-def is_valid_image_url(url: str, width: Any = None, height: Any = None) -> bool:
-    """Validate cover image URL and filter out junk/tracker/icon images."""
-    if not url:
-        return False
-    cleaned = html.unescape(url.strip())
-    if cleaned.startswith("//"):
-        cleaned = f"https:{cleaned}"
-    if not cleaned.startswith(("http://", "https://")):
-        return False
-
-    lowered = cleaned.lower()
-    for pattern in JUNK_IMAGE_PATTERNS:
-        if pattern in lowered:
-            return False
-
-    w = _parse_int(width)
-    h = _parse_int(height)
-    if (0 < w <= 32) or (0 < h <= 32):
-        return False
-
-    return True
-
-
-def _clean_image_url(url: str, base_url: str = "") -> str:
-    cleaned = html.unescape((url or "").strip())
-    if not cleaned:
-        return ""
-    if cleaned.startswith("//"):
-        cleaned = f"https:{cleaned}"
-    elif base_url and not cleaned.startswith(("http://", "https://", "data:")):
-        cleaned = urljoin(base_url, cleaned)
-    return cleaned
+def _parse_optional_positive_int(val: Any) -> int | None:
+    try:
+        parsed = int(val)
+        return parsed if parsed > 0 else None
+    except (ValueError, TypeError):
+        return None
 
 
 def extract_image_url(entry: dict[str, Any], article_url: str) -> str:
@@ -388,7 +382,7 @@ def extract_image_url(entry: dict[str, Any], article_url: str) -> str:
     for item in media_contents:
         if not isinstance(item, dict):
             continue
-        url = _clean_image_url(item.get("url", ""), article_url)
+        url = clean_image_url(item.get("url", ""), article_url)
         medium = (item.get("medium") or "").lower()
         mime = (item.get("type") or "").lower()
         if medium in ("video", "audio") or mime.startswith(("video/", "audio/")):
@@ -411,7 +405,7 @@ def extract_image_url(entry: dict[str, Any], article_url: str) -> str:
     for item in media_thumbs:
         if not isinstance(item, dict):
             continue
-        url = _clean_image_url(item.get("url", ""), article_url)
+        url = clean_image_url(item.get("url", ""), article_url)
         if not is_valid_image_url(url, item.get("width"), item.get("height")):
             continue
         width = _parse_int(item.get("width"))
@@ -429,7 +423,7 @@ def extract_image_url(entry: dict[str, Any], article_url: str) -> str:
     for enc in enclosures:
         if not isinstance(enc, dict):
             continue
-        url = _clean_image_url(enc.get("href") or enc.get("url") or "", article_url)
+        url = clean_image_url(enc.get("href") or enc.get("url") or "", article_url)
         mime = (enc.get("type") or "").lower()
         if mime and not mime.startswith("image/"):
             continue
@@ -459,7 +453,7 @@ def extract_image_url(entry: dict[str, Any], article_url: str) -> str:
                 or img.get("data-original")
                 or ""
             )
-            url = _clean_image_url(str(raw_src), article_url)
+            url = clean_image_url(str(raw_src), article_url)
             if is_valid_image_url(url, img.get("width"), img.get("height")):
                 return url
 
@@ -496,16 +490,13 @@ def extract_summary(entry: dict[str, Any], title: str) -> str:
     if not text or text.lower() == title.lower():
         return ""
 
-    if len(text) > MAX_SUMMARY_LENGTH:
-        cut = text[:MAX_SUMMARY_LENGTH].rsplit(" ", 1)[0].rstrip(" ,;:-")
-        text = f"{cut}..."
-    return text
+    return truncate_summary(text, MAX_SUMMARY_LENGTH)
 
 
 def parse_published_at(entry: dict[str, Any], now_utc: datetime) -> datetime:
     """Normalize entry publication timestamp to UTC datetime."""
-    for field in ("published_parsed", "updated_parsed", "created_parsed"):
-        struct_time = entry.get(field)
+    for field_name in ("published_parsed", "updated_parsed", "created_parsed"):
+        struct_time = entry.get(field_name)
         if struct_time:
             try:
                 ts = calendar.timegm(struct_time)
@@ -514,8 +505,8 @@ def parse_published_at(entry: dict[str, Any], now_utc: datetime) -> datetime:
             except (OverflowError, OSError, ValueError):
                 pass
 
-    for field in ("published", "updated", "created"):
-        raw = entry.get(field)
+    for field_name in ("published", "updated", "created"):
+        raw = entry.get(field_name)
         if not raw:
             continue
         raw_str = str(raw).strip()
@@ -542,7 +533,7 @@ def fetch_single_feed(
     now_utc: datetime,
 ) -> tuple[FeedSource, list[Article], str | None]:
     """Download and parse one approved RSS/Atom source, enforcing domain whitelist
-    and taking up to MAX_ITEMS_PER_FEED (15) newest valid articles.
+    and taking up to MAX_ITEMS_PER_FEED (25) newest valid articles.
     """
     session = make_http_session()
     try:
@@ -560,6 +551,7 @@ def fetch_single_feed(
         return feed, [], f"No entries returned (bozo={bozo_exc})"
 
     articles: list[Article] = []
+    seen_keys: set[str] = set()
     for entry in entries:
         raw_title = clean_text(str(entry.get("title") or ""))
         if not raw_title or len(raw_title) < 8:
@@ -573,7 +565,7 @@ def fetch_single_feed(
                     break
 
         clean_url, canonical_key = normalize_url(raw_link)
-        if not clean_url or not canonical_key:
+        if not clean_url or not canonical_key or canonical_key in seen_keys:
             continue
 
         # Enforce approved domain whitelist
@@ -583,6 +575,7 @@ def fetch_single_feed(
         if is_blocked_media_link(clean_url, raw_title):
             continue
 
+        seen_keys.add(canonical_key)
         image_url = extract_image_url(entry, clean_url)
         summary = extract_summary(entry, raw_title)
         published_at = parse_published_at(entry, now_utc)
@@ -609,14 +602,100 @@ def fetch_single_feed(
     return feed, articles[:MAX_ITEMS_PER_FEED], None
 
 
+def load_rejected_cache(now_utc: datetime) -> dict[str, dict[str, str]]:
+    """Load 4-day negative cache from scripts/rejected_urls.json, auto-pruning expired entries."""
+    if not REJECTED_CACHE_PATH.exists():
+        return {}
+
+    try:
+        raw = json.loads(REJECTED_CACHE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("Failed to read %s (%s); starting fresh negative cache.", REJECTED_CACHE_PATH, exc)
+        return {}
+
+    if not isinstance(raw, dict):
+        return {}
+
+    cutoff = now_utc - timedelta(days=REJECTED_TTL_DAYS)
+    active: dict[str, dict[str, str]] = {}
+    pruned = 0
+
+    for key, val in raw.items():
+        if not isinstance(key, str) or not isinstance(val, dict):
+            pruned += 1
+            continue
+        reason = str(val.get("reason") or "").strip()
+        raw_ts = str(val.get("rejectedAt") or "").strip()
+        if not reason or not raw_ts:
+            pruned += 1
+            continue
+        try:
+            dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.astimezone(timezone.utc)
+        except ValueError:
+            pruned += 1
+            continue
+        if dt < cutoff:
+            pruned += 1
+            continue
+        active[key] = {
+            "reason": reason,
+            "rejectedAt": dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+
+    logger.info(
+        "Loaded %d active entries from %s (TTL=%d days, pruned %d expired).",
+        len(active),
+        REJECTED_CACHE_PATH.name,
+        REJECTED_TTL_DAYS,
+        pruned,
+    )
+    return active
+
+
+def save_rejected_cache(rejected_cache: dict[str, dict[str, str]]) -> bool:
+    """Atomically write scripts/rejected_urls.json sorted by key. Returns True if changed."""
+    REJECTED_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ordered = {k: rejected_cache[k] for k in sorted(rejected_cache.keys())}
+
+    if REJECTED_CACHE_PATH.exists():
+        try:
+            existing = json.loads(REJECTED_CACHE_PATH.read_text(encoding="utf-8"))
+            if existing == ordered:
+                return False
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    content = json.dumps(ordered, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(REJECTED_CACHE_PATH.parent),
+        prefix=".rejected_urls_",
+        suffix=".tmp",
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+        os.replace(tmp_name, REJECTED_CACHE_PATH)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+    return True
+
+
 def load_existing_articles(
     now_utc: datetime,
-    approved_domains: set[str],
-) -> tuple[dict[str, Article], dict[str, str]]:
+    approved_source_domains: dict[tuple[str, str], set[str]],
+) -> tuple[dict[str, Article], dict[str, tuple[str, str]]]:
     """Load non-expired whitelisted articles (within RETENTION_DAYS = 3 days)
-    from docs/latest_feed.json, keyed by canonical URL to preserve titleVi.
-    Also returns a canonical_key -> titleVi map for all cached entries so
-    existing translations are reused 100% without redundant GTX calls.
+    from docs/latest_feed.json, enforcing exact approved (source, domain) match
+    so retired feeds (e.g. BBC Newsround) are evicted immediately.
+
+    Also returns cached_vi: canonical_key -> (english_title, title_vi) so
+    translations are only reused when the English title has not changed.
     """
     if not OUTPUT_PATH.exists():
         logger.info("No existing %s found; starting fresh rolling pool.", OUTPUT_PATH)
@@ -634,9 +713,9 @@ def load_existing_articles(
 
     cutoff = now_utc - timedelta(days=RETENTION_DAYS)
     retained: dict[str, Article] = {}
-    cached_vi: dict[str, str] = {}
+    cached_vi: dict[str, tuple[str, str]] = {}
     expired_count = 0
-    unapproved_count = 0
+    evicted_source_count = 0
 
     for item in raw_items:
         if not isinstance(item, dict):
@@ -644,6 +723,7 @@ def load_existing_articles(
 
         title = str(item.get("title") or "").strip()
         category = str(item.get("category") or "").strip()
+        source = str(item.get("source") or "").strip()
         if not title or category not in CATEGORIES:
             continue
 
@@ -655,10 +735,11 @@ def load_existing_articles(
 
         title_vi = str(item.get("titleVi") or "").strip()
         if title_vi:
-            cached_vi[canonical_key] = title_vi
+            cached_vi[canonical_key] = (title, title_vi)
 
-        if not matches_any_approved_domain(clean_url, approved_domains):
-            unapproved_count += 1
+        # Strict (source, category, domain) eviction against scripts/approved_sources.json
+        if not matches_approved_source_domain(source, category, clean_url, approved_source_domains):
+            evicted_source_count += 1
             continue
 
         raw_pub = str(item.get("publishedAt") or "").strip()
@@ -691,11 +772,13 @@ def load_existing_articles(
             url=clean_url,
             canonical_key=canonical_key,
             image_url=image_url,
-            source=str(item.get("source") or "").strip(),
+            source=source,
             source_tier=str(item.get("sourceTier") or "official").strip(),
             category=category,
             cefr_level=str(item.get("cefrLevel") or "B1").strip(),
             published_at=published_at,
+            word_count=_parse_optional_positive_int(item.get("wordCount")),
+            reading_minutes=_parse_optional_positive_int(item.get("readingMinutes")),
         )
 
         existing = retained.get(canonical_key)
@@ -705,34 +788,38 @@ def load_existing_articles(
             retained[canonical_key] = _merge_duplicate(existing, art)
 
     logger.info(
-        "Loaded %d valid cached articles from %s (within %d days; %d expired, %d dropped unapproved domain).",
+        "Loaded %d valid cached articles from %s (within %d days; %d expired, %d evicted non-approved source/domain).",
         len(retained),
         OUTPUT_PATH.name,
         RETENTION_DAYS,
         expired_count,
-        unapproved_count,
+        evicted_source_count,
     )
     return retained, cached_vi
 
 
 def _merge_duplicate(existing: Article, incoming: Article) -> Article:
-    """Merge two articles sharing the same canonical URL, preserving any
-    already-translated titleVi and preferring the better cover image.
+    """Merge two articles sharing the same canonical URL.
+
+    ONLY reuses existing.title_vi when incoming.title == existing.title.
+    If the publisher updated the English headline for the same URL, clears
+    title_vi (unless incoming already has one) so it gets re-translated.
     """
-    if existing.title_vi and not incoming.title_vi:
-        title, title_vi = existing.title, existing.title_vi
-    elif incoming.title_vi and not existing.title_vi:
-        title, title_vi = incoming.title, incoming.title_vi
-    elif incoming.published_at > existing.published_at:
-        title = incoming.title
-        title_vi = incoming.title_vi or existing.title_vi
-    else:
+    if incoming.title == existing.title:
         title = existing.title
         title_vi = existing.title_vi or incoming.title_vi
+    elif incoming.published_at >= existing.published_at:
+        title = incoming.title
+        title_vi = incoming.title_vi  # Clear stale translation if headline changed
+    else:
+        title = existing.title
+        title_vi = existing.title_vi
 
     image_url = existing.image_url or incoming.image_url
     summary = existing.summary or incoming.summary
     published_at = max(existing.published_at, incoming.published_at)
+    word_count = incoming.word_count or existing.word_count
+    reading_minutes = incoming.reading_minutes or existing.reading_minutes
 
     existing_rank = (1 if existing.title_vi else 0, 1 if existing.image_url else 0, existing.published_at)
     incoming_rank = (1 if incoming.title_vi else 0, 1 if incoming.image_url else 0, incoming.published_at)
@@ -751,22 +838,159 @@ def _merge_duplicate(existing: Article, incoming: Article) -> Article:
         category=base.category,
         cefr_level=base.cefr_level,
         published_at=published_at,
+        word_count=word_count,
+        reading_minutes=reading_minutes,
     )
+
+
+def validate_new_candidates(
+    fresh_by_feed: list[tuple[FeedSource, list[Article]]],
+    existing_by_url: dict[str, Article],
+    rejected_cache: dict[str, dict[str, str]],
+    now_utc: datetime,
+) -> tuple[list[Article], dict[str, SourceDiagnostics]]:
+    """Gate newly discovered RSS articles through scripts/article_validator.py.
+
+    - Articles already present in existing_by_url skip HTML re-fetch (still returned
+      for merging metadata/headline updates).
+    - Articles present in rejected_cache skip HTML re-fetch and are dropped.
+    - Only genuinely new URLs are fetched and validated with polite per-domain pacing.
+    - Backfills missing imageUrl, summary, wordCount, and readingMinutes from the
+      same validated HTML fetch.
+    """
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    diagnostics: dict[str, SourceDiagnostics] = {
+        feed.name: SourceDiagnostics() for feed, _ in fresh_by_feed
+    }
+
+    admitted: list[Article] = []
+    to_validate: list[Article] = []
+    queued_keys: set[str] = set()
+
+    for feed, items in fresh_by_feed:
+        diag = diagnostics[feed.name]
+        diag.candidates = len(items)
+        for art in items:
+            if art.canonical_key in existing_by_url:
+                diag.cached_reused += 1
+                admitted.append(art)
+                continue
+            if art.canonical_key in rejected_cache:
+                diag.skipped_rejected_cache += 1
+                continue
+            if art.canonical_key in queued_keys:
+                continue
+            queued_keys.add(art.canonical_key)
+            to_validate.append(art)
+
+    logger.info(
+        "Per-article HTML validation gate: %d new candidates to fetch "
+        "(%d reused from rolling pool, %d skipped via rejected cache).",
+        len(to_validate),
+        sum(d.cached_reused for d in diagnostics.values()),
+        sum(d.skipped_rejected_cache for d in diagnostics.values()),
+    )
+
+    if not to_validate:
+        return admitted, diagnostics
+
+    # Interleave candidates round-robin across host domains so workers stay
+    # parallel on distinct domains while respecting per-domain pacing.
+    by_host: dict[str, list[Article]] = defaultdict(list)
+    for art in to_validate:
+        by_host[extract_host(art.url)].append(art)
+    interleaved: list[Article] = []
+    hosts = sorted(by_host.keys())
+    host_idx = {h: 0 for h in hosts}
+    while len(interleaved) < len(to_validate):
+        for h in hosts:
+            idx = host_idx[h]
+            if idx < len(by_host[h]):
+                interleaved.append(by_host[h][idx])
+                host_idx[h] = idx + 1
+
+    pacer = DomainPacer(min_delay=DOMAIN_MIN_DELAY)
+    total_to_validate = len(interleaved)
+    completed = 0
+    accepted_total = 0
+    rejected_total = 0
+
+    def _validate_one(art: Article) -> tuple[Article, bool, str | None, dict[str, Any]]:
+        accepted, reason, meta = fetch_and_validate_article(
+            url=art.url,
+            title=art.title,
+            domain_pacer=pacer,
+            timeout=FETCH_TIMEOUT,
+        )
+        return art, accepted, reason, meta
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=HTML_VALIDATE_WORKERS) as executor:
+        futures = [executor.submit(_validate_one, art) for art in interleaved]
+        for future in concurrent.futures.as_completed(futures):
+            art, accepted, reason, meta = future.result()
+            completed += 1
+            diag = diagnostics[art.source]
+            if accepted:
+                # Free metadata backfill from the same HTML fetch
+                if not art.image_url and meta.get("og_image"):
+                    og_img = str(meta["og_image"]).strip()
+                    if is_valid_image_url(og_img):
+                        art.image_url = og_img
+
+                if not art.summary:
+                    meta_desc = str(meta.get("meta_description") or "").strip()
+                    lead_sum = str(meta.get("lead_summary") or "").strip()
+                    if meta_desc and meta_desc.lower() != art.title.lower():
+                        art.summary = truncate_summary(meta_desc, MAX_SUMMARY_LENGTH)
+                    elif lead_sum and lead_sum.lower() != art.title.lower():
+                        art.summary = truncate_summary(lead_sum, MAX_SUMMARY_LENGTH)
+
+                wc = _parse_optional_positive_int(meta.get("word_count"))
+                rm = _parse_optional_positive_int(meta.get("reading_minutes"))
+                if wc:
+                    art.word_count = wc
+                    art.reading_minutes = rm or max(1, round(wc / 200))
+
+                diag.newly_verified_accepted += 1
+                accepted_total += 1
+                admitted.append(art)
+            else:
+                reason_str = reason or "fetch_error: unknown"
+                bucket = categorize_reject_reason(reason_str)
+                diag.rejected_by_reason[bucket] += 1
+                rejected_total += 1
+                rejected_cache[art.canonical_key] = {
+                    "reason": reason_str,
+                    "rejectedAt": now_iso,
+                }
+
+            if completed % 50 == 0 or completed == total_to_validate:
+                logger.info(
+                    "Validation progress: %d/%d completed (accepted=%d, rejected=%d)",
+                    completed,
+                    total_to_validate,
+                    accepted_total,
+                    rejected_total,
+                )
+
+    return admitted, diagnostics
 
 
 def merge_and_deduplicate(
     existing_by_url: dict[str, Article],
     fresh_articles: list[Article],
-    cached_vi: dict[str, str] | None = None,
+    cached_vi: dict[str, tuple[str, str]] | None = None,
 ) -> list[Article]:
-    """Merge cached valid articles with freshly fetched RSS articles.
-    Deduplicates by canonical URL (preserving titleVi and best imageUrl)
+    """Merge cached valid articles with verified RSS articles.
+    Deduplicates by canonical URL (preserving titleVi only when title matches)
     and then by normalized headline.
     """
     by_url: dict[str, Article] = dict(existing_by_url)
     for art in fresh_articles:
         if cached_vi and not art.title_vi and art.canonical_key in cached_vi:
-            art.title_vi = cached_vi[art.canonical_key]
+            cached_title, cached_title_vi = cached_vi[art.canonical_key]
+            if cached_title == art.title:
+                art.title_vi = cached_title_vi
         current = by_url.get(art.canonical_key)
         if current is None:
             by_url[art.canonical_key] = art
@@ -790,22 +1014,20 @@ def merge_and_deduplicate(
     return unique
 
 
-def is_published_today_vn(dt: datetime, now_utc: datetime) -> bool:
-    return dt.astimezone(VN_TZ).date() == now_utc.astimezone(VN_TZ).date()
-
-
 def select_balanced_articles(
     articles: list[Article],
     now_utc: datetime,
 ) -> list[Article]:
     """Balance across 5 categories: up to MAX_PER_CATEGORY (40) per category,
-    total up to MAX_ARTICLES (200).
+    total up to MAX_ARTICLES (200), enforcing MAX_PER_SOURCE_IN_CATEGORY (8)
+    with a clean backfill fallback only when a category has < 40 articles.
+
     Within each category prioritize:
       1) Articles published TODAY in Vietnam time (UTC+7)
       2) Articles with clean cover images
       3) Newest publishedAt descending
-    Round-robin across all 5 categories, then sort final pool by publishedAt descending
-    (keeping today's UTC+7 articles naturally at the very top).
+    Round-robin across all 5 categories, then sort final pool by
+    (today UTC+7, publishedAt descending, has image).
     """
     today_vn = now_utc.astimezone(VN_TZ).date()
 
@@ -825,7 +1047,27 @@ def select_balanced_articles(
             ),
             reverse=True,
         )
-        ordered_queues[cat] = cat_items[:MAX_PER_CATEGORY]
+
+        # Pass 1: enforce per-source diversity cap (MAX_PER_SOURCE_IN_CATEGORY = 8)
+        capped: list[Article] = []
+        overflow: list[Article] = []
+        source_counts: Counter[str] = Counter()
+
+        for art in cat_items:
+            if len(capped) >= MAX_PER_CATEGORY:
+                break
+            if source_counts[art.source] < MAX_PER_SOURCE_IN_CATEGORY:
+                capped.append(art)
+                source_counts[art.source] += 1
+            else:
+                overflow.append(art)
+
+        # Pass 2: clean backfill fallback ONLY if category has fewer than 40 articles
+        if len(capped) < MAX_PER_CATEGORY and overflow:
+            needed = MAX_PER_CATEGORY - len(capped)
+            capped.extend(overflow[:needed])
+
+        ordered_queues[cat] = capped
 
     selected: list[Article] = []
     indices = {cat: 0 for cat in CATEGORIES}
@@ -855,29 +1097,71 @@ def select_balanced_articles(
 
 
 def _gtx_translate(session: requests.Session, text: str) -> str:
-    resp = session.post(
-        "https://translate.googleapis.com/translate_a/single",
-        params={"client": "gtx", "sl": "en", "tl": "vi", "dt": "t"},
-        data={"q": text},
-        timeout=REQUEST_TIMEOUT,
-    )
-    resp.raise_for_status()
-    payload = resp.json()
-    if not isinstance(payload, list) or not payload or not isinstance(payload[0], list):
-        return ""
-    parts = [
-        str(segment[0])
-        for segment in payload[0]
-        if isinstance(segment, list) and segment and segment[0] is not None
-    ]
-    return "".join(parts)
+    """Translate text via Google Translate GTX with exponential backoff on
+    HTTP 429 / 5xx / transient network errors.
+    """
+    last_exc: Exception | None = None
+    for attempt in range(TRANSLATE_MAX_RETRIES + 1):
+        try:
+            resp = session.post(
+                "https://translate.googleapis.com/translate_a/single",
+                params={"client": "gtx", "sl": "en", "tl": "vi", "dt": "t"},
+                data={"q": text},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if resp.status_code == 429 or resp.status_code >= 500:
+                if attempt < TRANSLATE_MAX_RETRIES:
+                    retry_after = resp.headers.get("Retry-After")
+                    delay = TRANSLATE_BACKOFF_BASE * (2**attempt)
+                    if retry_after:
+                        try:
+                            delay = max(delay, float(retry_after))
+                        except ValueError:
+                            pass
+                    logger.warning(
+                        "GTX HTTP %d (attempt %d/%d); backing off %.1fs...",
+                        resp.status_code,
+                        attempt + 1,
+                        TRANSLATE_MAX_RETRIES + 1,
+                        delay,
+                    )
+                    time.sleep(delay)
+                    continue
+            resp.raise_for_status()
+            payload = resp.json()
+            if not isinstance(payload, list) or not payload or not isinstance(payload[0], list):
+                return ""
+            parts = [
+                str(segment[0])
+                for segment in payload[0]
+                if isinstance(segment, list) and segment and segment[0] is not None
+            ]
+            return "".join(parts)
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError, ValueError) as exc:
+            last_exc = exc
+            if attempt < TRANSLATE_MAX_RETRIES:
+                delay = TRANSLATE_BACKOFF_BASE * (2**attempt)
+                logger.warning(
+                    "GTX transient error (%s, attempt %d/%d); backing off %.1fs...",
+                    exc,
+                    attempt + 1,
+                    TRANSLATE_MAX_RETRIES + 1,
+                    delay,
+                )
+                time.sleep(delay)
+                continue
+            break
+
+    if last_exc is not None:
+        raise last_exc
+    return ""
 
 
 def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
     """Batch-translate ONLY untranslated titles (en -> vi) in chunks of 15 via
-    Google Translate GTX with 0.6s delay between batches to avoid HTTP 429.
-    Articles that already have titleVi are untouched.
-    Fault-tolerant: leaves titleVi as '' on error without crashing.
+    Google Translate GTX with 0.6s delay and exponential backoff on 429/transient errors.
+    Articles that already have valid titleVi are untouched.
+    Fault-tolerant: leaves titleVi as '' on persistent error without crashing.
     Returns (cached_reused_count, newly_translated_count).
     """
     pending = [art for art in articles if not art.title_vi.strip()]
@@ -891,7 +1175,7 @@ def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
         return reused_count, 0
 
     logger.info(
-        "Translating %d new titles in batches of %d (%.1fs delay; %d cached titles reused)...",
+        "Translating %d new/updated titles in batches of %d (%.1fs delay; %d cached titles reused)...",
         len(pending),
         TRANSLATE_BATCH_SIZE,
         TRANSLATE_BATCH_DELAY,
@@ -931,7 +1215,7 @@ def translate_titles_batch(articles: list[Article]) -> tuple[int, int]:
                         except Exception as item_exc:
                             logger.warning("Single translation failed: %s", item_exc)
                             art.title_vi = ""
-                        time.sleep(0.2)
+                        time.sleep(0.25)
             except Exception as exc:
                 logger.warning(
                     "Batch %d translation failed (keeping empty titleVi): %s",
@@ -991,6 +1275,56 @@ def write_feed_json(articles: list[Article], now_utc: datetime) -> bool:
     return True
 
 
+def print_diagnostics_table(
+    feeds: list[FeedSource],
+    diagnostics: dict[str, SourceDiagnostics],
+) -> None:
+    """Print concise per-source and total validation diagnostics."""
+    header = (
+        f"{'SOURCE':<27} | {'CAND':>4} | {'POOL':>4} | {'SKIP':>4} | {'ACPT':>4} | {'REJ':>3} | "
+        f"{'PAY':>3} {'SHT':>3} {'LNG':>3} {'PAR':>3} {'TRN':>3} {'BLK':>3} {'ERR':>3}"
+    )
+    sep = "-" * len(header)
+    print("\n" + "=" * len(header))
+    print("PER-ARTICLE VALIDATION DIAGNOSTICS (PAY=paywall, SHT=too_short, LNG=too_long, PAR=too_few_paragraphs, TRN=truncated, BLK=blocked, ERR=fetch_error)")
+    print(sep)
+    print(header)
+    print(sep)
+
+    tot_cand = tot_pool = tot_skip = tot_acpt = tot_rej = 0
+    tot_reasons: Counter[str] = Counter()
+
+    for feed in feeds:
+        d = diagnostics.get(feed.name, SourceDiagnostics())
+        tot_cand += d.candidates
+        tot_pool += d.cached_reused
+        tot_skip += d.skipped_rejected_cache
+        tot_acpt += d.newly_verified_accepted
+        tot_rej += d.newly_rejected
+        tot_reasons.update(d.rejected_by_reason)
+
+        r = d.rejected_by_reason
+        print(
+            f"{feed.name[:27]:<27} | {d.candidates:>4} | {d.cached_reused:>4} | "
+            f"{d.skipped_rejected_cache:>4} | {d.newly_verified_accepted:>4} | {d.newly_rejected:>3} | "
+            f"{r['paywall']:>3} {r['too_short']:>3} {r['too_long']:>3} "
+            f"{r['too_few_paragraphs']:>3} {r['truncated']:>3} {r['blocked']:>3} {r['fetch_error']:>3}"
+        )
+
+    print(sep)
+    print(
+        f"{'TOTAL':<27} | {tot_cand:>4} | {tot_pool:>4} | {tot_skip:>4} | {tot_acpt:>4} | {tot_rej:>3} | "
+        f"{tot_reasons['paywall']:>3} {tot_reasons['too_short']:>3} {tot_reasons['too_long']:>3} "
+        f"{tot_reasons['too_few_paragraphs']:>3} {tot_reasons['truncated']:>3} "
+        f"{tot_reasons['blocked']:>3} {tot_reasons['fetch_error']:>3}"
+    )
+    print("=" * len(header))
+    print(
+        "Reject breakdown: "
+        + ", ".join(f"{cat}={tot_reasons.get(cat, 0)}" for cat in REJECT_REASON_CATEGORIES)
+    )
+
+
 def main() -> int:
     now_utc = datetime.now(timezone.utc).replace(microsecond=0)
     today_vn = now_utc.astimezone(VN_TZ).date()
@@ -1003,22 +1337,30 @@ def main() -> int:
         logger.error("Cannot load approved sources: %s", exc)
         return 1
 
-    approved_domains = {f.domain for f in feeds}
+    approved_source_domains: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for feed in feeds:
+        approved_source_domains[(feed.name, feed.category)].add(feed.domain)
+
     logger.info(
         "Loaded %d approved official sources across %d domains from %s.",
         len(feeds),
-        len(approved_domains),
+        len({f.domain for f in feeds}),
         APPROVED_SOURCES_PATH.name,
     )
 
-    # 2. Load & preserve non-expired whitelisted articles (last 3 days)
-    existing_by_url, cached_vi = load_existing_articles(now_utc, approved_domains)
+    # 2. Load non-expired whitelisted rolling pool (3 days) & 4-day rejected URL cache
+    existing_by_url, cached_vi = load_existing_articles(now_utc, approved_source_domains)
     existing_keys = set(existing_by_url.keys())
+    rejected_cache = load_rejected_cache(now_utc)
 
-    # 3. Fetch fresh RSS/Atom feeds (up to 15 newest articles per channel)
-    logger.info("Fetching %d approved RSS/Atom feeds (up to %d items/feed)...", len(feeds), MAX_ITEMS_PER_FEED)
+    # 3. Fetch fresh RSS/Atom feeds (up to MAX_ITEMS_PER_FEED = 25 per channel)
+    logger.info(
+        "Fetching %d approved RSS/Atom feeds (up to %d items/feed)...",
+        len(feeds),
+        MAX_ITEMS_PER_FEED,
+    )
 
-    all_fresh: list[Article] = []
+    fresh_by_feed: list[tuple[FeedSource, list[Article]]] = []
     failed_feeds: list[tuple[FeedSource, str]] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
@@ -1027,6 +1369,7 @@ def main() -> int:
             feed, items, err = future.result()
             if err:
                 failed_feeds.append((feed, err))
+                fresh_by_feed.append((feed, []))
                 logger.warning("FAIL  %-27s (%-10s) -> %s", feed.name, feed.category, err)
             else:
                 img_count = sum(1 for a in items if a.image_url)
@@ -1039,11 +1382,40 @@ def main() -> int:
                     today_cnt,
                     img_count,
                 )
-                all_fresh.extend(items)
+                fresh_by_feed.append((feed, items))
 
-    # 4. Merge old + new and build balanced 200-article rolling pool (today UTC+7 first)
-    merged = merge_and_deduplicate(existing_by_url, all_fresh, cached_vi)
+    if len(failed_feeds) == len(feeds):
+        logger.error(
+            "All %d RSS/Atom feeds failed (likely network outage). "
+            "Aborting without modifying %s or %s.",
+            len(feeds),
+            OUTPUT_PATH,
+            REJECTED_CACHE_PATH,
+        )
+        return 1
+
+    # 4. Per-article full-text completeness validation gate (new candidates only)
+    admitted_fresh, diagnostics = validate_new_candidates(
+        fresh_by_feed=fresh_by_feed,
+        existing_by_url=existing_by_url,
+        rejected_cache=rejected_cache,
+        now_utc=now_utc,
+    )
+
+    # Persist updated negative cache (even if feed itself has few changes)
+    rej_changed = save_rejected_cache(rejected_cache)
+    logger.info(
+        "Negative cache %s: %d active rejected URLs (file updated: %s).",
+        REJECTED_CACHE_PATH.name,
+        len(rejected_cache),
+        rej_changed,
+    )
+
+    # 5. Merge old + newly verified and build balanced 200-article rolling pool
+    merged = merge_and_deduplicate(existing_by_url, admitted_fresh, cached_vi)
     selected = select_balanced_articles(merged, now_utc)
+
+    print_diagnostics_table(feeds, diagnostics)
 
     if len(selected) < MIN_VALID_ARTICLES:
         logger.error(
@@ -1055,7 +1427,7 @@ def main() -> int:
         )
         return 1
 
-    # 5. Translate ONLY articles missing titleVi (15/batch, 0.6s delay)
+    # 6. Translate ONLY articles missing titleVi (15/batch, 0.6s delay, retry/backoff)
     reused_vi, newly_translated_vi = translate_titles_batch(selected)
 
     changed = write_feed_json(selected, now_utc)
@@ -1073,10 +1445,13 @@ def main() -> int:
     )
     cefr_counts = Counter(a.cefr_level for a in selected)
     with_images = sum(1 for a in selected if a.image_url)
+    with_summaries = sum(1 for a in selected if a.summary)
     with_vi = sum(1 for a in selected if a.title_vi)
+    with_wordcount = sum(1 for a in selected if a.word_count)
+    unique_sources = len({a.source for a in selected})
 
     logger.info("=== 200-ARTICLE ROLLING POOL SUMMARY ===")
-    logger.info("Total articles: %d (file updated: %s)", len(selected), changed)
+    logger.info("Total articles: %d across %d unique sources (file updated: %s)", len(selected), unique_sources, changed)
     logger.info(
         "Vietnam date (%s UTC+7): today=%d, yesterday=%d, older=%d",
         today_vn.isoformat(),
@@ -1106,10 +1481,15 @@ def main() -> int:
         ", ".join(f"{lvl}={cefr_counts.get(lvl, 0)}" for lvl in ("A2", "B1", "B2", "C1")),
     )
     logger.info(
-        "Cover images: %d/%d (%.1f%%)",
+        "Cover images: %d/%d (%.1f%%) | Summaries: %d/%d (%.1f%%) | wordCount: %d/%d",
         with_images,
         len(selected),
         100.0 * with_images / len(selected),
+        with_summaries,
+        len(selected),
+        100.0 * with_summaries / len(selected),
+        with_wordcount,
+        len(selected),
     )
     logger.info(
         "Vietnamese titles: %d/%d (%.1f%%)",

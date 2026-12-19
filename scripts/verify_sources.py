@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Automated official RSS source verifier for NEWSFOX.
 
-Evaluates ~35 official English news RSS/Atom candidates across 5 categories
+Evaluates 49 official English news RSS/Atom candidates across 5 categories
 (Technology, Science, World, Business, Lifestyle) and CEFR levels (A2-C1)
-against 4 live criteria:
-  1. RSS returns HTTP 200 and >= 5 valid articles with parseable timestamps.
-  2. Downloads HTML of the 2 newest articles (10s timeout, browser User-Agent)
-     and extracts full text (preferring JSON-LD articleBody, fallback <article>/<main> <p>).
-  3. Full-text quality: at least 1/2 sample articles yields >= 900 chars of real
-     article text (not blocked by 403/Cloudflare or truncated by a paywall).
-  4. Healthy clean cover image ratio (no logos/svg/ico/1x1/tracking pixels).
+against 4 live criteria using the shared scripts/article_validator.py gate:
+  1. RSS returns HTTP 200 and >= 5 valid articles with parseable timestamps,
+     and latest entry is fresher than 14 days.
+  2. Healthy clean cover image ratio (>= 50%, no logos/svg/ico/1x1/trackers).
+  3. Downloads HTML of the 5 newest articles using polite browser headers
+     and validates readable DOM body prose via trafilatura + BS4 fallback
+     (never trusting JSON-LD articleBody alone).
+  4. Full-text completeness rigor: at least 4/5 sample articles must pass
+     all strict readability, length (220-4500 words, >= 4 paragraphs,
+     >= 8 sentences), non-truncation, and anti-paywall/bot-block checks.
 
 Outputs passing sources to scripts/approved_sources.json and prints a detailed
 PASS/REJECT report.
@@ -17,24 +20,42 @@ PASS/REJECT report.
 
 from __future__ import annotations
 
+import argparse
 import calendar
 import concurrent.futures
 import email.utils
-import html
 import json
 import logging
+import os
 import re
 import sys
+import tempfile
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 import feedparser
 import requests
 from bs4 import BeautifulSoup
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from article_validator import (
+    DOMAIN_MIN_DELAY,
+    FETCH_TIMEOUT,
+    IMAGE_EXT_RE,
+    RSS_HEADERS,
+    DomainPacer,
+    categorize_reject_reason,
+    clean_image_url,
+    fetch_and_validate_article,
+    is_valid_image_url,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -43,15 +64,17 @@ logging.basicConfig(
 )
 logger = logging.getLogger("newsfox.verify_sources")
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = SCRIPT_DIR.parent
 APPROVED_SOURCES_PATH = ROOT_DIR / "scripts" / "approved_sources.json"
 
-REQUEST_TIMEOUT = 10
+RSS_REQUEST_TIMEOUT = 15
 MIN_VALID_RSS_ITEMS = 5
-SAMPLE_ARTICLE_COUNT = 2
-MIN_FULLTEXT_CHARS = 900
+SAMPLE_ARTICLE_COUNT = 5
+MIN_PASSING_SAMPLES = 4
 MIN_IMAGE_RATIO = 0.50
 MAX_STALE_DAYS = 14
+MIN_APPROVED_SOURCES_SAFEGUARD = 10
+VERIFY_WORKERS = 5
 
 CATEGORIES = [
     "Technology",
@@ -60,29 +83,6 @@ CATEGORIES = [
     "Business",
     "Lifestyle",
 ]
-
-BROWSER_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": (
-        "text/html,application/xhtml+xml,application/xml;q=0.9,"
-        "image/avif,image/webp,*/*;q=0.8"
-    ),
-    "Accept-Language": "en-US,en;q=0.9",
-    "Cache-Control": "no-cache",
-}
-
-RSS_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; NEWSFOX-FeedBot/1.0; +https://github.com/newsfox-feed)",
-    "Accept": (
-        "application/rss+xml, application/atom+xml, "
-        "application/xml, text/xml;q=0.9, */*;q=0.8"
-    ),
-    "Accept-Language": "en-US,en;q=0.9",
-}
 
 
 @dataclass(frozen=True)
@@ -93,8 +93,9 @@ class CandidateFeed:
     cefr: str
 
 
+# 49 official English news RSS/Atom candidates across 5 categories
 CANDIDATE_FEEDS: list[CandidateFeed] = [
-    # --- Technology (10) ---
+    # --- Technology (11) ---
     CandidateFeed("NPR Technology", "https://feeds.npr.org/1019/rss.xml", "Technology", "B1"),
     CandidateFeed("Global News Tech", "https://globalnews.ca/tech/feed/", "Technology", "B1"),
     CandidateFeed("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", "Technology", "B2"),
@@ -172,45 +173,6 @@ BLOCKED_TITLE_PREFIX_RE = re.compile(
     re.IGNORECASE,
 )
 
-JUNK_IMAGE_PATTERNS = (
-    ".svg",
-    ".ico",
-    "logo",
-    "avatar",
-    "1x1",
-    "pixel",
-    "spacer",
-    "blank.gif",
-    "beacon",
-    "gravatar",
-    "doubleclick",
-    "tracking",
-    "tracker",
-    "adsystem",
-    "feedburner",
-    "feedsportal",
-    "statcounter",
-    "scorecardresearch",
-    "smilies",
-    "emoji",
-    "sprite",
-    "icon-",
-    "/icons/",
-    "data:image/",
-)
-
-IMAGE_EXT_RE = re.compile(r"\.(jpe?g|png|webp|avif|gif)(\?|$)", re.IGNORECASE)
-
-BOT_CHALLENGE_MARKERS = (
-    "just a moment...",
-    "cf-browser-verification",
-    "attention required! | cloudflare",
-    "enable javascript and cookies to continue",
-    "access denied",
-    "please verify you are a human",
-    "are you a robot",
-)
-
 
 @dataclass
 class VerificationResult:
@@ -220,16 +182,10 @@ class VerificationResult:
     domain: str = ""
     valid_rss_items: int = 0
     image_ratio: float = 0.0
-    sample_lengths: tuple[int, ...] = ()
-    avg_text_length: int = 0
+    passed_samples: int = 0
+    tested_samples: int = 0
+    avg_word_count: int = 0
     latest_published: str = ""
-
-
-def _parse_int(val: Any) -> int:
-    try:
-        return int(str(val).strip().removesuffix("px"))
-    except (ValueError, TypeError):
-        return 0
 
 
 def is_blocked_media_link(url: str, title: str) -> bool:
@@ -244,39 +200,11 @@ def is_blocked_media_link(url: str, title: str) -> bool:
     return False
 
 
-def is_valid_image_url(url: str, width: Any = None, height: Any = None) -> bool:
-    if not url:
-        return False
-    cleaned = html.unescape(url.strip())
-    if cleaned.startswith("//"):
-        cleaned = f"https:{cleaned}"
-    if not cleaned.startswith(("http://", "https://")):
-        return False
-    lowered = cleaned.lower()
-    if any(pat in lowered for pat in JUNK_IMAGE_PATTERNS):
-        return False
-    w, h = _parse_int(width), _parse_int(height)
-    if (0 < w <= 32) or (0 < h <= 32):
-        return False
-    return True
-
-
-def _clean_image_url(url: str, base_url: str = "") -> str:
-    cleaned = html.unescape((url or "").strip())
-    if not cleaned:
-        return ""
-    if cleaned.startswith("//"):
-        cleaned = f"https:{cleaned}"
-    elif base_url and not cleaned.startswith(("http://", "https://", "data:")):
-        cleaned = urljoin(base_url, cleaned)
-    return cleaned
-
-
 def extract_rss_image(entry: dict[str, Any], article_url: str) -> str:
     for item in entry.get("media_content") or []:
         if not isinstance(item, dict):
             continue
-        url = _clean_image_url(item.get("url", ""), article_url)
+        url = clean_image_url(item.get("url", ""), article_url)
         medium = (item.get("medium") or "").lower()
         mime = (item.get("type") or "").lower()
         if medium in ("video", "audio") or mime.startswith(("video/", "audio/")):
@@ -289,7 +217,7 @@ def extract_rss_image(entry: dict[str, Any], article_url: str) -> str:
     for item in entry.get("media_thumbnail") or []:
         if not isinstance(item, dict):
             continue
-        url = _clean_image_url(item.get("url", ""), article_url)
+        url = clean_image_url(item.get("url", ""), article_url)
         if is_valid_image_url(url, item.get("width"), item.get("height")):
             return url
 
@@ -300,7 +228,7 @@ def extract_rss_image(entry: dict[str, Any], article_url: str) -> str:
     for enc in enclosures:
         if not isinstance(enc, dict):
             continue
-        url = _clean_image_url(enc.get("href") or enc.get("url") or "", article_url)
+        url = clean_image_url(enc.get("href") or enc.get("url") or "", article_url)
         mime = (enc.get("type") or "").lower()
         if mime and not mime.startswith("image/"):
             continue
@@ -323,7 +251,7 @@ def extract_rss_image(entry: dict[str, Any], article_url: str) -> str:
         soup = BeautifulSoup(blob, "html.parser")
         for img in soup.find_all("img"):
             raw_src = img.get("src") or img.get("data-src") or img.get("data-original") or ""
-            url = _clean_image_url(str(raw_src), article_url)
+            url = clean_image_url(str(raw_src), article_url)
             if is_valid_image_url(url, img.get("width"), img.get("height")):
                 return url
     return ""
@@ -331,15 +259,15 @@ def extract_rss_image(entry: dict[str, Any], article_url: str) -> str:
 
 def parse_strict_timestamp(entry: dict[str, Any]) -> datetime | None:
     """Parse entry timestamp strictly; return None if missing or invalid."""
-    for field in ("published_parsed", "updated_parsed", "created_parsed"):
-        st = entry.get(field)
+    for field_name in ("published_parsed", "updated_parsed", "created_parsed"):
+        st = entry.get(field_name)
         if st:
             try:
                 return datetime.fromtimestamp(calendar.timegm(st), tz=timezone.utc)
             except (OverflowError, OSError, ValueError):
                 pass
-    for field in ("published", "updated", "created"):
-        raw = entry.get(field)
+    for field_name in ("published", "updated", "created"):
+        raw = entry.get(field_name)
         if not raw:
             continue
         raw_str = str(raw).strip()
@@ -373,126 +301,15 @@ def extract_domain(url: str) -> str:
     return host
 
 
-def _extract_jsonld_article_body(soup: BeautifulSoup) -> str:
-    """Extract articleBody from <script type='application/ld+json'> blocks."""
-    best = ""
-
-    def walk(node: Any) -> None:
-        nonlocal best
-        if isinstance(node, list):
-            for item in node:
-                walk(item)
-            return
-        if not isinstance(node, dict):
-            return
-
-        body = node.get("articleBody")
-        if isinstance(body, str):
-            cleaned = re.sub(r"\s+", " ", html.unescape(body)).strip()
-            if len(cleaned) > len(best):
-                best = cleaned
-        elif isinstance(body, list):
-            joined = " ".join(str(x) for x in body if isinstance(x, str))
-            cleaned = re.sub(r"\s+", " ", html.unescape(joined)).strip()
-            if len(cleaned) > len(best):
-                best = cleaned
-
-        if "@graph" in node:
-            walk(node["@graph"])
-        if "mainEntity" in node:
-            walk(node["mainEntity"])
-
-    for script in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
-        raw = script.string or script.get_text()
-        if not raw or not raw.strip():
-            continue
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError:
-            continue
-        walk(data)
-
-    return best
-
-
-def _extract_dom_paragraphs(soup: BeautifulSoup) -> str:
-    """Fallback: gather real <p> text inside <article> or <main>."""
-    soup_copy = BeautifulSoup(str(soup), "html.parser")
-    for tag in soup_copy(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "figcaption"]):
-        tag.decompose()
-
-    containers = (
-        soup_copy.find_all("article")
-        or soup_copy.find_all("main")
-        or soup_copy.find_all(attrs={"role": "main"})
-        or [soup_copy.body]
-    )
-
-    best_text = ""
-    for container in containers:
-        if container is None:
-            continue
-        paragraphs: list[str] = []
-        for p in container.find_all("p"):
-            txt = re.sub(r"\s+", " ", html.unescape(p.get_text(" ", strip=True))).strip()
-            if len(txt) >= 35:
-                paragraphs.append(txt)
-        candidate_text = " ".join(paragraphs)
-        if len(candidate_text) > len(best_text):
-            best_text = candidate_text
-
-    return best_text
-
-
-def probe_article_fulltext(session: requests.Session, url: str) -> tuple[int, str | None]:
-    """Fetch article HTML (with 1 retry on timeout) and return (extracted_text_length, error_reason)."""
-    resp: requests.Response | None = None
-    last_err = ""
-    for attempt in range(2):
-        try:
-            resp = session.get(
-                url,
-                headers=BROWSER_HEADERS,
-                timeout=REQUEST_TIMEOUT,
-                allow_redirects=True,
-            )
-            break
-        except requests.Timeout:
-            last_err = "timeout"
-        except requests.RequestException as exc:
-            return 0, f"http_err({type(exc).__name__})"
-
-    if resp is None:
-        return 0, last_err or "timeout"
-
-    if resp.status_code in (401, 403):
-        return 0, f"HTTP {resp.status_code}"
-    if resp.status_code == 429:
-        return 0, "HTTP 429"
-    if resp.status_code >= 400:
-        return 0, f"HTTP {resp.status_code}"
-
-    page_text_lower = resp.text[:4000].lower()
-    if any(marker in page_text_lower for marker in BOT_CHALLENGE_MARKERS):
-        return 0, "Cloudflare/bot-block"
-
-    soup = BeautifulSoup(resp.text, "html.parser")
-    jsonld_body = _extract_jsonld_article_body(soup)
-    if len(jsonld_body) >= MIN_FULLTEXT_CHARS:
-        return len(jsonld_body), None
-
-    dom_body = _extract_dom_paragraphs(soup)
-    best_len = max(len(jsonld_body), len(dom_body))
-    if best_len < MIN_FULLTEXT_CHARS:
-        return best_len, f"paywall/short({best_len} chars)"
-    return best_len, None
-
-
-def verify_candidate(candidate: CandidateFeed, now_utc: datetime) -> VerificationResult:
+def verify_candidate(
+    candidate: CandidateFeed,
+    now_utc: datetime,
+    pacer: DomainPacer,
+) -> VerificationResult:
     session = requests.Session()
     try:
         try:
-            resp = session.get(candidate.url, headers=RSS_HEADERS, timeout=REQUEST_TIMEOUT)
+            resp = session.get(candidate.url, headers=RSS_HEADERS, timeout=RSS_REQUEST_TIMEOUT)
         except requests.Timeout:
             return VerificationResult(candidate, False, "RSS timeout")
         except requests.RequestException as exc:
@@ -506,7 +323,8 @@ def verify_candidate(candidate: CandidateFeed, now_utc: datetime) -> Verificatio
         if not entries:
             return VerificationResult(candidate, False, "RSS empty/invalid XML")
 
-        valid_entries: list[tuple[datetime, str, str]] = []  # (dt, url, image_url)
+        valid_entries: list[tuple[datetime, str, str, str]] = []  # (dt, url, title, image_url)
+        seen_urls: set[str] = set()
         for entry in entries:
             title = str(entry.get("title") or "").strip()
             link = str(entry.get("link") or "").strip()
@@ -517,13 +335,16 @@ def verify_candidate(candidate: CandidateFeed, now_utc: datetime) -> Verificatio
                         break
             if not title or not link or not link.startswith(("http://", "https://")):
                 continue
+            if link in seen_urls:
+                continue
             if is_blocked_media_link(link, title):
                 continue
             dt = parse_strict_timestamp(entry)
             if dt is None:
                 continue
+            seen_urls.add(link)
             img = extract_rss_image(entry, link)
-            valid_entries.append((dt, link, img))
+            valid_entries.append((dt, link, title, img))
 
         if len(valid_entries) < MIN_VALID_RSS_ITEMS:
             return VerificationResult(
@@ -538,10 +359,10 @@ def verify_candidate(candidate: CandidateFeed, now_utc: datetime) -> Verificatio
         latest_str = latest_dt.strftime("%Y-%m-%d")
 
         # Determine canonical publisher domain from actual article URLs
-        domain_counts = Counter(extract_domain(u) for _, u, _ in valid_entries if extract_domain(u))
+        domain_counts = Counter(extract_domain(u) for _, u, _, _ in valid_entries if extract_domain(u))
         domain = domain_counts.most_common(1)[0][0] if domain_counts else extract_domain(candidate.url)
 
-        # Reject feeds that have been dead/frozen for weeks (e.g. VOA frozen since 2025)
+        # Reject stale/frozen feeds (e.g. VOA frozen since 2025)
         if latest_dt < now_utc - timedelta(days=MAX_STALE_DAYS):
             return VerificationResult(
                 candidate,
@@ -552,8 +373,8 @@ def verify_candidate(candidate: CandidateFeed, now_utc: datetime) -> Verificatio
                 latest_published=latest_str,
             )
 
-        # Criterion 4: cover image ratio
-        with_img = sum(1 for _, _, img in valid_entries if img)
+        # Criterion 2: cover image ratio
+        with_img = sum(1 for _, _, _, img in valid_entries if img)
         image_ratio = with_img / len(valid_entries)
         if image_ratio < MIN_IMAGE_RATIO:
             return VerificationResult(
@@ -566,75 +387,164 @@ def verify_candidate(candidate: CandidateFeed, now_utc: datetime) -> Verificatio
                 latest_published=latest_str,
             )
 
-        # Criteria 2 & 3: probe 2 newest articles for full-text extraction >= 900 chars
-        sample_urls = [u for _, u, _ in valid_entries[:SAMPLE_ARTICLE_COUNT]]
-        lengths: list[int] = []
-        errors: list[str] = []
-        for url in sample_urls:
-            text_len, err = probe_article_fulltext(session, url)
-            lengths.append(text_len)
-            if err:
-                errors.append(err)
+        # Criteria 3 & 4: strict per-article validation on 5 newest articles (>= 4/5 must pass)
+        samples = valid_entries[:SAMPLE_ARTICLE_COUNT]
+        passed_count = 0
+        passed_word_counts: list[int] = []
+        fail_reasons: Counter[str] = Counter()
 
-        passed_samples = sum(1 for length in lengths if length >= MIN_FULLTEXT_CHARS)
-        avg_len = int(round(sum(lengths) / len(lengths))) if lengths else 0
+        for _, sample_url, sample_title, _ in samples:
+            accepted, reason, meta = fetch_and_validate_article(
+                url=sample_url,
+                title=sample_title,
+                session=session,
+                domain_pacer=pacer,
+                timeout=FETCH_TIMEOUT,
+            )
+            if accepted:
+                passed_count += 1
+                wc = int(meta.get("word_count") or 0)
+                if wc > 0:
+                    passed_word_counts.append(wc)
+            else:
+                fail_reasons[categorize_reject_reason(reason)] += 1
 
-        if passed_samples < 1:
-            reason_detail = "; ".join(errors) if errors else f"short text ({lengths})"
+        avg_wc = (
+            int(round(sum(passed_word_counts) / len(passed_word_counts)))
+            if passed_word_counts
+            else 0
+        )
+
+        if passed_count < MIN_PASSING_SAMPLES:
+            reason_summary = ", ".join(f"{k}:{v}" for k, v in fail_reasons.most_common())
             return VerificationResult(
                 candidate,
                 False,
-                f"full-text fail: {reason_detail}",
+                f"strict full-text {passed_count}/{len(samples)} (< {MIN_PASSING_SAMPLES}): {reason_summary}",
                 domain=domain,
                 valid_rss_items=len(valid_entries),
                 image_ratio=image_ratio,
-                sample_lengths=tuple(lengths),
-                avg_text_length=avg_len,
+                passed_samples=passed_count,
+                tested_samples=len(samples),
+                avg_word_count=avg_wc,
                 latest_published=latest_str,
             )
 
         return VerificationResult(
             candidate,
             True,
-            "OK",
+            f"OK ({passed_count}/{len(samples)})",
             domain=domain,
             valid_rss_items=len(valid_entries),
             image_ratio=image_ratio,
-            sample_lengths=tuple(lengths),
-            avg_text_length=avg_len,
+            passed_samples=passed_count,
+            tested_samples=len(samples),
+            avg_word_count=avg_wc,
             latest_published=latest_str,
         )
     finally:
         session.close()
 
 
+def write_approved_sources(approved: list[dict[str, Any]], force: bool = False) -> bool:
+    """Atomically write scripts/approved_sources.json.
+    Skips rewriting if the approved source identities (url, source, domain,
+    category, cefr, sourceTier) are unchanged so weekly CI avoids no-op commits.
+    """
+    def _identity_key(items: list[dict[str, Any]]) -> list[tuple[str, ...]]:
+        return [
+            (
+                str(x.get("url") or ""),
+                str(x.get("source") or ""),
+                str(x.get("domain") or ""),
+                str(x.get("category") or ""),
+                str(x.get("cefr") or ""),
+                str(x.get("sourceTier") or ""),
+            )
+            for x in items
+        ]
+
+    if not force and APPROVED_SOURCES_PATH.exists():
+        try:
+            existing = json.loads(APPROVED_SOURCES_PATH.read_text(encoding="utf-8"))
+            if isinstance(existing, list) and _identity_key(existing) == _identity_key(approved):
+                logger.info(
+                    "Approved source list unchanged (%d sources); keeping %s untouched.",
+                    len(approved),
+                    APPROVED_SOURCES_PATH.name,
+                )
+                return False
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    content = json.dumps(approved, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(APPROVED_SOURCES_PATH.parent),
+        prefix=".approved_sources_",
+        suffix=".tmp",
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+        os.replace(tmp_name, APPROVED_SOURCES_PATH)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+    return True
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify official RSS sources for NEWSFOX.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Rewrite scripts/approved_sources.json even if source identities are unchanged.",
+    )
+    args = parser.parse_args()
+
     now_utc = datetime.now(timezone.utc).replace(microsecond=0)
     verified_at = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-    logger.info("Verifying %d official RSS candidate sources...", len(CANDIDATE_FEEDS))
+    logger.info(
+        "Verifying %d official RSS candidate sources (%d samples/source, >= %d/%d required)...",
+        len(CANDIDATE_FEEDS),
+        SAMPLE_ARTICLE_COUNT,
+        MIN_PASSING_SAMPLES,
+        SAMPLE_ARTICLE_COUNT,
+    )
 
-    results: list[VerificationResult] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
-        futures = [executor.submit(verify_candidate, cand, now_utc) for cand in CANDIDATE_FEEDS]
-        for future in futures:
-            results.append(future.result())
+    pacer = DomainPacer(min_delay=DOMAIN_MIN_DELAY)
+    results_by_url: dict[str, VerificationResult] = {}
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=VERIFY_WORKERS) as executor:
+        futures = {
+            executor.submit(verify_candidate, cand, now_utc, pacer): cand.url
+            for cand in CANDIDATE_FEEDS
+        }
+        for future in concurrent.futures.as_completed(futures):
+            res = future.result()
+            results_by_url[res.candidate.url] = res
+
+    # Preserve deterministic candidate ordering
+    results = [results_by_url[c.url] for c in CANDIDATE_FEEDS]
 
     # Print formatted report table
-    print("\n" + "=" * 124)
+    print("\n" + "=" * 134)
     print(
         f"{'STATUS':<7} | {'CATEGORY':<10} | {'CEFR':<4} | {'SOURCE':<27} | "
-        f"{'DOMAIN':<20} | {'RSS':>3} | {'IMG%':>4} | {'AVG_TXT':>7} | REASON"
+        f"{'DOMAIN':<20} | {'RSS':>3} | {'IMG%':>4} | {'PASS':>4} | {'AVG_W':>5} | REASON"
     )
-    print("-" * 124)
+    print("-" * 134)
     for res in results:
         status = "PASS" if res.passed else "REJECT"
         img_pct = f"{res.image_ratio * 100:3.0f}%" if res.valid_rss_items else "  -"
+        sample_str = f"{res.passed_samples}/{res.tested_samples}" if res.tested_samples else "  -"
         print(
             f"{status:<7} | {res.candidate.category:<10} | {res.candidate.cefr:<4} | "
             f"{res.candidate.source:<27} | {res.domain[:20]:<20} | "
-            f"{res.valid_rss_items:>3} | {img_pct:>4} | {res.avg_text_length:>7} | {res.reason}"
+            f"{res.valid_rss_items:>3} | {img_pct:>4} | {sample_str:>4} | {res.avg_word_count:>5} | {res.reason}"
         )
-    print("=" * 124)
+    print("=" * 134)
 
     approved = [
         {
@@ -644,17 +554,13 @@ def main() -> int:
             "category": res.candidate.category,
             "cefr": res.candidate.cefr,
             "sourceTier": "official",
-            "avgTextLength": res.avg_text_length,
+            "avgWordCount": res.avg_word_count,
+            "passRate": f"{res.passed_samples}/{res.tested_samples}",
             "verifiedAt": verified_at,
         }
         for res in results
         if res.passed
     ]
-
-    APPROVED_SOURCES_PATH.write_text(
-        json.dumps(approved, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
 
     pass_by_cat = Counter(r.candidate.category for r in results if r.passed)
     fail_by_cat = Counter(r.candidate.category for r in results if not r.passed)
@@ -668,7 +574,18 @@ def main() -> int:
         "By CEFR (PASS): "
         + ", ".join(f"{lvl}={pass_by_cefr.get(lvl, 0)}" for lvl in ("A2", "B1", "B2", "C1"))
     )
-    print(f"Saved approved sources to: {APPROVED_SOURCES_PATH}")
+
+    if len(approved) < MIN_APPROVED_SOURCES_SAFEGUARD:
+        logger.error(
+            "Only %d sources passed (minimum safeguard: %d). Aborting without overwriting %s.",
+            len(approved),
+            MIN_APPROVED_SOURCES_SAFEGUARD,
+            APPROVED_SOURCES_PATH,
+        )
+        return 1
+
+    changed = write_approved_sources(approved, force=args.force)
+    print(f"Approved sources file: {APPROVED_SOURCES_PATH} (updated={changed})")
 
     under_min = [c for c in CATEGORIES if pass_by_cat.get(c, 0) < 3]
     if under_min:
