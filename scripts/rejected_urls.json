@@ -63,6 +63,10 @@
     "reason": "too_short: 69 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "abc.net.au/news/2026-12-20/joe-root-century-south-africa-england-test-series/107520942": {
+    "reason": "too_short: 66 words < 220",
+    "rejectedAt": "2026-12-19T22:52:17Z"
+  },
   "bbc.co.uk/news/articles/c3dky111m40o": {
     "reason": "fetch_error: timeout",
     "rejectedAt": "2026-12-19T08:29:46Z"
@@ -270,6 +274,10 @@
   "channelnewsasia.com/world/italy-lampedusa-shipwreck-migrants-death-toll-19-6727236": {
     "reason": "too_short: 210 words < 220",
     "rejectedAt": "2026-12-19T19:37:16Z"
+  },
+  "channelnewsasia.com/world/yemen-houthi-threaten-saudi-port-ras-isa-6727426": {
+    "reason": "too_short: 7 sentences < 8",
+    "rejectedAt": "2026-12-19T22:52:17Z"
   },
   "e.vnexpress.net/infographics/business/hcmc-pushes-for-investment-in-six-industrial-parks-worth-over-2b-5157351.html": {
     "reason": "too_short: 36 words < 220",
@@ -511,13 +519,25 @@
     "reason": "truncated: audio/radio transcript",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them": {
+    "reason": "too_short: 53 words < 220",
+    "rejectedAt": "2026-12-19T22:52:17Z"
+  },
   "npr.org/2026/12/19/nx-s1-6081459/consumer-expert-katie-thomas-on-what-holiday-spending-says-about-the-economy": {
     "reason": "too_short: 58 words < 220",
     "rejectedAt": "2026-12-19T13:55:45Z"
   },
+  "npr.org/2026/12/19/nx-s1-6081490/rare-reporting-from-inside-sudans-darfur-region-amid-civil-war": {
+    "reason": "too_short: 48 words < 220",
+    "rejectedAt": "2026-12-19T22:52:17Z"
+  },
   "npr.org/2026/12/19/nx-s1-6083869/where-did-nike-go-wrong-retail-analyst-matt-powell-on-how-it-lost-its-footing": {
     "reason": "too_short: 125 words < 220",
     "rejectedAt": "2026-12-19T13:55:45Z"
+  },
+  "npr.org/2026/12/19/nx-s1-6085467/california-bans-quartz-countertop-fabrication": {
+    "reason": "too_short: 69 words < 220",
+    "rejectedAt": "2026-12-19T22:52:17Z"
   },
   "npr.org/sections/planet-money/2026/12/16/g-s1-158956/what-creates-a-successful-entrepreneur-early-work-experience-may-matter-more-than-startup-money": {
     "reason": "blocked: HTTP 403",
