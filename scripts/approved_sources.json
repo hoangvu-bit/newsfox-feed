@@ -1,23 +1,14 @@
 [
   {
-    "url": "https://feeds.npr.org/1019/rss.xml",
-    "source": "NPR Technology",
-    "domain": "npr.org",
-    "category": "Technology",
-    "cefr": "B1",
-    "sourceTier": "official",
-    "avgTextLength": 114660,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
     "url": "https://globalnews.ca/tech/feed/",
     "source": "Global News Tech",
     "domain": "globalnews.ca",
     "category": "Technology",
     "cefr": "B1",
     "sourceTier": "official",
-    "avgTextLength": 5130,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 728,
+    "passRate": "4/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
@@ -26,8 +17,9 @@
     "category": "Technology",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 2852,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 986,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://www.zdnet.com/news/rss.xml",
@@ -36,8 +28,9 @@
     "category": "Technology",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 4175,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 447,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://www.techradar.com/rss",
@@ -46,8 +39,20 @@
     "category": "Technology",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 4222,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 1528,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
+  },
+  {
+    "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+    "source": "Ars Technica",
+    "domain": "arstechnica.com",
+    "category": "Technology",
+    "cefr": "C1",
+    "sourceTier": "official",
+    "avgWordCount": 296,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml",
@@ -56,8 +61,9 @@
     "category": "Technology",
     "cefr": "C1",
     "sourceTier": "official",
-    "avgTextLength": 7901,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 1153,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://spectrum.ieee.org/feeds/feed.rss",
@@ -66,18 +72,9 @@
     "category": "Technology",
     "cefr": "C1",
     "sourceTier": "official",
-    "avgTextLength": 7223,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://feeds.npr.org/1007/rss.xml",
-    "source": "NPR Science",
-    "domain": "npr.org",
-    "category": "Science",
-    "cefr": "B1",
-    "sourceTier": "official",
-    "avgTextLength": 4032,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 1050,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
@@ -86,8 +83,9 @@
     "category": "Science",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 2311,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 503,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://www.space.com/feeds/all",
@@ -96,18 +94,9 @@
     "category": "Science",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 3976,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://www.livescience.com/feeds/all",
-    "source": "Live Science",
-    "domain": "livescience.com",
-    "category": "Science",
-    "cefr": "B2",
-    "sourceTier": "official",
-    "avgTextLength": 4933,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 672,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://theconversation.com/global/articles.atom",
@@ -116,18 +105,9 @@
     "category": "Science",
     "cefr": "C1",
     "sourceTier": "official",
-    "avgTextLength": 6716,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://www.nasa.gov/news-release/feed/",
-    "source": "NASA News",
-    "domain": "nasa.gov",
-    "category": "Science",
-    "cefr": "C1",
-    "sourceTier": "official",
-    "avgTextLength": 2245,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 998,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://e.vnexpress.net/rss/news.rss",
@@ -136,8 +116,9 @@
     "category": "World",
     "cefr": "B1",
     "sourceTier": "official",
-    "avgTextLength": 4248,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 627,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311",
@@ -146,18 +127,9 @@
     "category": "World",
     "cefr": "B1",
     "sourceTier": "official",
-    "avgTextLength": 3291,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://feeds.npr.org/1004/rss.xml",
-    "source": "NPR World",
-    "domain": "npr.org",
-    "category": "World",
-    "cefr": "B1",
-    "sourceTier": "official",
-    "avgTextLength": 4078,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 608,
+    "passRate": "4/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
@@ -166,18 +138,9 @@
     "category": "World",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 5722,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://www.abc.net.au/news/feed/2942460/rss.xml",
-    "source": "ABC News Australia",
-    "domain": "abc.net.au",
-    "category": "World",
-    "cefr": "B2",
-    "sourceTier": "official",
-    "avgTextLength": 7195,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 646,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://e.vnexpress.net/rss/business.rss",
@@ -186,8 +149,9 @@
     "category": "Business",
     "cefr": "B1",
     "sourceTier": "official",
-    "avgTextLength": 2304,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 558,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936",
@@ -196,18 +160,9 @@
     "category": "Business",
     "cefr": "B1",
     "sourceTier": "official",
-    "avgTextLength": 3291,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://feeds.npr.org/1006/rss.xml",
-    "source": "NPR Business",
-    "domain": "npr.org",
-    "category": "Business",
-    "cefr": "B1",
-    "sourceTier": "official",
-    "avgTextLength": 7804,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 572,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
@@ -216,8 +171,9 @@
     "category": "Business",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 6300,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 672,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://www.abc.net.au/news/feed/51892/rss.xml",
@@ -226,8 +182,9 @@
     "category": "Business",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 3069,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 694,
+    "passRate": "4/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://e.vnexpress.net/rss/life.rss",
@@ -236,18 +193,9 @@
     "category": "Lifestyle",
     "cefr": "A2",
     "sourceTier": "official",
-    "avgTextLength": 3042,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://e.vnexpress.net/rss/travel.rss",
-    "source": "VnExpress Travel",
-    "domain": "e.vnexpress.net",
-    "category": "Lifestyle",
-    "cefr": "A2",
-    "sourceTier": "official",
-    "avgTextLength": 1642,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 692,
+    "passRate": "4/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://globalnews.ca/lifestyle/feed/",
@@ -256,18 +204,9 @@
     "category": "Lifestyle",
     "cefr": "A2",
     "sourceTier": "official",
-    "avgTextLength": 4022,
-    "verifiedAt": "2026-12-18T06:37:59Z"
-  },
-  {
-    "url": "https://feeds.npr.org/1128/rss.xml",
-    "source": "NPR Health & Life",
-    "domain": "npr.org",
-    "category": "Lifestyle",
-    "cefr": "B1",
-    "sourceTier": "official",
-    "avgTextLength": 67274,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 1048,
+    "passRate": "4/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://globalnews.ca/health/feed/",
@@ -276,8 +215,9 @@
     "category": "Lifestyle",
     "cefr": "B1",
     "sourceTier": "official",
-    "avgTextLength": 3494,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 664,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   },
   {
     "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
@@ -286,7 +226,8 @@
     "category": "Lifestyle",
     "cefr": "B2",
     "sourceTier": "official",
-    "avgTextLength": 1862,
-    "verifiedAt": "2026-12-18T06:37:59Z"
+    "avgWordCount": 996,
+    "passRate": "5/5",
+    "verifiedAt": "2026-12-20T07:22:08Z"
   }
 ]
