@@ -67,6 +67,10 @@
     "reason": "too_short: 66 words < 220",
     "rejectedAt": "2026-12-19T22:52:17Z"
   },
+  "abc.net.au/news/2026-12-20/sydney-thunder-sixers-bbl-last-ball/107521018": {
+    "reason": "too_short: 61 words < 220",
+    "rejectedAt": "2026-12-20T04:14:04Z"
+  },
   "bbc.co.uk/news/articles/c3dky111m40o": {
     "reason": "fetch_error: timeout",
     "rejectedAt": "2026-12-19T08:29:46Z"
@@ -270,6 +274,10 @@
   "channelnewsasia.com/business/vietnam-vietjet-aviation-airbus-international-routes-6726556": {
     "reason": "too_short: 211 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "channelnewsasia.com/world/cyberattack-online-services-australia-home-affairs-department-6727676": {
+    "reason": "too_short: 204 words < 220",
+    "rejectedAt": "2026-12-20T04:14:04Z"
   },
   "channelnewsasia.com/world/italy-lampedusa-shipwreck-migrants-death-toll-19-6727236": {
     "reason": "too_short: 210 words < 220",
