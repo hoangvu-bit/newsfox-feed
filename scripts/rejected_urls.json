@@ -295,6 +295,10 @@
     "reason": "too_short: 204 words < 220",
     "rejectedAt": "2026-12-20T04:14:04Z"
   },
+  "channelnewsasia.com/world/four-pakistani-killed-iran-attack-foreign-ministry-6728236": {
+    "reason": "too_short: 198 words < 220",
+    "rejectedAt": "2026-12-20T19:52:03Z"
+  },
   "channelnewsasia.com/world/italy-lampedusa-shipwreck-migrants-death-toll-19-6727236": {
     "reason": "too_short: 210 words < 220",
     "rejectedAt": "2026-12-19T19:37:16Z"
