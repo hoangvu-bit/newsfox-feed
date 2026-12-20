@@ -71,6 +71,10 @@
     "reason": "too_short: 61 words < 220",
     "rejectedAt": "2026-12-20T04:14:04Z"
   },
+  "abc.net.au/news/2026-12-21/qantaslink-flight-cancellations-strike/107522762": {
+    "reason": "too_short: 47 words < 220",
+    "rejectedAt": "2026-12-20T23:11:27Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-20T14:10:15Z"
@@ -279,6 +283,10 @@
     "reason": "too_short: 119 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
   },
+  "channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351": {
+    "reason": "too_short: 163 words < 220",
+    "rejectedAt": "2026-12-20T23:11:27Z"
+  },
   "channelnewsasia.com/business/microsoft-speeds-up-post-quantum-encryption-overhaul-after-nsa-warning-ai-threats-6726101": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-19T08:29:46Z"
@@ -286,6 +294,10 @@
   "channelnewsasia.com/business/openai-faces-harsher-demands-lenders-ft-reports-6727936": {
     "reason": "too_short: 212 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
+  },
+  "channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371": {
+    "reason": "too_short: 183 words < 220",
+    "rejectedAt": "2026-12-20T23:11:27Z"
   },
   "channelnewsasia.com/business/vietnam-vietjet-aviation-airbus-international-routes-6726556": {
     "reason": "too_short: 211 words < 220",
@@ -410,6 +422,10 @@
   "globalnews.ca/news/12195530/alberta-government-cyberattack": {
     "reason": "truncated: abrupt ending ('e personal information of Albertans was…')",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "globalnews.ca/news/12200462/canada-cybersecurity-warnings-reaction": {
+    "reason": "too_short: 143 words < 220",
+    "rejectedAt": "2026-12-20T23:11:27Z"
   },
   "livescience.com/animals/ancient-cave-bear-graveyard-uncovered-in-the-alps-could-reveal-lost-ice-age-ecosystem": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
