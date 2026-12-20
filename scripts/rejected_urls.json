@@ -71,6 +71,14 @@
     "reason": "too_short: 61 words < 220",
     "rejectedAt": "2026-12-20T04:14:04Z"
   },
+  "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
+    "reason": "too_short: 7 sentences < 8",
+    "rejectedAt": "2026-12-20T14:10:15Z"
+  },
+  "arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day": {
+    "reason": "too_short: 6 sentences < 8",
+    "rejectedAt": "2026-12-20T14:10:15Z"
+  },
   "bbc.co.uk/news/articles/c3dky111m40o": {
     "reason": "fetch_error: timeout",
     "rejectedAt": "2026-12-19T08:29:46Z"
@@ -267,9 +275,17 @@
     "reason": "too_short: 1 sentences < 8",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "channelnewsasia.com/business/cyberattack-disrupts-libyan-state-websites-6727971": {
+    "reason": "too_short: 119 words < 220",
+    "rejectedAt": "2026-12-20T14:10:15Z"
+  },
   "channelnewsasia.com/business/microsoft-speeds-up-post-quantum-encryption-overhaul-after-nsa-warning-ai-threats-6726101": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "channelnewsasia.com/business/openai-faces-harsher-demands-lenders-ft-reports-6727936": {
+    "reason": "too_short: 212 words < 220",
+    "rejectedAt": "2026-12-20T14:10:15Z"
   },
   "channelnewsasia.com/business/vietnam-vietjet-aviation-airbus-international-routes-6726556": {
     "reason": "too_short: 211 words < 220",
@@ -315,9 +331,17 @@
     "reason": "too_short: 167 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "e.vnexpress.net/news/business/markets/gold-prices-add-0-37-5157522.html": {
+    "reason": "too_short: 158 words < 220",
+    "rejectedAt": "2026-12-20T14:10:15Z"
+  },
   "e.vnexpress.net/news/business/markets/gold-prices-slip-0-37-5157877.html": {
     "reason": "too_short: 160 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "e.vnexpress.net/news/business/markets/singapore-s-popular-hokkien-mee-stall-xiao-di-to-close-serangoon-north-outlet-after-15-years-5158160.html": {
+    "reason": "too_short: 218 words < 220",
+    "rejectedAt": "2026-12-20T14:10:15Z"
   },
   "e.vnexpress.net/news/business/quiz/which-southeast-asian-country-consumes-the-most-coffee-5157280.html": {
     "reason": "too_short: 15 words < 220",
