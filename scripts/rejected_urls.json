@@ -295,6 +295,14 @@
     "reason": "too_short: 212 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
   },
+  "channelnewsasia.com/business/prm-technology-and-youibot-launch-hong-kong-ipos-worth-up-126-million-6728781": {
+    "reason": "too_short: 171 words < 220",
+    "rejectedAt": "2026-12-21T04:43:39Z"
+  },
+  "channelnewsasia.com/business/south-korea-says-central-bank-move-will-not-undermine-boks-creditworthiness-or-independence-6728931": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-21T04:43:39Z"
+  },
   "channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371": {
     "reason": "too_short: 183 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
