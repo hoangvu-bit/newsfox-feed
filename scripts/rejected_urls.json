@@ -87,6 +87,10 @@
     "reason": "truncated: abrupt ending ('ll probably make for some grim reading …')",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
+  "abc.net.au/news/2026-12-23/resale-profits-erode-australia-housing-downturn-property-sales/107526716": {
+    "reason": "truncated: abrupt ending ('Loading...')",
+    "rejectedAt": "2026-12-22T18:56:29Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-20T14:10:15Z"
@@ -339,6 +343,10 @@
     "reason": "too_short: 3 sentences < 8",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
+  "channelnewsasia.com/business/israel-signs-780-million-deal-nebius-ai-computing-power-6732076": {
+    "reason": "too_short: 202 words < 220",
+    "rejectedAt": "2026-12-22T18:56:29Z"
+  },
   "channelnewsasia.com/business/italy-competition-authority-opens-probes-google-and-microsoft-6730406": {
     "reason": "too_short: 79 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
@@ -386,6 +394,10 @@
   "channelnewsasia.com/business/south-korea-says-central-bank-move-will-not-undermine-boks-creditworthiness-or-independence-6728931": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-21T04:43:39Z"
+  },
+  "channelnewsasia.com/business/sp-downgrades-nvidia-rating-aa-6732576": {
+    "reason": "too_short: 60 words < 220",
+    "rejectedAt": "2026-12-22T18:56:29Z"
   },
   "channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371": {
     "reason": "too_short: 183 words < 220",
@@ -746,5 +758,9 @@
   "spectrum.ieee.org/poetry-for-engineers-odysseus": {
     "reason": "too_short: 142 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
+    "reason": "too_short: 157 words < 220",
+    "rejectedAt": "2026-12-22T18:56:29Z"
   }
 }
