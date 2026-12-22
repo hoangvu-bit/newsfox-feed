@@ -67,6 +67,10 @@
     "reason": "too_short: 66 words < 220",
     "rejectedAt": "2026-12-19T22:52:17Z"
   },
+  "abc.net.au/news/2026-12-20/qantaslink-industrial-action/107521250": {
+    "reason": "truncated: abrupt ending ('Loading...')",
+    "rejectedAt": "2026-12-22T01:59:58Z"
+  },
   "abc.net.au/news/2026-12-20/sydney-thunder-sixers-bbl-last-ball/107521018": {
     "reason": "too_short: 61 words < 220",
     "rejectedAt": "2026-12-20T04:14:04Z"
@@ -291,9 +295,17 @@
     "reason": "too_short: 209 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
+  "channelnewsasia.com/business/anthropic-launches-claude-56-models-tighter-safeguards-6730536": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-22T01:59:58Z"
+  },
   "channelnewsasia.com/business/cyberattack-disrupts-libyan-state-websites-6727971": {
     "reason": "too_short: 119 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
+  },
+  "channelnewsasia.com/business/erie-indemnity-says-unauthorized-party-stole-insurance-policy-claims-data-6730736": {
+    "reason": "too_short: 193 words < 220",
+    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351": {
     "reason": "too_short: 163 words < 220",
@@ -307,9 +319,17 @@
     "reason": "too_short: 79 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
+  "channelnewsasia.com/business/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming-6730406": {
+    "reason": "too_short: 202 words < 220",
+    "rejectedAt": "2026-12-22T01:59:58Z"
+  },
   "channelnewsasia.com/business/microsoft-speeds-up-post-quantum-encryption-overhaul-after-nsa-warning-ai-threats-6726101": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "channelnewsasia.com/business/new-zealands-trade-window-says-cyber-incident-exposed-2443-user-records-6730611": {
+    "reason": "too_short: 158 words < 220",
+    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "channelnewsasia.com/business/openai-anthropic-float-selling-access-unreleased-models-in-multi-million-dollar-deals-axios-reports-6730036": {
     "reason": "too_short: 78 words < 220",
@@ -327,6 +347,10 @@
     "reason": "too_short: 171 words < 220",
     "rejectedAt": "2026-12-21T04:43:39Z"
   },
+  "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-6730311": {
+    "reason": "too_short: 207 words < 220",
+    "rejectedAt": "2026-12-22T01:59:58Z"
+  },
   "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-nikkei-reports-6730311": {
     "reason": "too_short: 154 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
@@ -338,6 +362,10 @@
   "channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371": {
     "reason": "too_short: 183 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
+  },
+  "channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741": {
+    "reason": "too_short: 178 words < 220",
+    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "channelnewsasia.com/business/vietnam-vietjet-aviation-airbus-international-routes-6726556": {
     "reason": "too_short: 211 words < 220",
@@ -434,6 +462,10 @@
   "e.vnexpress.net/news/life/vogue/princess-diana-s-revenge-dress-sells-for-5-8m-at-auction-5154914.html": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "e.vnexpress.net/news/news/brainteaser/which-asian-country-has-the-world-s-tallest-hydropower-dam-5157723.html": {
+    "reason": "too_short: 0 words < 220",
+    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "e.vnexpress.net/news/travel/asiana-airlines-to-end-38-year-operation-after-wednesday-flight-5156750.html": {
     "reason": "too_short: 160 words < 220",
