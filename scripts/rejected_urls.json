@@ -83,6 +83,10 @@
     "reason": "too_short: 47 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
   },
+  "abc.net.au/news/2026-12-22/asx-markets-business-live-news-dec22-2026/107523828": {
+    "reason": "truncated: abrupt ending ('ll probably make for some grim reading …')",
+    "rejectedAt": "2026-12-22T11:09:26Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-20T14:10:15Z"
@@ -295,9 +299,17 @@
     "reason": "too_short: 209 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
+  "channelnewsasia.com/business/anthropic-expects-self-improving-ai-arrive-next-summer-ft-reports-6731336": {
+    "reason": "too_short: 100 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
+  },
   "channelnewsasia.com/business/anthropic-launches-claude-56-models-tighter-safeguards-6730536": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-22T01:59:58Z"
+  },
+  "channelnewsasia.com/business/britain-public-finances-risk-huge-hit-ai-rollout-think-tank-warns-6731586": {
+    "reason": "too_short: 5 sentences < 8",
+    "rejectedAt": "2026-12-22T11:09:26Z"
   },
   "channelnewsasia.com/business/cyberattack-disrupts-libyan-state-websites-6727971": {
     "reason": "too_short: 119 words < 220",
@@ -307,9 +319,21 @@
     "reason": "too_short: 193 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
+  "channelnewsasia.com/business/europes-november-car-registrations-rise-chinese-automakers-gain-market-share-6731321": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-22T11:09:26Z"
+  },
   "channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351": {
     "reason": "too_short: 163 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
+  },
+  "channelnewsasia.com/business/germany-makes-scant-digital-progress-2021-trails-eu-peers-institute-says-6731706": {
+    "reason": "too_short: 190 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
+  },
+  "channelnewsasia.com/business/hk-regulator-exchange-probe-unauthorised-trades-13-brokers-6731286": {
+    "reason": "too_short: 216 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
   },
   "channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281": {
     "reason": "too_short: 3 sentences < 8",
@@ -318,6 +342,10 @@
   "channelnewsasia.com/business/italy-competition-authority-opens-probes-google-and-microsoft-6730406": {
     "reason": "too_short: 79 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
+  },
+  "channelnewsasia.com/business/italy-cybersecurity-agency-warns-heightened-risk-attacks-over-holidays-6731541": {
+    "reason": "too_short: 207 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
   },
   "channelnewsasia.com/business/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming-6730406": {
     "reason": "too_short: 202 words < 220",
@@ -403,9 +431,17 @@
     "reason": "too_short: 213 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
   },
+  "e.vnexpress.net/news/business/economy/glass-exports-hit-record-1-5b-in-11-months-5158990.html": {
+    "reason": "too_short: 195 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
+  },
   "e.vnexpress.net/news/business/markets/dollar-drops-0-23-against-dong-5157593.html": {
     "reason": "too_short: 111 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "e.vnexpress.net/news/business/markets/dollar-drops-0-23-against-dong-5158960.html": {
+    "reason": "too_short: 199 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-falls-against-dong-on-black-market-5156778.html": {
     "reason": "too_short: 185 words < 220",
@@ -430,6 +466,10 @@
   "e.vnexpress.net/news/business/markets/gold-prices-add-0-37-5157522.html": {
     "reason": "too_short: 158 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
+  },
+  "e.vnexpress.net/news/business/markets/gold-prices-dip-0-74-5158916.html": {
+    "reason": "too_short: 161 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
   },
   "e.vnexpress.net/news/business/markets/gold-prices-slip-0-37-5157877.html": {
     "reason": "too_short: 160 words < 220",
@@ -462,6 +502,10 @@
   "e.vnexpress.net/news/life/vogue/princess-diana-s-revenge-dress-sells-for-5-8m-at-auction-5154914.html": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-19T08:29:46Z"
+  },
+  "e.vnexpress.net/news/news/215-kg-tuna-that-took-three-vietnamese-fishermen-an-hour-to-haul-aboard-sells-for-1-200-5158966.html": {
+    "reason": "too_short: 205 words < 220",
+    "rejectedAt": "2026-12-22T11:09:26Z"
   },
   "e.vnexpress.net/news/news/brainteaser/which-asian-country-has-the-world-s-tallest-hydropower-dam-5157723.html": {
     "reason": "too_short: 0 words < 220",
