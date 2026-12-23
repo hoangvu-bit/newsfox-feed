@@ -135,6 +135,10 @@
     "reason": "too_short: 202 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
+  "channelnewsasia.com/business/london-court-judge-upholds-asset-freezing-order-against-radiant-world-6734411": {
+    "reason": "too_short: 116 words < 220",
+    "rejectedAt": "2026-12-23T18:49:31Z"
+  },
   "channelnewsasia.com/business/new-zealands-trade-window-says-cyber-incident-exposed-2443-user-records-6730611": {
     "reason": "too_short: 158 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
@@ -190,6 +194,10 @@
   "channelnewsasia.com/business/us-regulator-approves-tims-sparkle-sale-italian-state-led-consortium-6733841": {
     "reason": "too_short: 189 words < 220",
     "rejectedAt": "2026-12-23T11:16:01Z"
+  },
+  "channelnewsasia.com/business/us-senator-warns-meta-google-openai-spacex-against-whistleblower-retaliation-6734716": {
+    "reason": "too_short: 170 words < 220",
+    "rejectedAt": "2026-12-23T18:49:31Z"
   },
   "channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741": {
     "reason": "too_short: 178 words < 220",
@@ -291,14 +299,6 @@
     "reason": "too_short: 143 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
   },
-  "livescience.com/health/neuroscience/well-be-able-to-expand-that-horizon-new-study-aims-to-analyze-the-ways-people-are-using-psychedelics-in-the-wild": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T13:55:45Z"
-  },
-  "livescience.com/planet-earth/plants/are-some-trees-immortal": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T13:55:45Z"
-  },
   "livescience.com/space/comets/farting-comet-does-something-never-seen-before": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
     "rejectedAt": "2026-12-19T19:37:16Z"
@@ -307,17 +307,9 @@
     "reason": "too_short: 53 words < 220",
     "rejectedAt": "2026-12-19T22:52:17Z"
   },
-  "npr.org/2026/12/19/nx-s1-6081459/consumer-expert-katie-thomas-on-what-holiday-spending-says-about-the-economy": {
-    "reason": "too_short: 58 words < 220",
-    "rejectedAt": "2026-12-19T13:55:45Z"
-  },
   "npr.org/2026/12/19/nx-s1-6081490/rare-reporting-from-inside-sudans-darfur-region-amid-civil-war": {
     "reason": "too_short: 48 words < 220",
     "rejectedAt": "2026-12-19T22:52:17Z"
-  },
-  "npr.org/2026/12/19/nx-s1-6083869/where-did-nike-go-wrong-retail-analyst-matt-powell-on-how-it-lost-its-footing": {
-    "reason": "too_short: 125 words < 220",
-    "rejectedAt": "2026-12-19T13:55:45Z"
   },
   "npr.org/2026/12/19/nx-s1-6085467/california-bans-quartz-countertop-fabrication": {
     "reason": "too_short: 69 words < 220",
@@ -326,6 +318,10 @@
   "spectrum.ieee.org/poetry-for-engineers-odysseus": {
     "reason": "too_short: 142 words < 220",
     "rejectedAt": "2026-12-23T11:16:01Z"
+  },
+  "techradar.com/pro/get-an-rtx-5090-laptop-for-less-than-usd3-900-lenovos-16-inch-legion-pro-7i-with-1tb-ssd-and-32gb-ram-is-now-usd1-400-cheaper-with-microsofts-25-years-of-xbox-bundle": {
+    "reason": "truncated: transcript (16 speaker cues)",
+    "rejectedAt": "2026-12-23T18:49:31Z"
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
     "reason": "too_short: 157 words < 220",
