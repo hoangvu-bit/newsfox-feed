@@ -91,6 +91,10 @@
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-22T18:56:29Z"
   },
+  "abc.net.au/news/2026-12-23/woodside-ships-first-gas-from-scarborough-project/107356588": {
+    "reason": "too_short: 47 words < 220",
+    "rejectedAt": "2026-12-23T00:14:06Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-20T14:10:15Z"
@@ -311,6 +315,14 @@
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
+  "channelnewsasia.com/business/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack-6732786": {
+    "reason": "too_short: 166 words < 220",
+    "rejectedAt": "2026-12-23T00:14:06Z"
+  },
+  "channelnewsasia.com/business/bitcoin-rises-6-47580-6732826": {
+    "reason": "too_short: 58 words < 220",
+    "rejectedAt": "2026-12-23T00:14:06Z"
+  },
   "channelnewsasia.com/business/britain-public-finances-risk-huge-hit-ai-rollout-think-tank-warns-6731586": {
     "reason": "too_short: 5 sentences < 8",
     "rejectedAt": "2026-12-22T11:09:26Z"
@@ -375,6 +387,10 @@
     "reason": "too_short: 212 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
   },
+  "channelnewsasia.com/business/openai-mandates-safety-cases-inference-research-after-hugging-face-incident-6732771": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-23T00:14:06Z"
+  },
   "channelnewsasia.com/business/poland-tells-state-firms-boost-cybersecurity-spending-amid-growing-threats-6729836": {
     "reason": "too_short: 195 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
@@ -402,6 +418,10 @@
   "channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371": {
     "reason": "too_short: 183 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
+  },
+  "channelnewsasia.com/business/texas-scores-legal-win-in-suit-over-tiktoks-parental-controls-6732896": {
+    "reason": "too_short: 6 sentences < 8",
+    "rejectedAt": "2026-12-23T00:14:06Z"
   },
   "channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741": {
     "reason": "too_short: 178 words < 220",
@@ -438,6 +458,10 @@
   "e.vnexpress.net/infographics/business/hcmc-pushes-for-investment-in-six-industrial-parks-worth-over-2b-5157351.html": {
     "reason": "too_short: 36 words < 220",
     "rejectedAt": "2026-12-19T08:40:18Z"
+  },
+  "e.vnexpress.net/news/business/companies/retailer-marks-spencer-to-shut-40-year-old-singapore-outlet-5158727.html": {
+    "reason": "too_short: 135 words < 220",
+    "rejectedAt": "2026-12-23T00:14:06Z"
   },
   "e.vnexpress.net/news/business/companies/vietravel-airlines-chaired-by-banking-tycoon-do-quang-hien-s-son-rebrands-as-viet-phoenix-air-5157590.html": {
     "reason": "too_short: 213 words < 220",
