@@ -1,67 +1,11 @@
 {
-  "abc.net.au/news/2026-12-17/aflw-collingwood-tasmania-devils-senior-coach-randall-morecroft/107511236": {
-    "reason": "too_short: 51 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-17/australia-vs-new-zealand-second-test-day-one-live-updates/107510462": {
-    "reason": "too_long: 13801 words > 4500",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-17/ipl-australia-mahli-beardman-cricket-delhi-capitals/107509750": {
-    "reason": "too_short: 21 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-17/mitch-marsh-facing-lifetime-ipl-ban-liam-marsh-marco-jansen/107513986": {
-    "reason": "too_short: 71 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-17/surfing-pipe-masters-molly-picklum-carissa-moore/107509830": {
-    "reason": "too_short: 41 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-17/todd-greenberg-australia-new-zealand-test-pitches/107512388": {
-    "reason": "too_short: 66 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-18/australia-vs-new-zealand-second-test-day-two-live-updates/107515822": {
-    "reason": "too_long: 11793 words > 4500",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "abc.net.au/news/2026-12-18/cricket-australia-new-zealand-second-test-adelaide-oval-day-two/107514876": {
     "reason": "too_short: 47 words < 220",
     "rejectedAt": "2026-12-19T19:37:16Z"
   },
-  "abc.net.au/news/2026-12-18/property-group-seeks-buyer-for-david-jones-rundle-mall-store/107518724": {
-    "reason": "too_short: 69 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "abc.net.au/news/2026-12-18/rory-mcilory-almost-hits-hole-in-one-with-putter-donald-trump/107514956": {
     "reason": "too_short: 41 words < 220",
     "rejectedAt": "2026-12-19T19:37:16Z"
-  },
-  "abc.net.au/news/2026-12-19/australia-sri-lanka-odi-rained-out-medical-emergency/107519542": {
-    "reason": "too_short: 74 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-19/australia-vs-new-zealand-second-test-day-three-live-updates/107519736": {
-    "reason": "too_long: 11457 words > 4500",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-19/fuel-secure-christmas-mso-lift-july/107519866": {
-    "reason": "too_short: 84 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640": {
-    "reason": "too_short: 54 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-19/nba-josh-giddey-bulls-wembanyama-spurs-australian-record/107520248": {
-    "reason": "too_short: 42 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "abc.net.au/news/2026-12-19/rose-davies-cameron-myers-australian-athletics-2026-awards/107519660": {
-    "reason": "too_short: 69 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
   },
   "abc.net.au/news/2026-12-20/joe-root-century-south-africa-england-test-series/107520942": {
     "reason": "too_short: 66 words < 220",
@@ -87,6 +31,14 @@
     "reason": "truncated: abrupt ending ('ll probably make for some grim reading …')",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
+  "abc.net.au/news/2026-12-23/asx-markets-business-live-news/107530044": {
+    "reason": "too_long: 5102 words > 4500",
+    "rejectedAt": "2026-12-23T11:16:01Z"
+  },
+  "abc.net.au/news/2026-12-23/no-passenger-rail-for-mount-barker-says-transport-minister/107532034": {
+    "reason": "too_short: 83 words < 220",
+    "rejectedAt": "2026-12-23T11:16:01Z"
+  },
   "abc.net.au/news/2026-12-23/resale-profits-erode-australia-housing-downturn-property-sales/107526716": {
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-22T18:56:29Z"
@@ -103,205 +55,9 @@
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-20T14:10:15Z"
   },
-  "bbc.co.uk/news/articles/c3dky111m40o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c3pw4glkp202o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c3qj5nvq1dnxo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c5y4j3v7eydeo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c5y4jj91yrlyo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c60qjqldx1kxo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c61wrrqwve1do": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c63rg228pjrpo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c65y110zw4xwo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c65y1yde4ke1o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c6782k9gx8e5o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c6greryl1xlvo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c6grev7d0qn0o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c6kg7leedxvlo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c6n83kn8mmkjo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c6vg2y7zye99o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c6x28jdq151ro": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c6y80857zv9no": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/c8dx1ppy9e0zo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/c8zx9qzlpwk9o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cje399959w01o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cknv4v5pg1leo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cm3egn09pjgxo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cm752x02zy57o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cm8686wjj5z7o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cmde11wk203jo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cme36n37y96yo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cmly77yjwxz2o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cmp3v6yr055no": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cq782zn2p104o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
   "bbc.co.uk/news/articles/cq8eerjjzwrlo": {
     "reason": "too_short: 217 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
-  },
-  "bbc.co.uk/news/articles/cqde1jzkkw5wo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cqe9k90ky08do": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cqly4dgdplg3o": {
-    "reason": "fetch_error: ConnectionError",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/cqlyjyrx9pk4o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cqx2ee6evd8eo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cr5y1vn46476o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/crkgvv488pj9o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cv0l3dzx1y0go": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/cv36g2y2pl0po": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/cvglrr7804rro": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cw0k6zjv51v8o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cw7v2pe0yyrpo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cw8dv112r5gmo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cw8dv2r19ev3o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "bbc.co.uk/news/articles/cwdr117m45pvo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cwj3k3xz4rjzo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cwkgrrjdgek1o": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "bbc.co.uk/news/articles/cwyvd0j1ml0lo": {
-    "reason": "fetch_error: timeout",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "channelnewsasia.com/business/ai-boom-fuels-stronger-dutch-economic-growth-central-bank-says-6725436": {
-    "reason": "too_short: 1 sentences < 8",
-    "rejectedAt": "2026-12-19T08:29:46Z"
   },
   "channelnewsasia.com/business/amazon-partners-ai-assistant-instinct-in-rare-opening-outside-agents-6730161": {
     "reason": "too_short: 209 words < 220",
@@ -318,6 +74,10 @@
   "channelnewsasia.com/business/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack-6732786": {
     "reason": "too_short: 166 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
+  },
+  "channelnewsasia.com/business/australias-securities-regulator-suspend-online-services-until-january-4-6733041": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "channelnewsasia.com/business/bitcoin-rises-6-47580-6732826": {
     "reason": "too_short: 58 words < 220",
@@ -342,6 +102,10 @@
   "channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351": {
     "reason": "too_short: 163 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
+  },
+  "channelnewsasia.com/business/german-minister-urges-tiktok-open-european-ownership-talks-6733771": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "channelnewsasia.com/business/germany-makes-scant-digital-progress-2021-trails-eu-peers-institute-says-6731706": {
     "reason": "too_short: 190 words < 220",
@@ -371,10 +135,6 @@
     "reason": "too_short: 202 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
-  "channelnewsasia.com/business/microsoft-speeds-up-post-quantum-encryption-overhaul-after-nsa-warning-ai-threats-6726101": {
-    "reason": "too_short: 2 sentences < 8",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "channelnewsasia.com/business/new-zealands-trade-window-says-cyber-incident-exposed-2443-user-records-6730611": {
     "reason": "too_short: 158 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
@@ -394,6 +154,10 @@
   "channelnewsasia.com/business/poland-tells-state-firms-boost-cybersecurity-spending-amid-growing-threats-6729836": {
     "reason": "too_short: 195 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
+  },
+  "channelnewsasia.com/business/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-6733926": {
+    "reason": "too_short: 1 sentences < 8",
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "channelnewsasia.com/business/prm-technology-and-youibot-launch-hong-kong-ipos-worth-up-126-million-6728781": {
     "reason": "too_short: 171 words < 220",
@@ -423,13 +187,13 @@
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-23T00:14:06Z"
   },
+  "channelnewsasia.com/business/us-regulator-approves-tims-sparkle-sale-italian-state-led-consortium-6733841": {
+    "reason": "too_short: 189 words < 220",
+    "rejectedAt": "2026-12-23T11:16:01Z"
+  },
   "channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
-  },
-  "channelnewsasia.com/business/vietnam-vietjet-aviation-airbus-international-routes-6726556": {
-    "reason": "too_short: 211 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
   },
   "channelnewsasia.com/business/vietnams-evn-raise-investment-65-56-billion-in-2027-power-demand-surges-6729326": {
     "reason": "too_short: 3 sentences < 8",
@@ -455,49 +219,29 @@
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-19T22:52:17Z"
   },
-  "e.vnexpress.net/infographics/business/hcmc-pushes-for-investment-in-six-industrial-parks-worth-over-2b-5157351.html": {
-    "reason": "too_short: 36 words < 220",
-    "rejectedAt": "2026-12-19T08:40:18Z"
+  "e.vnexpress.net/news/business/companies/japanese-restaurant-chain-maisen-to-launch-first-singapore-outlet-5158971.html": {
+    "reason": "too_short: 206 words < 220",
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "e.vnexpress.net/news/business/companies/retailer-marks-spencer-to-shut-40-year-old-singapore-outlet-5158727.html": {
     "reason": "too_short: 135 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
   },
-  "e.vnexpress.net/news/business/companies/vietravel-airlines-chaired-by-banking-tycoon-do-quang-hien-s-son-rebrands-as-viet-phoenix-air-5157590.html": {
-    "reason": "too_short: 213 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "e.vnexpress.net/news/business/economy/glass-exports-hit-record-1-5b-in-11-months-5158990.html": {
     "reason": "too_short: 195 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "e.vnexpress.net/news/business/markets/dollar-drops-0-23-against-dong-5157593.html": {
-    "reason": "too_short: 111 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
+  "e.vnexpress.net/news/business/markets/dollar-dips-against-dong-5159273.html": {
+    "reason": "too_short: 190 words < 220",
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-drops-0-23-against-dong-5158960.html": {
     "reason": "too_short: 199 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "e.vnexpress.net/news/business/markets/dollar-falls-against-dong-on-black-market-5156778.html": {
-    "reason": "too_short: 185 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/business/markets/dollar-gains-0-23-against-dong-5157161.html": {
-    "reason": "too_short: 169 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "e.vnexpress.net/news/business/markets/dollar-rises-against-dong-5158448.html": {
     "reason": "too_short: 214 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
-  },
-  "e.vnexpress.net/news/business/markets/dollar-strengthens-against-dong-on-black-market-5157878.html": {
-    "reason": "too_short: 131 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/business/markets/gasoline-prices-slip-5157316.html": {
-    "reason": "too_short: 167 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
   },
   "e.vnexpress.net/news/business/markets/gold-prices-add-0-37-5157522.html": {
     "reason": "too_short: 158 words < 220",
@@ -507,17 +251,9 @@
     "reason": "too_short: 161 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "e.vnexpress.net/news/business/markets/gold-prices-slip-0-37-5157877.html": {
-    "reason": "too_short: 160 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "e.vnexpress.net/news/business/markets/singapore-s-popular-hokkien-mee-stall-xiao-di-to-close-serangoon-north-outlet-after-15-years-5158160.html": {
     "reason": "too_short: 218 words < 220",
     "rejectedAt": "2026-12-20T14:10:15Z"
-  },
-  "e.vnexpress.net/news/business/quiz/which-southeast-asian-country-consumes-the-most-coffee-5157280.html": {
-    "reason": "too_short: 15 words < 220",
-    "rejectedAt": "2026-12-19T08:40:18Z"
   },
   "e.vnexpress.net/news/life/celebrities/hong-kong-actress-and-casino-tycoon-stanley-ho-s-daughter-josie-ho-joins-thai-princess-at-private-jewelry-showcase-5158281.html": {
     "reason": "too_short: 188 words < 220",
@@ -527,17 +263,9 @@
     "reason": "too_short: 212 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
-  "e.vnexpress.net/news/life/estella-place-celebrates-christmas-season-with-floating-castle-5154279.html": {
-    "reason": "too_short: 143 words < 220",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
   "e.vnexpress.net/news/life/trend/chinese-woman-wins-praise-for-gifting-daughter-in-law-15-000-money-garland-after-childbirth-5150621.html": {
     "reason": "too_short: 163 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/life/vogue/princess-diana-s-revenge-dress-sells-for-5-8m-at-auction-5154914.html": {
-    "reason": "too_short: 178 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "e.vnexpress.net/news/news/215-kg-tuna-that-took-three-vietnamese-fishermen-an-hour-to-haul-aboard-sells-for-1-200-5158966.html": {
     "reason": "too_short: 205 words < 220",
@@ -547,201 +275,33 @@
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
-  "e.vnexpress.net/news/travel/asiana-airlines-to-end-38-year-operation-after-wednesday-flight-5156750.html": {
-    "reason": "too_short: 160 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/travel/fireworks-3d-projection-mapping-mark-tan-dinh-church-s-150th-anniversary-5157112.html": {
-    "reason": "too_short: 32 words < 220",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "e.vnexpress.net/news/travel/food-recipes/hong-kong-actors-bob-lam-joel-chan-and-oscar-leung-open-restaurant-in-kuala-lumpur-5156791.html": {
-    "reason": "too_short: 173 words < 220",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "e.vnexpress.net/news/travel/food-recipes/japan-surpasses-china-india-to-boast-asia-s-best-cuisine-this-year-5157627.html": {
-    "reason": "too_short: 204 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/travel/food-recipes/phu-quoc-among-world-s-14-best-places-to-travel-for-food-michelin-guide-5156642.html": {
-    "reason": "too_short: 134 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/travel/food-recipes/vietnamese-cuisine-ranks-2nd-best-in-southeast-asia-5156628.html": {
-    "reason": "too_short: 189 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/travel/places/indonesia-draws-13-3-million-foreign-arrivals-in-10-months-5156688.html": {
-    "reason": "too_short: 141 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "e.vnexpress.net/news/travel/places/japan-welcomes-record-3-62-million-foreign-visitors-in-november-5157027.html": {
-    "reason": "too_short: 139 words < 220",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "e.vnexpress.net/news/travel/visa/china-eases-hainan-entry-rules-for-20-more-countries-5157579.html": {
-    "reason": "too_short: 180 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
+  "e.vnexpress.net/news/news/thailand-waives-admission-fees-at-museums-historical-sites-for-new-year-5158922.html": {
+    "reason": "too_short: 123 words < 220",
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "globalnews.ca/news/12046922/canadian-forces-snowbirds-final-flight": {
     "reason": "too_short: 196 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "globalnews.ca/news/12187403/google-trends-canada-2026": {
     "reason": "too_short: 219 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "globalnews.ca/news/12195530/alberta-government-cyberattack": {
-    "reason": "truncated: abrupt ending ('e personal information of Albertans was…')",
-    "rejectedAt": "2026-12-19T08:29:46Z"
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "globalnews.ca/news/12200462/canada-cybersecurity-warnings-reaction": {
     "reason": "too_short: 143 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
   },
-  "livescience.com/animals/ancient-cave-bear-graveyard-uncovered-in-the-alps-could-reveal-lost-ice-age-ecosystem": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "livescience.com/animals/birds/turkey-vulture-watch-out-this-bird-can-spit-acid-up-to-10-feet": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/animals/dinosaurs/the-rottweiler-in-the-raptor-world-newly-identified-fossils-reveal-dinosaur-species-that-was-more-powerful-than-velociraptor": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/animals/land-mammals/if-any-mammal-were-to-do-it-its-going-to-be-this-one-naked-mole-rats-can-breathe-through-their-skin-just-like-a-frog-study-finds": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/animals/turtles-tortoises/how-did-jonathan-the-tortoise-the-worlds-oldest-living-land-animal-live-to-194": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/archaeology/ancient-egyptians/3-600-year-old-tomb-of-ancient-egyptian-governor-discovered-in-luxor-along-with-4-organ-jars-and-a-rare-washing-stool": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/archaeology/neanderthals/57-000-year-old-cut-marks-on-neanderthal-bones-reflect-something-far-more-complex-than-cannibalism-study-suggests": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/archaeology/vikings/possible-viking-ship-buried-beneath-a-cuban-beach-could-rewrite-history": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "livescience.com/health/immune-system/doctors-couldnt-explain-a-newborns-rare-autoimmune-disease-until-they-uncovered-a-secret-about-how-he-was-born-diagnostic-dilemma": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "livescience.com/health/neuroscience/well-be-able-to-expand-that-horizon-new-study-aims-to-analyze-the-ways-people-are-using-psychedelics-in-the-wild": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
     "rejectedAt": "2026-12-19T13:55:45Z"
-  },
-  "livescience.com/health/reproductive-health/getting-an-iud-placed-can-be-excruciating-for-some-new-scientific-reviews-analyze-which-pain-relief-option-actually-works": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/physics-mathematics/particle-physics/scientists-zapped-a-superconductor-with-lasers-solving-a-40-year-old-quantum-mystery": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/planet-earth/climate-change/nasa-map-shows-unprecedented-el-nino-fueling-californias-record-marine-heat-wave": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
   },
   "livescience.com/planet-earth/plants/are-some-trees-immortal": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
     "rejectedAt": "2026-12-19T13:55:45Z"
   },
-  "livescience.com/planet-earth/plants/forests-may-be-adapting-to-rising-levels-of-co2-in-the-atmosphere-and-thats-a-good-thing": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/space/black-holes/nasa-telescope-discovers-a-record-breaking-pair-of-black-holes-in-the-early-universe": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
   "livescience.com/space/comets/farting-comet-does-something-never-seen-before": {
     "reason": "paywall: jsonld isAccessibleForFree=false",
     "rejectedAt": "2026-12-19T19:37:16Z"
-  },
-  "livescience.com/space/harvard-professor-claims-mysterious-spheres-on-ocean-floor-are-of-interstellar-origin-others-arent-convinced": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/technology/artificial-intelligence/ai-is-developing-its-own-language-but-is-neuralese-really-a-threat-to-humanity": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "livescience.com/technology/get-your-favorite-live-science-stories-on-the-go-with-our-new-app": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data": {
-    "reason": "too_few_paragraphs: 3 paragraphs < 4",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "nasa.gov/image-article/space-station-festivities": {
-    "reason": "too_short: 36 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/08/nx-s1-6052466/scientists-install-sensors-in-lake-superior-to-spot-and-study-ghost-particles": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/14/nx-s1-6068176/a-dog-is-used-to-smell-for-water-pollution-by-a-north-carolina-county": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/14/nx-s1-6071962/snail-are-selective-with-their-shell-adornments": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/15/nx-s1-6075936/science-has-debunked-the-so-called-curse-of-the-drummer": {
-    "reason": "too_short: 125 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/16/nx-s1-6081054/whos-behind-a-firm-profiting-from-u-s-rare-earth-investments-not-even-congress-knows": {
-    "reason": "truncated: transcript (10 speaker cues)",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/16/nx-s1-6081521/google-will-let-parents-schools-turn-off-ai-in-search-as-part-of-1-billion-ftc-deal": {
-    "reason": "truncated: transcript (14 speaker cues)",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/17/nx-s1-6078156/u-s-life-expectancy-hits-another-all-time-high": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/17/nx-s1-6078565/a-gunmans-mosque-attack-video-went-viral-on-x-experts-say-years-ago-it-wouldnt-have": {
-    "reason": "truncated: transcript (21 speaker cues)",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "npr.org/2026/12/17/nx-s1-6078612/why-a-military-healthcare-program-is-denying-histotripsy-a-new-liver-tumor-treatment": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "npr.org/2026/12/17/nx-s1-6081313/former-u-s-trade-official-discusses-lutnicks-role-in-nvidia-and-export-controls": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/17/nx-s1-6082695/eu-fines-tiktok-2-billion-for-addictive-design": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:40:18Z"
-  },
-  "npr.org/2026/12/18/nx-s1-6045762/how-to-manage-stress-over-the-holidays": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/18/nx-s1-6077478/schools-are-rethinking-use-of-technology-in-schools-limiting-screen-time": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/2026/12/18/nx-s1-6079681/in-italy-a-new-generation-of-peace-activists-pushes-back-as-european-countries-rearm": {
-    "reason": "truncated: audio/radio transcript",
-    "rejectedAt": "2026-12-19T08:29:46Z"
   },
   "npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them": {
     "reason": "too_short: 53 words < 220",
@@ -763,25 +323,9 @@
     "reason": "too_short: 69 words < 220",
     "rejectedAt": "2026-12-19T22:52:17Z"
   },
-  "npr.org/sections/planet-money/2026/12/16/g-s1-158956/what-creates-a-successful-entrepreneur-early-work-experience-may-matter-more-than-startup-money": {
-    "reason": "blocked: HTTP 403",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "npr.org/sections/planet-money/2026/12/18/nx-s1-6081713/how-does-parental-leave-affect-consumption-habits": {
-    "reason": "blocked: HTTP 403",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph": {
-    "reason": "too_short: 137 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
-  "science.nasa.gov/svs/eic-earth-science-technology-office": {
-    "reason": "too_short: 161 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
-  },
   "spectrum.ieee.org/poetry-for-engineers-odysseus": {
     "reason": "too_short: 142 words < 220",
-    "rejectedAt": "2026-12-19T08:29:46Z"
+    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
     "reason": "too_short: 157 words < 220",
