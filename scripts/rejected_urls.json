@@ -37,11 +37,23 @@
   },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
-    "rejectedAt": "2026-12-20T14:10:15Z"
+    "rejectedAt": "2026-12-24T18:29:03Z"
   },
   "arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day": {
     "reason": "too_short: 6 sentences < 8",
-    "rejectedAt": "2026-12-20T14:10:15Z"
+    "rejectedAt": "2026-12-24T18:29:03Z"
+  },
+  "bbc.co.uk/news/articles/c57448wrem4po": {
+    "reason": "too_short: 185 words < 220",
+    "rejectedAt": "2026-12-24T18:29:03Z"
+  },
+  "bbc.co.uk/news/articles/c90kk8n5yxm0o": {
+    "reason": "too_short: 195 words < 220",
+    "rejectedAt": "2026-12-24T18:29:03Z"
+  },
+  "bbc.co.uk/news/articles/cm5yy5k5ld4do": {
+    "reason": "too_short: 170 words < 220",
+    "rejectedAt": "2026-12-24T18:29:03Z"
   },
   "bbc.co.uk/news/articles/cq8eerjjzwrlo": {
     "reason": "too_short: 217 words < 220",
@@ -86,10 +98,6 @@
   "channelnewsasia.com/business/britain-public-finances-risk-huge-hit-ai-rollout-think-tank-warns-6731586": {
     "reason": "too_short: 5 sentences < 8",
     "rejectedAt": "2026-12-22T11:09:26Z"
-  },
-  "channelnewsasia.com/business/cyberattack-disrupts-libyan-state-websites-6727971": {
-    "reason": "too_short: 119 words < 220",
-    "rejectedAt": "2026-12-20T14:10:15Z"
   },
   "channelnewsasia.com/business/erie-indemnity-says-unauthorized-party-stole-insurance-policy-claims-data-6730736": {
     "reason": "too_short: 193 words < 220",
@@ -154,10 +162,6 @@
   "channelnewsasia.com/business/openai-anthropic-float-selling-access-unreleased-models-in-multi-million-dollar-deals-axios-reports-6730036": {
     "reason": "too_short: 78 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
-  },
-  "channelnewsasia.com/business/openai-faces-harsher-demands-lenders-ft-reports-6727936": {
-    "reason": "too_short: 212 words < 220",
-    "rejectedAt": "2026-12-20T14:10:15Z"
   },
   "channelnewsasia.com/business/openai-mandates-safety-cases-inference-research-after-hugging-face-incident-6732771": {
     "reason": "too_short: 2 sentences < 8",
@@ -263,17 +267,21 @@
     "reason": "too_short: 214 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
-  "e.vnexpress.net/news/business/markets/gold-prices-add-0-37-5157522.html": {
-    "reason": "too_short: 158 words < 220",
-    "rejectedAt": "2026-12-20T14:10:15Z"
+  "e.vnexpress.net/news/business/markets/dollar-slips-0-23-against-dong-5159683.html": {
+    "reason": "too_short: 136 words < 220",
+    "rejectedAt": "2026-12-24T18:29:03Z"
   },
   "e.vnexpress.net/news/business/markets/gold-prices-dip-0-74-5158916.html": {
     "reason": "too_short: 161 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "e.vnexpress.net/news/business/markets/singapore-s-popular-hokkien-mee-stall-xiao-di-to-close-serangoon-north-outlet-after-15-years-5158160.html": {
-    "reason": "too_short: 218 words < 220",
-    "rejectedAt": "2026-12-20T14:10:15Z"
+  "e.vnexpress.net/news/business/markets/gold-prices-increase-by-0-45-5159679.html": {
+    "reason": "too_short: 200 words < 220",
+    "rejectedAt": "2026-12-24T18:29:03Z"
+  },
+  "e.vnexpress.net/news/business/markets/vietnam-s-gasoline-prices-rise-5159822.html": {
+    "reason": "too_short: 197 words < 220",
+    "rejectedAt": "2026-12-24T18:29:03Z"
   },
   "e.vnexpress.net/news/life/celebrities/hong-kong-actress-and-casino-tycoon-stanley-ho-s-daughter-josie-ho-joins-thai-princess-at-private-jewelry-showcase-5158281.html": {
     "reason": "too_short: 188 words < 220",
@@ -322,6 +330,10 @@
   "spectrum.ieee.org/poetry-for-engineers-odysseus": {
     "reason": "too_short: 142 words < 220",
     "rejectedAt": "2026-12-23T11:16:01Z"
+  },
+  "techradar.com/computing/gaming-laptops/save-usd2-260-on-this-rtx-500-laptop-hpzbook-8-g2i-has-16-core-core-ultra-7-48gb-ram-and-pcie-5-0-ssd-for-just-usd2-099-but-the-deal-ends-in-12-hours": {
+    "reason": "truncated: transcript (12 speaker cues)",
+    "rejectedAt": "2026-12-24T18:29:03Z"
   },
   "techradar.com/pro/get-an-rtx-5090-laptop-for-less-than-usd3-900-lenovos-16-inch-legion-pro-7i-with-1tb-ssd-and-32gb-ram-is-now-usd1-400-cheaper-with-microsofts-25-years-of-xbox-bundle": {
     "reason": "truncated: transcript (16 speaker cues)",
