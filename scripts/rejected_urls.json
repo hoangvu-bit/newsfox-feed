@@ -3,10 +3,6 @@
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
-  "abc.net.au/news/2026-12-20/sydney-thunder-sixers-bbl-last-ball/107521018": {
-    "reason": "too_short: 61 words < 220",
-    "rejectedAt": "2026-12-20T04:14:04Z"
-  },
   "abc.net.au/news/2026-12-21/asx-markets-business-live-news/107521310": {
     "reason": "too_long: 4647 words > 4500",
     "rejectedAt": "2026-12-21T17:41:36Z"
@@ -34,6 +30,10 @@
   "abc.net.au/news/2026-12-23/woodside-ships-first-gas-from-scarborough-project/107356588": {
     "reason": "too_short: 47 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
+  },
+  "abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746": {
+    "reason": "truncated: abrupt ending ('Loading...')",
+    "rejectedAt": "2026-12-24T11:14:33Z"
   },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
@@ -78,6 +78,10 @@
   "channelnewsasia.com/business/bitcoin-rises-6-47580-6732826": {
     "reason": "too_short: 58 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
+  },
+  "channelnewsasia.com/business/boj-chief-highlights-ai-key-factor-affecting-rate-hike-pace-timing-6735471": {
+    "reason": "too_short: 216 words < 220",
+    "rejectedAt": "2026-12-24T11:14:33Z"
   },
   "channelnewsasia.com/business/britain-public-finances-risk-huge-hit-ai-rollout-think-tank-warns-6731586": {
     "reason": "too_short: 5 sentences < 8",
@@ -139,6 +143,14 @@
     "reason": "too_short: 158 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
+  "channelnewsasia.com/business/nippon-light-metal-kobe-steel-sign-final-deal-merge-aluminium-extrusion-businesses-6735941": {
+    "reason": "too_short: 196 words < 220",
+    "rejectedAt": "2026-12-24T11:14:33Z"
+  },
+  "channelnewsasia.com/business/nissan-shares-surge-most-in-2-years-reports-toyota-tie-up-talks-6735136": {
+    "reason": "too_short: 176 words < 220",
+    "rejectedAt": "2026-12-24T11:14:33Z"
+  },
   "channelnewsasia.com/business/openai-anthropic-float-selling-access-unreleased-models-in-multi-million-dollar-deals-axios-reports-6730036": {
     "reason": "too_short: 78 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
@@ -162,6 +174,10 @@
   "channelnewsasia.com/business/prm-technology-and-youibot-launch-hong-kong-ipos-worth-up-126-million-6728781": {
     "reason": "too_short: 171 words < 220",
     "rejectedAt": "2026-12-21T04:43:39Z"
+  },
+  "channelnewsasia.com/business/renesas-and-robotics-startup-atom-agree-develop-humanoid-robot-chips-6735766": {
+    "reason": "too_short: 178 words < 220",
+    "rejectedAt": "2026-12-24T11:14:33Z"
   },
   "channelnewsasia.com/business/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors-6735011": {
     "reason": "too_short: 133 words < 220",
@@ -203,17 +219,21 @@
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
+  "channelnewsasia.com/business/vietnam-warns-power-shortages-in-2027-demand-surges-6735896": {
+    "reason": "too_short: 2 sentences < 8",
+    "rejectedAt": "2026-12-24T11:14:33Z"
+  },
   "channelnewsasia.com/business/vietnams-evn-raise-investment-65-56-billion-in-2027-power-demand-surges-6729326": {
     "reason": "too_short: 3 sentences < 8",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
+  "channelnewsasia.com/east-asia/china-says-us-violated-wto-obligations-6735276": {
+    "reason": "too_short: 6 sentences < 8",
+    "rejectedAt": "2026-12-24T11:14:33Z"
+  },
   "channelnewsasia.com/east-asia/south-korea-says-no-talks-us-troop-withdrawal-cuts-6728721": {
     "reason": "too_short: 175 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
-  },
-  "channelnewsasia.com/world/cyberattack-online-services-australia-home-affairs-department-6727676": {
-    "reason": "too_short: 204 words < 220",
-    "rejectedAt": "2026-12-20T04:14:04Z"
   },
   "channelnewsasia.com/world/four-pakistani-killed-iran-attack-foreign-ministry-6728236": {
     "reason": "too_short: 198 words < 220",
@@ -274,6 +294,10 @@
   "e.vnexpress.net/news/news/brainteaser/which-asian-country-has-the-world-s-tallest-hydropower-dam-5157723.html": {
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
+  },
+  "e.vnexpress.net/news/news/crime/singapore-police-fatally-shoot-indian-bus-driver-after-highway-rampage-5159560.html": {
+    "reason": "too_short: 167 words < 220",
+    "rejectedAt": "2026-12-24T11:14:33Z"
   },
   "e.vnexpress.net/news/news/thailand-waives-admission-fees-at-museums-historical-sites-for-new-year-5158922.html": {
     "reason": "too_short: 123 words < 220",
