@@ -7,10 +7,6 @@
     "reason": "too_long: 4647 words > 4500",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
-  "abc.net.au/news/2026-12-21/qantaslink-flight-cancellations-strike/107522762": {
-    "reason": "too_short: 47 words < 220",
-    "rejectedAt": "2026-12-20T23:11:27Z"
-  },
   "abc.net.au/news/2026-12-22/asx-markets-business-live-news-dec22-2026/107523828": {
     "reason": "truncated: abrupt ending ('ll probably make for some grim reading …')",
     "rejectedAt": "2026-12-22T11:09:26Z"
@@ -35,6 +31,10 @@
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
+  "abc.net.au/news/2026-12-25/study-finds-earth-s-history-preserved-in-sand/107523468": {
+    "reason": "too_short: 57 words < 220",
+    "rejectedAt": "2026-12-24T23:58:46Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-24T18:29:03Z"
@@ -54,6 +54,10 @@
   "bbc.co.uk/news/articles/cm5yy5k5ld4do": {
     "reason": "too_short: 170 words < 220",
     "rejectedAt": "2026-12-24T18:29:03Z"
+  },
+  "bbc.co.uk/news/articles/cmx22n1ekdz3o": {
+    "reason": "too_short: 190 words < 220",
+    "rejectedAt": "2026-12-24T23:58:46Z"
   },
   "bbc.co.uk/news/articles/cq8eerjjzwrlo": {
     "reason": "too_short: 217 words < 220",
@@ -106,10 +110,6 @@
   "channelnewsasia.com/business/europes-november-car-registrations-rise-chinese-automakers-gain-market-share-6731321": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-22T11:09:26Z"
-  },
-  "channelnewsasia.com/business/eurostar-reports-data-security-incident-involving-supplier-app-6728351": {
-    "reason": "too_short: 163 words < 220",
-    "rejectedAt": "2026-12-20T23:11:27Z"
   },
   "channelnewsasia.com/business/german-minister-urges-tiktok-open-european-ownership-talks-6733771": {
     "reason": "too_short: 2 sentences < 8",
@@ -203,10 +203,6 @@
     "reason": "too_short: 60 words < 220",
     "rejectedAt": "2026-12-22T18:56:29Z"
   },
-  "channelnewsasia.com/business/spacex-postpones-starship-test-flight-over-launchpad-glitch-6728371": {
-    "reason": "too_short: 183 words < 220",
-    "rejectedAt": "2026-12-20T23:11:27Z"
-  },
   "channelnewsasia.com/business/texas-scores-legal-win-in-suit-over-tiktoks-parental-controls-6732896": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-23T00:14:06Z"
@@ -223,6 +219,10 @@
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
+  "channelnewsasia.com/business/us-state-attorneys-general-urge-regulators-reject-daves-bank-charter-bid-6736471": {
+    "reason": "too_short: 3 sentences < 8",
+    "rejectedAt": "2026-12-24T23:58:46Z"
+  },
   "channelnewsasia.com/business/vietnam-warns-power-shortages-in-2027-demand-surges-6735896": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-24T11:14:33Z"
@@ -238,10 +238,6 @@
   "channelnewsasia.com/east-asia/south-korea-says-no-talks-us-troop-withdrawal-cuts-6728721": {
     "reason": "too_short: 175 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
-  },
-  "channelnewsasia.com/world/four-pakistani-killed-iran-attack-foreign-ministry-6728236": {
-    "reason": "too_short: 198 words < 220",
-    "rejectedAt": "2026-12-20T19:52:03Z"
   },
   "e.vnexpress.net/news/business/companies/japanese-restaurant-chain-maisen-to-launch-first-singapore-outlet-5158971.html": {
     "reason": "too_short: 206 words < 220",
@@ -318,10 +314,6 @@
   "globalnews.ca/news/12187403/google-trends-canada-2026": {
     "reason": "too_short: 219 words < 220",
     "rejectedAt": "2026-12-23T11:16:01Z"
-  },
-  "globalnews.ca/news/12200462/canada-cybersecurity-warnings-reaction": {
-    "reason": "too_short: 143 words < 220",
-    "rejectedAt": "2026-12-20T23:11:27Z"
   },
   "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
     "reason": "too_short: 137 words < 220",
