@@ -1,16 +1,4 @@
 {
-  "abc.net.au/news/2026-12-18/cricket-australia-new-zealand-second-test-adelaide-oval-day-two/107514876": {
-    "reason": "too_short: 47 words < 220",
-    "rejectedAt": "2026-12-19T19:37:16Z"
-  },
-  "abc.net.au/news/2026-12-18/rory-mcilory-almost-hits-hole-in-one-with-putter-donald-trump/107514956": {
-    "reason": "too_short: 41 words < 220",
-    "rejectedAt": "2026-12-19T19:37:16Z"
-  },
-  "abc.net.au/news/2026-12-20/joe-root-century-south-africa-england-test-series/107520942": {
-    "reason": "too_short: 66 words < 220",
-    "rejectedAt": "2026-12-19T22:52:17Z"
-  },
   "abc.net.au/news/2026-12-20/qantaslink-industrial-action/107521250": {
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-22T01:59:58Z"
@@ -59,6 +47,10 @@
     "reason": "too_short: 217 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
   },
+  "bbc.co.uk/news/articles/cwr55m6j35r9o": {
+    "reason": "too_short: 215 words < 220",
+    "rejectedAt": "2026-12-24T00:01:57Z"
+  },
   "channelnewsasia.com/business/amazon-partners-ai-assistant-instinct-in-rare-opening-outside-agents-6730161": {
     "reason": "too_short: 209 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
@@ -74,6 +66,10 @@
   "channelnewsasia.com/business/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack-6732786": {
     "reason": "too_short: 166 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
+  },
+  "channelnewsasia.com/business/australias-praemiums-wealth-management-platform-hit-cyberattack-6735031": {
+    "reason": "too_short: 91 words < 220",
+    "rejectedAt": "2026-12-24T00:01:57Z"
   },
   "channelnewsasia.com/business/australias-securities-regulator-suspend-online-services-until-january-4-6733041": {
     "reason": "too_short: 2 sentences < 8",
@@ -167,6 +163,10 @@
     "reason": "too_short: 171 words < 220",
     "rejectedAt": "2026-12-21T04:43:39Z"
   },
+  "channelnewsasia.com/business/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors-6735011": {
+    "reason": "too_short: 133 words < 220",
+    "rejectedAt": "2026-12-24T00:01:57Z"
+  },
   "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-6730311": {
     "reason": "too_short: 207 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
@@ -218,14 +218,6 @@
   "channelnewsasia.com/world/four-pakistani-killed-iran-attack-foreign-ministry-6728236": {
     "reason": "too_short: 198 words < 220",
     "rejectedAt": "2026-12-20T19:52:03Z"
-  },
-  "channelnewsasia.com/world/italy-lampedusa-shipwreck-migrants-death-toll-19-6727236": {
-    "reason": "too_short: 210 words < 220",
-    "rejectedAt": "2026-12-19T19:37:16Z"
-  },
-  "channelnewsasia.com/world/yemen-houthi-threaten-saudi-port-ras-isa-6727426": {
-    "reason": "too_short: 7 sentences < 8",
-    "rejectedAt": "2026-12-19T22:52:17Z"
   },
   "e.vnexpress.net/news/business/companies/japanese-restaurant-chain-maisen-to-launch-first-singapore-outlet-5158971.html": {
     "reason": "too_short: 206 words < 220",
@@ -299,21 +291,9 @@
     "reason": "too_short: 143 words < 220",
     "rejectedAt": "2026-12-20T23:11:27Z"
   },
-  "livescience.com/space/comets/farting-comet-does-something-never-seen-before": {
-    "reason": "paywall: jsonld isAccessibleForFree=false",
-    "rejectedAt": "2026-12-19T19:37:16Z"
-  },
-  "npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them": {
-    "reason": "too_short: 53 words < 220",
-    "rejectedAt": "2026-12-19T22:52:17Z"
-  },
-  "npr.org/2026/12/19/nx-s1-6081490/rare-reporting-from-inside-sudans-darfur-region-amid-civil-war": {
-    "reason": "too_short: 48 words < 220",
-    "rejectedAt": "2026-12-19T22:52:17Z"
-  },
-  "npr.org/2026/12/19/nx-s1-6085467/california-bans-quartz-countertop-fabrication": {
-    "reason": "too_short: 69 words < 220",
-    "rejectedAt": "2026-12-19T22:52:17Z"
+  "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
+    "reason": "too_short: 137 words < 220",
+    "rejectedAt": "2026-12-24T00:01:57Z"
   },
   "spectrum.ieee.org/poetry-for-engineers-odysseus": {
     "reason": "too_short: 142 words < 220",
