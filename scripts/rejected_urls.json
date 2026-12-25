@@ -3,10 +3,6 @@
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-22T01:59:58Z"
   },
-  "abc.net.au/news/2026-12-21/asx-markets-business-live-news/107521310": {
-    "reason": "too_long: 4647 words > 4500",
-    "rejectedAt": "2026-12-21T17:41:36Z"
-  },
   "abc.net.au/news/2026-12-22/asx-markets-business-live-news-dec22-2026/107523828": {
     "reason": "truncated: abrupt ending ('ll probably make for some grim reading …')",
     "rejectedAt": "2026-12-22T11:09:26Z"
@@ -63,17 +59,9 @@
     "reason": "too_short: 190 words < 220",
     "rejectedAt": "2026-12-24T23:58:46Z"
   },
-  "bbc.co.uk/news/articles/cq8eerjjzwrlo": {
-    "reason": "too_short: 217 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
-  },
   "bbc.co.uk/news/articles/cwr55m6j35r9o": {
     "reason": "too_short: 215 words < 220",
     "rejectedAt": "2026-12-24T00:01:57Z"
-  },
-  "channelnewsasia.com/business/amazon-partners-ai-assistant-instinct-in-rare-opening-outside-agents-6730161": {
-    "reason": "too_short: 209 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
   },
   "channelnewsasia.com/business/anthropic-expects-self-improving-ai-arrive-next-summer-ft-reports-6731336": {
     "reason": "too_short: 100 words < 220",
@@ -127,21 +115,17 @@
     "reason": "too_short: 190 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
+  "channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161": {
+    "reason": "too_short: 206 words < 220",
+    "rejectedAt": "2026-12-25T21:11:06Z"
+  },
   "channelnewsasia.com/business/hk-regulator-exchange-probe-unauthorised-trades-13-brokers-6731286": {
     "reason": "too_short: 216 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "channelnewsasia.com/business/hong-kong-banking-regulator-forms-group-tackle-quantum-computing-risks-6729281": {
-    "reason": "too_short: 3 sentences < 8",
-    "rejectedAt": "2026-12-21T17:41:36Z"
-  },
   "channelnewsasia.com/business/israel-signs-780-million-deal-nebius-ai-computing-power-6732076": {
     "reason": "too_short: 202 words < 220",
     "rejectedAt": "2026-12-22T18:56:29Z"
-  },
-  "channelnewsasia.com/business/italy-competition-authority-opens-probes-google-and-microsoft-6730406": {
-    "reason": "too_short: 79 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
   },
   "channelnewsasia.com/business/italy-cybersecurity-agency-warns-heightened-risk-attacks-over-holidays-6731541": {
     "reason": "too_short: 207 words < 220",
@@ -167,17 +151,9 @@
     "reason": "too_short: 176 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
-  "channelnewsasia.com/business/openai-anthropic-float-selling-access-unreleased-models-in-multi-million-dollar-deals-axios-reports-6730036": {
-    "reason": "too_short: 78 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
-  },
   "channelnewsasia.com/business/openai-mandates-safety-cases-inference-research-after-hugging-face-incident-6732771": {
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-23T00:14:06Z"
-  },
-  "channelnewsasia.com/business/poland-tells-state-firms-boost-cybersecurity-spending-amid-growing-threats-6729836": {
-    "reason": "too_short: 195 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
   },
   "channelnewsasia.com/business/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-6733926": {
     "reason": "too_short: 1 sentences < 8",
@@ -194,10 +170,6 @@
   "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-6730311": {
     "reason": "too_short: 207 words < 220",
     "rejectedAt": "2026-12-22T01:59:58Z"
-  },
-  "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-nikkei-reports-6730311": {
-    "reason": "too_short: 154 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
   },
   "channelnewsasia.com/business/sp-downgrades-nvidia-rating-aa-6732576": {
     "reason": "too_short: 60 words < 220",
@@ -227,17 +199,9 @@
     "reason": "too_short: 2 sentences < 8",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
-  "channelnewsasia.com/business/vietnams-evn-raise-investment-65-56-billion-in-2027-power-demand-surges-6729326": {
-    "reason": "too_short: 3 sentences < 8",
-    "rejectedAt": "2026-12-21T17:41:36Z"
-  },
   "channelnewsasia.com/east-asia/china-says-us-violated-wto-obligations-6735276": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-24T11:14:33Z"
-  },
-  "channelnewsasia.com/east-asia/south-korea-says-no-talks-us-troop-withdrawal-cuts-6728721": {
-    "reason": "too_short: 175 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
   },
   "e.vnexpress.net/news/business/companies/japanese-restaurant-chain-maisen-to-launch-first-singapore-outlet-5158971.html": {
     "reason": "too_short: 206 words < 220",
@@ -258,10 +222,6 @@
   "e.vnexpress.net/news/business/markets/dollar-drops-0-23-against-dong-5158960.html": {
     "reason": "too_short: 199 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
-  },
-  "e.vnexpress.net/news/business/markets/dollar-rises-against-dong-5158448.html": {
-    "reason": "too_short: 214 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-slips-0-23-against-dong-5159683.html": {
     "reason": "too_short: 136 words < 220",
@@ -285,11 +245,11 @@
   },
   "e.vnexpress.net/news/life/celebrities/hong-kong-actress-and-casino-tycoon-stanley-ho-s-daughter-josie-ho-joins-thai-princess-at-private-jewelry-showcase-5158281.html": {
     "reason": "too_short: 188 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
+    "rejectedAt": "2026-12-25T21:11:06Z"
   },
   "e.vnexpress.net/news/life/celebrities/malaysian-influencer-chai-ze-jun-who-went-viral-over-lamborghini-purchase-at-23-dies-in-car-crash-at-24-5158584.html": {
     "reason": "too_short: 212 words < 220",
-    "rejectedAt": "2026-12-21T17:41:36Z"
+    "rejectedAt": "2026-12-25T21:11:06Z"
   },
   "e.vnexpress.net/news/life/trend/chinese-woman-wins-praise-for-gifting-daughter-in-law-15-000-money-garland-after-childbirth-5150621.html": {
     "reason": "too_short: 163 words < 220",
