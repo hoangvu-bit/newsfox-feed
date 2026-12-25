@@ -175,10 +175,6 @@
     "reason": "too_short: 1 sentences < 8",
     "rejectedAt": "2026-12-23T11:16:01Z"
   },
-  "channelnewsasia.com/business/prm-technology-and-youibot-launch-hong-kong-ipos-worth-up-126-million-6728781": {
-    "reason": "too_short: 171 words < 220",
-    "rejectedAt": "2026-12-21T04:43:39Z"
-  },
   "channelnewsasia.com/business/renesas-and-robotics-startup-atom-agree-develop-humanoid-robot-chips-6735766": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
@@ -194,10 +190,6 @@
   "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-nikkei-reports-6730311": {
     "reason": "too_short: 154 words < 220",
     "rejectedAt": "2026-12-21T17:41:36Z"
-  },
-  "channelnewsasia.com/business/south-korea-says-central-bank-move-will-not-undermine-boks-creditworthiness-or-independence-6728931": {
-    "reason": "too_short: 2 sentences < 8",
-    "rejectedAt": "2026-12-21T04:43:39Z"
   },
   "channelnewsasia.com/business/sp-downgrades-nvidia-rating-aa-6732576": {
     "reason": "too_short: 60 words < 220",
@@ -266,6 +258,10 @@
   "e.vnexpress.net/news/business/markets/dollar-slips-0-23-against-dong-5159683.html": {
     "reason": "too_short: 136 words < 220",
     "rejectedAt": "2026-12-24T18:29:03Z"
+  },
+  "e.vnexpress.net/news/business/markets/dollar-weakens-against-dong-5160091.html": {
+    "reason": "too_short: 139 words < 220",
+    "rejectedAt": "2026-12-25T05:44:09Z"
   },
   "e.vnexpress.net/news/business/markets/gold-prices-dip-0-74-5158916.html": {
     "reason": "too_short: 161 words < 220",
