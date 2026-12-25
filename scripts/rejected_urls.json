@@ -31,6 +31,10 @@
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
+  "abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006": {
+    "reason": "truncated: abrupt ending ('Loading...')",
+    "rejectedAt": "2026-12-25T15:33:07Z"
+  },
   "abc.net.au/news/2026-12-25/study-finds-earth-s-history-preserved-in-sand/107523468": {
     "reason": "too_short: 57 words < 220",
     "rejectedAt": "2026-12-24T23:58:46Z"
@@ -102,6 +106,10 @@
   "channelnewsasia.com/business/britain-public-finances-risk-huge-hit-ai-rollout-think-tank-warns-6731586": {
     "reason": "too_short: 5 sentences < 8",
     "rejectedAt": "2026-12-22T11:09:26Z"
+  },
+  "channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781": {
+    "reason": "too_short: 177 words < 220",
+    "rejectedAt": "2026-12-25T15:33:07Z"
   },
   "channelnewsasia.com/business/erie-indemnity-says-unauthorized-party-stole-insurance-policy-claims-data-6730736": {
     "reason": "too_short: 193 words < 220",
