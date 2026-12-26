@@ -7,10 +7,6 @@
     "reason": "too_short: 83 words < 220",
     "rejectedAt": "2026-12-23T11:16:01Z"
   },
-  "abc.net.au/news/2026-12-23/resale-profits-erode-australia-housing-downturn-property-sales/107526716": {
-    "reason": "truncated: abrupt ending ('Loading...')",
-    "rejectedAt": "2026-12-22T18:56:29Z"
-  },
   "abc.net.au/news/2026-12-23/woodside-ships-first-gas-from-scarborough-project/107356588": {
     "reason": "too_short: 47 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
@@ -34,6 +30,10 @@
   "abc.net.au/news/2026-12-26/telstra-investigating-4g-5g-mobile-data-issue-nsw-act/107538190": {
     "reason": "too_short: 157 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
+  },
+  "abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556": {
+    "reason": "truncated: abrupt ending ('Loading...')",
+    "rejectedAt": "2026-12-26T19:59:04Z"
   },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
@@ -83,6 +83,10 @@
     "reason": "too_short: 216 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
+  "channelnewsasia.com/business/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-6737766": {
+    "reason": "too_short: 145 words < 220",
+    "rejectedAt": "2026-12-26T19:59:04Z"
+  },
   "channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781": {
     "reason": "too_short: 177 words < 220",
     "rejectedAt": "2026-12-25T15:33:07Z"
@@ -94,10 +98,6 @@
   "channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161": {
     "reason": "too_short: 206 words < 220",
     "rejectedAt": "2026-12-25T21:11:06Z"
-  },
-  "channelnewsasia.com/business/israel-signs-780-million-deal-nebius-ai-computing-power-6732076": {
-    "reason": "too_short: 202 words < 220",
-    "rejectedAt": "2026-12-22T18:56:29Z"
   },
   "channelnewsasia.com/business/italys-nexi-says-card-data-relating-42000-transactions-affected-in-hack-6737161": {
     "reason": "too_short: 202 words < 220",
@@ -131,10 +131,6 @@
     "reason": "too_short: 133 words < 220",
     "rejectedAt": "2026-12-24T00:01:57Z"
   },
-  "channelnewsasia.com/business/sp-downgrades-nvidia-rating-aa-6732576": {
-    "reason": "too_short: 60 words < 220",
-    "rejectedAt": "2026-12-22T18:56:29Z"
-  },
   "channelnewsasia.com/business/texas-scores-legal-win-in-suit-over-tiktoks-parental-controls-6732896": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-23T00:14:06Z"
@@ -158,6 +154,14 @@
   "channelnewsasia.com/east-asia/china-says-us-violated-wto-obligations-6735276": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-24T11:14:33Z"
+  },
+  "channelnewsasia.com/world/hezbollah-longest-protest-beirut-airport-6737771": {
+    "reason": "too_short: 175 words < 220",
+    "rejectedAt": "2026-12-26T19:59:04Z"
+  },
+  "channelnewsasia.com/world/two-women-killed-riyadh-houthi-missile-6737761": {
+    "reason": "too_short: 186 words < 220",
+    "rejectedAt": "2026-12-26T19:59:04Z"
   },
   "e.vnexpress.net/news/business/companies/japanese-restaurant-chain-maisen-to-launch-first-singapore-outlet-5158971.html": {
     "reason": "too_short: 206 words < 220",
@@ -252,7 +256,7 @@
     "rejectedAt": "2026-12-23T18:49:31Z"
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
-    "reason": "too_short: 157 words < 220",
-    "rejectedAt": "2026-12-22T18:56:29Z"
+    "reason": "too_short: 163 words < 220",
+    "rejectedAt": "2026-12-26T19:59:04Z"
   }
 }
