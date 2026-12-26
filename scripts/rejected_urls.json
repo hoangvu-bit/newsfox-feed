@@ -1,8 +1,4 @@
 {
-  "abc.net.au/news/2026-12-20/qantaslink-industrial-action/107521250": {
-    "reason": "truncated: abrupt ending ('Loading...')",
-    "rejectedAt": "2026-12-22T01:59:58Z"
-  },
   "abc.net.au/news/2026-12-22/asx-markets-business-live-news-dec22-2026/107523828": {
     "reason": "truncated: abrupt ending ('ll probably make for some grim reading …')",
     "rejectedAt": "2026-12-22T11:09:26Z"
@@ -67,10 +63,6 @@
     "reason": "too_short: 100 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "channelnewsasia.com/business/anthropic-launches-claude-56-models-tighter-safeguards-6730536": {
-    "reason": "too_short: 2 sentences < 8",
-    "rejectedAt": "2026-12-22T01:59:58Z"
-  },
   "channelnewsasia.com/business/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack-6732786": {
     "reason": "too_short: 166 words < 220",
     "rejectedAt": "2026-12-23T00:14:06Z"
@@ -98,10 +90,6 @@
   "channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781": {
     "reason": "too_short: 177 words < 220",
     "rejectedAt": "2026-12-25T15:33:07Z"
-  },
-  "channelnewsasia.com/business/erie-indemnity-says-unauthorized-party-stole-insurance-policy-claims-data-6730736": {
-    "reason": "too_short: 193 words < 220",
-    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "channelnewsasia.com/business/europes-november-car-registrations-rise-chinese-automakers-gain-market-share-6731321": {
     "reason": "too_short: 2 sentences < 8",
@@ -131,17 +119,9 @@
     "reason": "too_short: 207 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "channelnewsasia.com/business/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming-6730406": {
-    "reason": "too_short: 202 words < 220",
-    "rejectedAt": "2026-12-22T01:59:58Z"
-  },
   "channelnewsasia.com/business/london-court-judge-upholds-asset-freezing-order-against-radiant-world-6734411": {
     "reason": "too_short: 116 words < 220",
     "rejectedAt": "2026-12-23T18:49:31Z"
-  },
-  "channelnewsasia.com/business/new-zealands-trade-window-says-cyber-incident-exposed-2443-user-records-6730611": {
-    "reason": "too_short: 158 words < 220",
-    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "channelnewsasia.com/business/nippon-light-metal-kobe-steel-sign-final-deal-merge-aluminium-extrusion-businesses-6735941": {
     "reason": "too_short: 196 words < 220",
@@ -167,10 +147,6 @@
     "reason": "too_short: 133 words < 220",
     "rejectedAt": "2026-12-24T00:01:57Z"
   },
-  "channelnewsasia.com/business/sony-pulls-bid-japanese-lens-maker-tamron-6730311": {
-    "reason": "too_short: 207 words < 220",
-    "rejectedAt": "2026-12-22T01:59:58Z"
-  },
   "channelnewsasia.com/business/sp-downgrades-nvidia-rating-aa-6732576": {
     "reason": "too_short: 60 words < 220",
     "rejectedAt": "2026-12-22T18:56:29Z"
@@ -186,10 +162,6 @@
   "channelnewsasia.com/business/us-senator-warns-meta-google-openai-spacex-against-whistleblower-retaliation-6734716": {
     "reason": "too_short: 170 words < 220",
     "rejectedAt": "2026-12-23T18:49:31Z"
-  },
-  "channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741": {
-    "reason": "too_short: 178 words < 220",
-    "rejectedAt": "2026-12-22T01:59:58Z"
   },
   "channelnewsasia.com/business/us-state-attorneys-general-urge-regulators-reject-daves-bank-charter-bid-6736471": {
     "reason": "too_short: 3 sentences < 8",
@@ -259,13 +231,17 @@
     "reason": "too_short: 205 words < 220",
     "rejectedAt": "2026-12-22T11:09:26Z"
   },
-  "e.vnexpress.net/news/news/brainteaser/which-asian-country-has-the-world-s-tallest-hydropower-dam-5157723.html": {
+  "e.vnexpress.net/news/news/brainteaser/which-asian-country-is-home-to-the-world-s-longest-reigning-current-monarch-5159970.html": {
     "reason": "too_short: 0 words < 220",
-    "rejectedAt": "2026-12-22T01:59:58Z"
+    "rejectedAt": "2026-12-26T05:08:35Z"
   },
   "e.vnexpress.net/news/news/crime/singapore-police-fatally-shoot-indian-bus-driver-after-highway-rampage-5159560.html": {
     "reason": "too_short: 167 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
+  },
+  "e.vnexpress.net/news/news/crime/south-korean-man-arrested-for-assaulting-vietnamese-student-5160428.html": {
+    "reason": "too_short: 148 words < 220",
+    "rejectedAt": "2026-12-26T05:08:35Z"
   },
   "e.vnexpress.net/news/news/thailand-waives-admission-fees-at-museums-historical-sites-for-new-year-5158922.html": {
     "reason": "too_short: 123 words < 220",
