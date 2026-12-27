@@ -1,15 +1,23 @@
 {
-  "abc.net.au/news/2026-12-23/asx-markets-business-live-news/107530044": {
-    "reason": "too_long: 5102 words > 4500",
-    "rejectedAt": "2026-12-23T11:16:01Z"
+  "abc.net.au/news/2026-12-24/cricket-cummins-hazlewood-set-for-boxing-day-return-australia/107535142": {
+    "reason": "too_short: 66 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-23/no-passenger-rail-for-mount-barker-says-transport-minister/107532034": {
-    "reason": "too_short: 83 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
+  "abc.net.au/news/2026-12-24/lebron-james-nike-deal-pulls-out-futures-basketball-league/107535430": {
+    "reason": "too_short: 71 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746": {
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-24T11:14:33Z"
+  },
+  "abc.net.au/news/2026-12-24/tony-modra-family-reflect-on-recovery-since-truck-crash/107534296": {
+    "reason": "too_short: 68 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
+  "abc.net.au/news/2026-12-25/boxing-day-test-australia-vs-new-zealand/107534772": {
+    "reason": "too_short: 27 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006": {
     "reason": "truncated: abrupt ending ('Loading...')",
@@ -19,13 +27,37 @@
     "reason": "too_short: 57 words < 220",
     "rejectedAt": "2026-12-24T23:58:46Z"
   },
+  "abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586": {
+    "reason": "too_long: 6435 words > 4500",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
   "abc.net.au/news/2026-12-26/card-skimming-code-affected-electrolux-sites-since-september/107537944": {
     "reason": "too_short: 77 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
   },
+  "abc.net.au/news/2026-12-26/clarence-munyai-sprinter-dies-aged-28/107537544": {
+    "reason": "too_short: 133 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
+  "abc.net.au/news/2026-12-26/melbourne-to-hobart-yacht-race-cancelled/107537642": {
+    "reason": "too_short: 48 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
+  "abc.net.au/news/2026-12-26/nbl-advertising-stickers-gaining-unwanted-attention/107537584": {
+    "reason": "too_short: 43 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
+  "abc.net.au/news/2026-12-26/sydney-hobart-2026-live-race-start/107531270": {
+    "reason": "too_long: 5613 words > 4500",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
   "abc.net.au/news/2026-12-26/telstra-investigating-4g-5g-mobile-data-issue-nsw-act/107538190": {
     "reason": "too_short: 157 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
+  },
+  "abc.net.au/news/2026-12-27/australia-vs-new-zealand-boxing-day-test-live-updates-day-two/107534702": {
+    "reason": "too_long: 12699 words > 4500",
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556": {
     "reason": "truncated: abrupt ending ('Loading...')",
@@ -35,13 +67,25 @@
     "reason": "too_short: 79 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
   },
+  "abc.net.au/news/2026-12-27/craig-overton-catch-helps-melbourne-stars/107538656": {
+    "reason": "too_short: 59 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
   "abc.net.au/news/2026-12-27/electrolux-malicious-code-18000-customers/107538966": {
     "reason": "too_short: 52 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
   },
+  "abc.net.au/news/2026-12-27/england-suffer-injury-scare-joe-root-vs-south-africa/107538678": {
+    "reason": "too_short: 61 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
   "abc.net.au/news/2026-12-27/qld-e-bike-e-scooter-battery-fires-charging-safety-warning/107534094": {
     "reason": "too_short: 62 words < 220",
     "rejectedAt": "2026-12-26T23:33:54Z"
+  },
+  "abc.net.au/news/2026-12-27/sydney-sixers-player-jafer-chohan-needs-surgery-/107539002": {
+    "reason": "too_short: 39 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
@@ -79,10 +123,6 @@
     "reason": "too_short: 91 words < 220",
     "rejectedAt": "2026-12-24T00:01:57Z"
   },
-  "channelnewsasia.com/business/australias-securities-regulator-suspend-online-services-until-january-4-6733041": {
-    "reason": "too_short: 2 sentences < 8",
-    "rejectedAt": "2026-12-23T11:16:01Z"
-  },
   "channelnewsasia.com/business/boj-chief-highlights-ai-key-factor-affecting-rate-hike-pace-timing-6735471": {
     "reason": "too_short: 216 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
@@ -98,10 +138,6 @@
   "channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781": {
     "reason": "too_short: 177 words < 220",
     "rejectedAt": "2026-12-25T15:33:07Z"
-  },
-  "channelnewsasia.com/business/german-minister-urges-tiktok-open-european-ownership-talks-6733771": {
-    "reason": "too_short: 2 sentences < 8",
-    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161": {
     "reason": "too_short: 206 words < 220",
@@ -123,10 +159,6 @@
     "reason": "too_short: 176 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
-  "channelnewsasia.com/business/portugal-puts-cyber-crisis-office-alert-ai-driven-attacks-surge-6733926": {
-    "reason": "too_short: 1 sentences < 8",
-    "rejectedAt": "2026-12-23T11:16:01Z"
-  },
   "channelnewsasia.com/business/renesas-and-robotics-startup-atom-agree-develop-humanoid-robot-chips-6735766": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
@@ -134,10 +166,6 @@
   "channelnewsasia.com/business/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors-6735011": {
     "reason": "too_short: 133 words < 220",
     "rejectedAt": "2026-12-24T00:01:57Z"
-  },
-  "channelnewsasia.com/business/us-regulator-approves-tims-sparkle-sale-italian-state-led-consortium-6733841": {
-    "reason": "too_short: 189 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "channelnewsasia.com/business/us-senator-warns-meta-google-openai-spacex-against-whistleblower-retaliation-6734716": {
     "reason": "too_short: 170 words < 220",
@@ -162,14 +190,6 @@
   "channelnewsasia.com/world/two-women-killed-riyadh-houthi-missile-6737761": {
     "reason": "too_short: 186 words < 220",
     "rejectedAt": "2026-12-26T19:59:04Z"
-  },
-  "e.vnexpress.net/news/business/companies/japanese-restaurant-chain-maisen-to-launch-first-singapore-outlet-5158971.html": {
-    "reason": "too_short: 206 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
-  },
-  "e.vnexpress.net/news/business/markets/dollar-dips-against-dong-5159273.html": {
-    "reason": "too_short: 190 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-gains-over-dong-on-black-market-5160491.html": {
     "reason": "too_short: 115 words < 220",
@@ -201,7 +221,7 @@
   },
   "e.vnexpress.net/news/life/trend/chinese-woman-wins-praise-for-gifting-daughter-in-law-15-000-money-garland-after-childbirth-5150621.html": {
     "reason": "too_short: 163 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "e.vnexpress.net/news/news/brainteaser/which-asian-country-is-home-to-the-world-s-longest-reigning-current-monarch-5159970.html": {
     "reason": "too_short: 0 words < 220",
@@ -223,21 +243,9 @@
     "reason": "too_short: 197 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
   },
-  "e.vnexpress.net/news/news/thailand-waives-admission-fees-at-museums-historical-sites-for-new-year-5158922.html": {
-    "reason": "too_short: 123 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
-  },
   "e.vnexpress.net/news/news/traffic/hanoi-to-offer-23-days-of-free-bus-metro-rides-in-2027-5160647.html": {
     "reason": "too_short: 131 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
-  },
-  "globalnews.ca/news/12046922/canadian-forces-snowbirds-final-flight": {
-    "reason": "too_short: 196 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
-  },
-  "globalnews.ca/news/12187403/google-trends-canada-2026": {
-    "reason": "too_short: 219 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
   },
   "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
     "reason": "too_short: 137 words < 220",
@@ -247,9 +255,13 @@
     "reason": "too_short: 122 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
   },
-  "spectrum.ieee.org/poetry-for-engineers-odysseus": {
-    "reason": "too_short: 142 words < 220",
-    "rejectedAt": "2026-12-23T11:16:01Z"
+  "npr.org/2026/12/25/nx-s1-6091298/cases-of-flu-covid-and-rsv-are-rising-what-you-need-to-know": {
+    "reason": "truncated: transcript (20 speaker cues)",
+    "rejectedAt": "2026-12-27T15:11:08Z"
+  },
+  "npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news": {
+    "reason": "too_short: 77 words < 220",
+    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "techradar.com/computing/gaming-laptops/save-usd2-260-on-this-rtx-500-laptop-hpzbook-8-g2i-has-16-core-core-ultra-7-48gb-ram-and-pcie-5-0-ssd-for-just-usd2-099-but-the-deal-ends-in-12-hours": {
     "reason": "truncated: transcript (12 speaker cues)",
