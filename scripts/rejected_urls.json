@@ -147,10 +147,6 @@
     "reason": "too_short: 202 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
   },
-  "channelnewsasia.com/business/london-court-judge-upholds-asset-freezing-order-against-radiant-world-6734411": {
-    "reason": "too_short: 116 words < 220",
-    "rejectedAt": "2026-12-23T18:49:31Z"
-  },
   "channelnewsasia.com/business/nippon-light-metal-kobe-steel-sign-final-deal-merge-aluminium-extrusion-businesses-6735941": {
     "reason": "too_short: 196 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
@@ -167,10 +163,6 @@
     "reason": "too_short: 133 words < 220",
     "rejectedAt": "2026-12-24T00:01:57Z"
   },
-  "channelnewsasia.com/business/us-senator-warns-meta-google-openai-spacex-against-whistleblower-retaliation-6734716": {
-    "reason": "too_short: 170 words < 220",
-    "rejectedAt": "2026-12-23T18:49:31Z"
-  },
   "channelnewsasia.com/business/us-state-attorneys-general-urge-regulators-reject-daves-bank-charter-bid-6736471": {
     "reason": "too_short: 3 sentences < 8",
     "rejectedAt": "2026-12-24T23:58:46Z"
@@ -186,6 +178,10 @@
   "channelnewsasia.com/world/hezbollah-longest-protest-beirut-airport-6737771": {
     "reason": "too_short: 175 words < 220",
     "rejectedAt": "2026-12-26T19:59:04Z"
+  },
+  "channelnewsasia.com/world/three-dead-greece-migrant-boat-sink-6738526": {
+    "reason": "too_short: 187 words < 220",
+    "rejectedAt": "2026-12-27T20:27:59Z"
   },
   "channelnewsasia.com/world/two-women-killed-riyadh-houthi-missile-6737761": {
     "reason": "too_short: 186 words < 220",
@@ -266,10 +262,6 @@
   "techradar.com/computing/gaming-laptops/save-usd2-260-on-this-rtx-500-laptop-hpzbook-8-g2i-has-16-core-core-ultra-7-48gb-ram-and-pcie-5-0-ssd-for-just-usd2-099-but-the-deal-ends-in-12-hours": {
     "reason": "truncated: transcript (12 speaker cues)",
     "rejectedAt": "2026-12-24T18:29:03Z"
-  },
-  "techradar.com/pro/get-an-rtx-5090-laptop-for-less-than-usd3-900-lenovos-16-inch-legion-pro-7i-with-1tb-ssd-and-32gb-ram-is-now-usd1-400-cheaper-with-microsofts-25-years-of-xbox-bundle": {
-    "reason": "truncated: transcript (16 speaker cues)",
-    "rejectedAt": "2026-12-23T18:49:31Z"
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
     "reason": "too_short: 163 words < 220",
