@@ -7,10 +7,6 @@
     "reason": "too_short: 71 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746": {
-    "reason": "truncated: abrupt ending ('Loading...')",
-    "rejectedAt": "2026-12-24T11:14:33Z"
-  },
   "abc.net.au/news/2026-12-24/tony-modra-family-reflect-on-recovery-since-truck-crash/107534296": {
     "reason": "too_short: 68 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
@@ -87,29 +83,21 @@
     "reason": "too_short: 39 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
+  "abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726": {
+    "reason": "too_long: 12098 words > 4500",
+    "rejectedAt": "2026-12-28T18:45:16Z"
+  },
   "abc.net.au/news/2026-12-28/beau-greaves-first-woman-to-reach-last-16-at-world-darts-titles/107540476": {
     "reason": "too_short: 60 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
   },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
-    "rejectedAt": "2026-12-24T18:29:03Z"
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day": {
     "reason": "too_short: 6 sentences < 8",
-    "rejectedAt": "2026-12-24T18:29:03Z"
-  },
-  "bbc.co.uk/news/articles/c57448wrem4po": {
-    "reason": "too_short: 185 words < 220",
-    "rejectedAt": "2026-12-24T18:29:03Z"
-  },
-  "bbc.co.uk/news/articles/c90kk8n5yxm0o": {
-    "reason": "too_short: 195 words < 220",
-    "rejectedAt": "2026-12-24T18:29:03Z"
-  },
-  "bbc.co.uk/news/articles/cm5yy5k5ld4do": {
-    "reason": "too_short: 170 words < 220",
-    "rejectedAt": "2026-12-24T18:29:03Z"
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "bbc.co.uk/news/articles/cmx22n1ekdz3o": {
     "reason": "too_short: 190 words < 220",
@@ -118,10 +106,6 @@
   "bbc.co.uk/news/articles/cv5yye85lrrro": {
     "reason": "too_short: 167 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
-  },
-  "channelnewsasia.com/business/boj-chief-highlights-ai-key-factor-affecting-rate-hike-pace-timing-6735471": {
-    "reason": "too_short: 216 words < 220",
-    "rejectedAt": "2026-12-24T11:14:33Z"
   },
   "channelnewsasia.com/business/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-6737766": {
     "reason": "too_short: 145 words < 220",
@@ -143,29 +127,9 @@
     "reason": "too_short: 202 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
   },
-  "channelnewsasia.com/business/nippon-light-metal-kobe-steel-sign-final-deal-merge-aluminium-extrusion-businesses-6735941": {
-    "reason": "too_short: 196 words < 220",
-    "rejectedAt": "2026-12-24T11:14:33Z"
-  },
-  "channelnewsasia.com/business/nissan-shares-surge-most-in-2-years-reports-toyota-tie-up-talks-6735136": {
-    "reason": "too_short: 176 words < 220",
-    "rejectedAt": "2026-12-24T11:14:33Z"
-  },
-  "channelnewsasia.com/business/renesas-and-robotics-startup-atom-agree-develop-humanoid-robot-chips-6735766": {
-    "reason": "too_short: 178 words < 220",
-    "rejectedAt": "2026-12-24T11:14:33Z"
-  },
   "channelnewsasia.com/business/us-state-attorneys-general-urge-regulators-reject-daves-bank-charter-bid-6736471": {
     "reason": "too_short: 3 sentences < 8",
     "rejectedAt": "2026-12-24T23:58:46Z"
-  },
-  "channelnewsasia.com/business/vietnam-warns-power-shortages-in-2027-demand-surges-6735896": {
-    "reason": "too_short: 2 sentences < 8",
-    "rejectedAt": "2026-12-24T11:14:33Z"
-  },
-  "channelnewsasia.com/east-asia/china-says-us-violated-wto-obligations-6735276": {
-    "reason": "too_short: 6 sentences < 8",
-    "rejectedAt": "2026-12-24T11:14:33Z"
   },
   "channelnewsasia.com/world/hezbollah-longest-protest-beirut-airport-6737771": {
     "reason": "too_short: 175 words < 220",
@@ -187,21 +151,21 @@
     "reason": "too_short: 115 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
   },
-  "e.vnexpress.net/news/business/markets/dollar-slips-0-23-against-dong-5159683.html": {
-    "reason": "too_short: 136 words < 220",
-    "rejectedAt": "2026-12-24T18:29:03Z"
+  "e.vnexpress.net/news/business/markets/dollar-slides-against-dong-5160994.html": {
+    "reason": "too_short: 198 words < 220",
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-weakens-against-dong-5160091.html": {
     "reason": "too_short: 139 words < 220",
     "rejectedAt": "2026-12-25T05:44:09Z"
   },
-  "e.vnexpress.net/news/business/markets/gold-prices-increase-by-0-45-5159679.html": {
-    "reason": "too_short: 200 words < 220",
-    "rejectedAt": "2026-12-24T18:29:03Z"
+  "e.vnexpress.net/news/business/markets/gold-prices-decline-5160991.html": {
+    "reason": "too_short: 210 words < 220",
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
-  "e.vnexpress.net/news/business/markets/vietnam-s-gasoline-prices-rise-5159822.html": {
-    "reason": "too_short: 197 words < 220",
-    "rejectedAt": "2026-12-24T18:29:03Z"
+  "e.vnexpress.net/news/business/property/trump-international-hung-yen-complex-to-pay-462m-land-use-fees-5160901.html": {
+    "reason": "too_short: 186 words < 220",
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "e.vnexpress.net/news/life/celebrities/hong-kong-actress-and-casino-tycoon-stanley-ho-s-daughter-josie-ho-joins-thai-princess-at-private-jewelry-showcase-5158281.html": {
     "reason": "too_short: 188 words < 220",
@@ -219,13 +183,13 @@
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-26T05:08:35Z"
   },
-  "e.vnexpress.net/news/news/crime/singapore-police-fatally-shoot-indian-bus-driver-after-highway-rampage-5159560.html": {
-    "reason": "too_short: 167 words < 220",
-    "rejectedAt": "2026-12-24T11:14:33Z"
-  },
   "e.vnexpress.net/news/news/crime/south-korean-man-arrested-for-assaulting-vietnamese-student-5160428.html": {
     "reason": "too_short: 148 words < 220",
     "rejectedAt": "2026-12-26T05:08:35Z"
+  },
+  "e.vnexpress.net/news/news/cuba-president-rejects-us-justification-for-strike-says-military-ready-to-respond-5161202.html": {
+    "reason": "too_short: 6 sentences < 8",
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "e.vnexpress.net/news/news/how-might-overseas-vietnamese-with-outstanding-tax-debts-face-a-temporary-travel-ban-5159623.html": {
     "reason": "too_short: 0 words < 220",
@@ -255,9 +219,9 @@
     "reason": "too_short: 77 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "techradar.com/computing/gaming-laptops/save-usd2-260-on-this-rtx-500-laptop-hpzbook-8-g2i-has-16-core-core-ultra-7-48gb-ram-and-pcie-5-0-ssd-for-just-usd2-099-but-the-deal-ends-in-12-hours": {
-    "reason": "truncated: transcript (12 speaker cues)",
-    "rejectedAt": "2026-12-24T18:29:03Z"
+  "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
+    "reason": "too_short: 198 words < 220",
+    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
     "reason": "too_short: 163 words < 220",
