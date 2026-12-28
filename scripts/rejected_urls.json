@@ -87,6 +87,10 @@
     "reason": "too_short: 39 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
+  "abc.net.au/news/2026-12-28/beau-greaves-first-woman-to-reach-last-16-at-world-darts-titles/107540476": {
+    "reason": "too_short: 60 words < 220",
+    "rejectedAt": "2026-12-28T05:24:56Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-24T18:29:03Z"
@@ -114,14 +118,6 @@
   "bbc.co.uk/news/articles/cv5yye85lrrro": {
     "reason": "too_short: 167 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
-  },
-  "bbc.co.uk/news/articles/cwr55m6j35r9o": {
-    "reason": "too_short: 215 words < 220",
-    "rejectedAt": "2026-12-24T00:01:57Z"
-  },
-  "channelnewsasia.com/business/australias-praemiums-wealth-management-platform-hit-cyberattack-6735031": {
-    "reason": "too_short: 91 words < 220",
-    "rejectedAt": "2026-12-24T00:01:57Z"
   },
   "channelnewsasia.com/business/boj-chief-highlights-ai-key-factor-affecting-rate-hike-pace-timing-6735471": {
     "reason": "too_short: 216 words < 220",
@@ -159,10 +155,6 @@
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-24T11:14:33Z"
   },
-  "channelnewsasia.com/business/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors-6735011": {
-    "reason": "too_short: 133 words < 220",
-    "rejectedAt": "2026-12-24T00:01:57Z"
-  },
   "channelnewsasia.com/business/us-state-attorneys-general-urge-regulators-reject-daves-bank-charter-bid-6736471": {
     "reason": "too_short: 3 sentences < 8",
     "rejectedAt": "2026-12-24T23:58:46Z"
@@ -186,6 +178,10 @@
   "channelnewsasia.com/world/two-women-killed-riyadh-houthi-missile-6737761": {
     "reason": "too_short: 186 words < 220",
     "rejectedAt": "2026-12-26T19:59:04Z"
+  },
+  "e.vnexpress.net/news/business/companies/ai-powered-hack-hits-over-50-chinese-payment-firms-5160819.html": {
+    "reason": "too_short: 149 words < 220",
+    "rejectedAt": "2026-12-28T05:24:56Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-gains-over-dong-on-black-market-5160491.html": {
     "reason": "too_short: 115 words < 220",
@@ -245,7 +241,7 @@
   },
   "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
     "reason": "too_short: 137 words < 220",
-    "rejectedAt": "2026-12-24T00:01:57Z"
+    "rejectedAt": "2026-12-28T05:24:56Z"
   },
   "globalnews.ca/news/12207217/rogers-cyberattack-customer-data": {
     "reason": "too_short: 122 words < 220",
