@@ -19,10 +19,6 @@
     "reason": "truncated: abrupt ending ('Loading...')",
     "rejectedAt": "2026-12-25T15:33:07Z"
   },
-  "abc.net.au/news/2026-12-25/study-finds-earth-s-history-preserved-in-sand/107523468": {
-    "reason": "too_short: 57 words < 220",
-    "rejectedAt": "2026-12-24T23:58:46Z"
-  },
   "abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586": {
     "reason": "too_long: 6435 words > 4500",
     "rejectedAt": "2026-12-27T15:11:08Z"
@@ -91,6 +87,18 @@
     "reason": "too_short: 60 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
   },
+  "abc.net.au/news/2026-12-29/abc-sport-jim-maxwell-announces-cricket-broadcasting-retirement/107542524": {
+    "reason": "too_short: 28 words < 220",
+    "rejectedAt": "2026-12-29T02:51:04Z"
+  },
+  "abc.net.au/news/2026-12-29/bbl-brisbane-heat-adelaide-strikers-three-run-win-gabba/107542122": {
+    "reason": "too_short: 63 words < 220",
+    "rejectedAt": "2026-12-29T02:51:04Z"
+  },
+  "abc.net.au/news/2026-12-29/socceroos-coach-tony-popovic-kevin-muscat/107542058": {
+    "reason": "too_short: 65 words < 220",
+    "rejectedAt": "2026-12-29T02:51:04Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -101,7 +109,7 @@
   },
   "bbc.co.uk/news/articles/cmx22n1ekdz3o": {
     "reason": "too_short: 190 words < 220",
-    "rejectedAt": "2026-12-24T23:58:46Z"
+    "rejectedAt": "2026-12-29T02:51:04Z"
   },
   "bbc.co.uk/news/articles/cv5yye85lrrro": {
     "reason": "too_short: 167 words < 220",
@@ -127,10 +135,6 @@
     "reason": "too_short: 202 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
   },
-  "channelnewsasia.com/business/us-state-attorneys-general-urge-regulators-reject-daves-bank-charter-bid-6736471": {
-    "reason": "too_short: 3 sentences < 8",
-    "rejectedAt": "2026-12-24T23:58:46Z"
-  },
   "channelnewsasia.com/world/hezbollah-longest-protest-beirut-airport-6737771": {
     "reason": "too_short: 175 words < 220",
     "rejectedAt": "2026-12-26T19:59:04Z"
@@ -142,6 +146,10 @@
   "channelnewsasia.com/world/two-women-killed-riyadh-houthi-missile-6737761": {
     "reason": "too_short: 186 words < 220",
     "rejectedAt": "2026-12-26T19:59:04Z"
+  },
+  "channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361": {
+    "reason": "too_short: 178 words < 220",
+    "rejectedAt": "2026-12-29T02:51:04Z"
   },
   "e.vnexpress.net/news/business/companies/ai-powered-hack-hits-over-50-chinese-payment-firms-5160819.html": {
     "reason": "too_short: 149 words < 220",
@@ -218,6 +226,10 @@
   "npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news": {
     "reason": "too_short: 77 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
+  },
+  "npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease": {
+    "reason": "too_short: 118 words < 220",
+    "rejectedAt": "2026-12-29T02:51:04Z"
   },
   "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
     "reason": "too_short: 198 words < 220",
