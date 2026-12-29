@@ -15,10 +15,6 @@
     "reason": "too_short: 27 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006": {
-    "reason": "truncated: abrupt ending ('Loading...')",
-    "rejectedAt": "2026-12-25T15:33:07Z"
-  },
   "abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586": {
     "reason": "too_long: 6435 words > 4500",
     "rejectedAt": "2026-12-27T15:11:08Z"
@@ -103,6 +99,14 @@
     "reason": "too_short: 65 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
   },
+  "abc.net.au/news/2026-12-30/cricket-australia-new-zealand-boxing-day-test-cameron-green/107544404": {
+    "reason": "too_short: 59 words < 220",
+    "rejectedAt": "2026-12-29T22:04:19Z"
+  },
+  "abc.net.au/news/2026-12-30/south-africa-england-cricket-test-aiden-markram-fined/107544470": {
+    "reason": "too_short: 62 words < 220",
+    "rejectedAt": "2026-12-29T22:04:19Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -126,14 +130,6 @@
   "channelnewsasia.com/business/coinbase-says-hackers-exploited-bug-steal-corporate-cash-6737926": {
     "reason": "too_short: 193 words < 220",
     "rejectedAt": "2026-12-26T23:33:54Z"
-  },
-  "channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781": {
-    "reason": "too_short: 177 words < 220",
-    "rejectedAt": "2026-12-25T15:33:07Z"
-  },
-  "channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161": {
-    "reason": "too_short: 206 words < 220",
-    "rejectedAt": "2026-12-25T21:11:06Z"
   },
   "channelnewsasia.com/business/italys-nexi-says-card-data-relating-42000-transactions-affected-in-hack-6737161": {
     "reason": "too_short: 202 words < 220",
@@ -181,11 +177,11 @@
   },
   "e.vnexpress.net/news/life/celebrities/hong-kong-actress-and-casino-tycoon-stanley-ho-s-daughter-josie-ho-joins-thai-princess-at-private-jewelry-showcase-5158281.html": {
     "reason": "too_short: 188 words < 220",
-    "rejectedAt": "2026-12-25T21:11:06Z"
+    "rejectedAt": "2026-12-29T22:04:19Z"
   },
   "e.vnexpress.net/news/life/celebrities/malaysian-influencer-chai-ze-jun-who-went-viral-over-lamborghini-purchase-at-23-dies-in-car-crash-at-24-5158584.html": {
     "reason": "too_short: 212 words < 220",
-    "rejectedAt": "2026-12-25T21:11:06Z"
+    "rejectedAt": "2026-12-29T22:04:19Z"
   },
   "e.vnexpress.net/news/life/trend/chinese-woman-wins-praise-for-gifting-daughter-in-law-15-000-money-garland-after-childbirth-5150621.html": {
     "reason": "too_short: 163 words < 220",
@@ -238,6 +234,14 @@
   "npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease": {
     "reason": "too_short: 118 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
+  },
+  "npr.org/2026/12/29/nx-s1-6069964/the-last-working-day-for-link-the-hospital-dog": {
+    "reason": "too_short: 104 words < 220",
+    "rejectedAt": "2026-12-29T22:04:19Z"
+  },
+  "npr.org/2026/12/29/nx-s1-6084166/study-examines-the-effect-of-ice-raids-on-health-care-providers": {
+    "reason": "too_short: 60 words < 220",
+    "rejectedAt": "2026-12-29T22:04:19Z"
   },
   "npr.org/2026/12/29/nx-s1-6085436/health-economist-discusses-the-annual-influx-in-gym-memberships-in-the-new-year": {
     "reason": "too_short: 113 words < 220",
