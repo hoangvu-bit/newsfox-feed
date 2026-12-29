@@ -91,6 +91,10 @@
     "reason": "too_short: 28 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
   },
+  "abc.net.au/news/2026-12-29/australia-vs-new-zealand-boxing-day-test-live-updates-day-four/107542326": {
+    "reason": "too_long: 12542 words > 4500",
+    "rejectedAt": "2026-12-29T12:07:04Z"
+  },
   "abc.net.au/news/2026-12-29/bbl-brisbane-heat-adelaide-strikers-three-run-win-gabba/107542122": {
     "reason": "too_short: 63 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
@@ -155,6 +159,10 @@
     "reason": "too_short: 149 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
   },
+  "e.vnexpress.net/news/business/markets/dollar-gains-0-04-against-dong-5161340.html": {
+    "reason": "too_short: 160 words < 220",
+    "rejectedAt": "2026-12-29T12:07:04Z"
+  },
   "e.vnexpress.net/news/business/markets/dollar-gains-over-dong-on-black-market-5160491.html": {
     "reason": "too_short: 115 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
@@ -162,10 +170,6 @@
   "e.vnexpress.net/news/business/markets/dollar-slides-against-dong-5160994.html": {
     "reason": "too_short: 198 words < 220",
     "rejectedAt": "2026-12-28T18:45:16Z"
-  },
-  "e.vnexpress.net/news/business/markets/dollar-weakens-against-dong-5160091.html": {
-    "reason": "too_short: 139 words < 220",
-    "rejectedAt": "2026-12-25T05:44:09Z"
   },
   "e.vnexpress.net/news/business/markets/gold-prices-decline-5160991.html": {
     "reason": "too_short: 210 words < 220",
@@ -199,6 +203,10 @@
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
   },
+  "e.vnexpress.net/news/news/environment/hcmc-s-brief-year-end-chill-to-give-way-to-another-heatwave-5161408.html": {
+    "reason": "too_short: 180 words < 220",
+    "rejectedAt": "2026-12-29T12:07:04Z"
+  },
   "e.vnexpress.net/news/news/how-might-overseas-vietnamese-with-outstanding-tax-debts-face-a-temporary-travel-ban-5159623.html": {
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-26T14:45:52Z"
@@ -230,6 +238,10 @@
   "npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease": {
     "reason": "too_short: 118 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
+  },
+  "npr.org/2026/12/29/nx-s1-6085436/health-economist-discusses-the-annual-influx-in-gym-memberships-in-the-new-year": {
+    "reason": "too_short: 113 words < 220",
+    "rejectedAt": "2026-12-29T12:07:04Z"
   },
   "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
     "reason": "too_short: 198 words < 220",
