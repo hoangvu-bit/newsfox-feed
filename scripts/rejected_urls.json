@@ -39,10 +39,6 @@
     "reason": "too_long: 12699 words > 4500",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556": {
-    "reason": "truncated: abrupt ending ('Loading...')",
-    "rejectedAt": "2026-12-26T19:59:04Z"
-  },
   "abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944": {
     "reason": "too_short: 79 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
@@ -119,6 +115,18 @@
     "reason": "too_short: 41 words < 220",
     "rejectedAt": "2026-12-30T05:34:55Z"
   },
+  "abc.net.au/news/2026-12-31/bbl-sydney-thunder-perth-scorcher-tanveer-sangha-catch/107546716": {
+    "reason": "too_short: 55 words < 220",
+    "rejectedAt": "2026-12-30T21:54:49Z"
+  },
+  "abc.net.au/news/2026-12-31/cricket-black-caps-new-zealand-australia-test-series/107546752": {
+    "reason": "too_short: 41 words < 220",
+    "rejectedAt": "2026-12-30T21:54:49Z"
+  },
+  "abc.net.au/news/2026-12-31/pat-cummins-confident-in-australia-after-boxing-day-test/107546310": {
+    "reason": "too_short: 59 words < 220",
+    "rejectedAt": "2026-12-30T21:54:49Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -135,17 +143,9 @@
     "reason": "too_short: 167 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
   },
-  "channelnewsasia.com/business/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-6737766": {
-    "reason": "too_short: 145 words < 220",
-    "rejectedAt": "2026-12-26T19:59:04Z"
-  },
   "channelnewsasia.com/business/coinbase-says-hackers-exploited-bug-steal-corporate-cash-6737926": {
     "reason": "too_short: 193 words < 220",
     "rejectedAt": "2026-12-26T23:33:54Z"
-  },
-  "channelnewsasia.com/world/hezbollah-longest-protest-beirut-airport-6737771": {
-    "reason": "too_short: 175 words < 220",
-    "rejectedAt": "2026-12-26T19:59:04Z"
   },
   "channelnewsasia.com/world/russia-ukraine-prisoner-swap-us-brokered-6743301": {
     "reason": "too_short: 7 sentences < 8",
@@ -154,10 +154,6 @@
   "channelnewsasia.com/world/three-dead-greece-migrant-boat-sink-6738526": {
     "reason": "too_short: 187 words < 220",
     "rejectedAt": "2026-12-27T20:27:59Z"
-  },
-  "channelnewsasia.com/world/two-women-killed-riyadh-houthi-missile-6737761": {
-    "reason": "too_short: 186 words < 220",
-    "rejectedAt": "2026-12-26T19:59:04Z"
   },
   "channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361": {
     "reason": "too_short: 178 words < 220",
@@ -257,6 +253,6 @@
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
     "reason": "too_short: 163 words < 220",
-    "rejectedAt": "2026-12-26T19:59:04Z"
+    "rejectedAt": "2026-12-30T21:54:49Z"
   }
 }
