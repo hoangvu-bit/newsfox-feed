@@ -19,10 +19,6 @@
     "reason": "too_long: 6435 words > 4500",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-26/card-skimming-code-affected-electrolux-sites-since-september/107537944": {
-    "reason": "too_short: 77 words < 220",
-    "rejectedAt": "2026-12-26T14:45:52Z"
-  },
   "abc.net.au/news/2026-12-26/clarence-munyai-sprinter-dies-aged-28/107537544": {
     "reason": "too_short: 133 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
@@ -38,10 +34,6 @@
   "abc.net.au/news/2026-12-26/sydney-hobart-2026-live-race-start/107531270": {
     "reason": "too_long: 5613 words > 4500",
     "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-26/telstra-investigating-4g-5g-mobile-data-issue-nsw-act/107538190": {
-    "reason": "too_short: 157 words < 220",
-    "rejectedAt": "2026-12-26T14:45:52Z"
   },
   "abc.net.au/news/2026-12-27/australia-vs-new-zealand-boxing-day-test-live-updates-day-two/107534702": {
     "reason": "too_long: 12699 words > 4500",
@@ -99,6 +91,14 @@
     "reason": "too_short: 65 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
   },
+  "abc.net.au/news/2026-12-30/australia-vs-new-zealand-boxing-day-test-live-updates-day-five/107543468": {
+    "reason": "too_long: 7150 words > 4500",
+    "rejectedAt": "2026-12-30T15:53:12Z"
+  },
+  "abc.net.au/news/2026-12-30/cadibarra-wins-line-honours-in-revised-melbourne-to-hobart/107545906": {
+    "reason": "too_short: 41 words < 220",
+    "rejectedAt": "2026-12-30T15:53:12Z"
+  },
   "abc.net.au/news/2026-12-30/cricket-australia-new-zealand-boxing-day-test-cameron-green/107544404": {
     "reason": "too_short: 59 words < 220",
     "rejectedAt": "2026-12-29T22:04:19Z"
@@ -143,13 +143,13 @@
     "reason": "too_short: 193 words < 220",
     "rejectedAt": "2026-12-26T23:33:54Z"
   },
-  "channelnewsasia.com/business/italys-nexi-says-card-data-relating-42000-transactions-affected-in-hack-6737161": {
-    "reason": "too_short: 202 words < 220",
-    "rejectedAt": "2026-12-26T14:45:52Z"
-  },
   "channelnewsasia.com/world/hezbollah-longest-protest-beirut-airport-6737771": {
     "reason": "too_short: 175 words < 220",
     "rejectedAt": "2026-12-26T19:59:04Z"
+  },
+  "channelnewsasia.com/world/russia-ukraine-prisoner-swap-us-brokered-6743301": {
+    "reason": "too_short: 7 sentences < 8",
+    "rejectedAt": "2026-12-30T15:53:12Z"
   },
   "channelnewsasia.com/world/three-dead-greece-migrant-boat-sink-6738526": {
     "reason": "too_short: 187 words < 220",
@@ -171,10 +171,6 @@
     "reason": "too_short: 160 words < 220",
     "rejectedAt": "2026-12-29T12:07:04Z"
   },
-  "e.vnexpress.net/news/business/markets/dollar-gains-over-dong-on-black-market-5160491.html": {
-    "reason": "too_short: 115 words < 220",
-    "rejectedAt": "2026-12-26T14:45:52Z"
-  },
   "e.vnexpress.net/news/business/markets/dollar-slides-against-dong-5160994.html": {
     "reason": "too_short: 198 words < 220",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -186,6 +182,10 @@
   "e.vnexpress.net/news/business/property/trump-international-hung-yen-complex-to-pay-462m-land-use-fees-5160901.html": {
     "reason": "too_short: 186 words < 220",
     "rejectedAt": "2026-12-28T18:45:16Z"
+  },
+  "e.vnexpress.net/news/life/3-chinese-zodiac-signs-set-to-attract-helpful-people-in-year-of-the-fire-goat-5160880.html": {
+    "reason": "too_short: 156 words < 220",
+    "rejectedAt": "2026-12-30T15:53:12Z"
   },
   "e.vnexpress.net/news/life/celebrities/hong-kong-actress-and-casino-tycoon-stanley-ho-s-daughter-josie-ho-joins-thai-princess-at-private-jewelry-showcase-5158281.html": {
     "reason": "too_short: 188 words < 220",
@@ -207,10 +207,6 @@
     "reason": "too_short: 180 words < 220",
     "rejectedAt": "2026-12-29T12:07:04Z"
   },
-  "e.vnexpress.net/news/news/how-might-overseas-vietnamese-with-outstanding-tax-debts-face-a-temporary-travel-ban-5159623.html": {
-    "reason": "too_short: 0 words < 220",
-    "rejectedAt": "2026-12-26T14:45:52Z"
-  },
   "e.vnexpress.net/news/news/indonesia-pushes-ahead-with-first-floating-nuclear-plant-project-5160645.html": {
     "reason": "too_short: 197 words < 220",
     "rejectedAt": "2026-12-27T04:55:26Z"
@@ -222,10 +218,6 @@
   "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
     "reason": "too_short: 137 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
-  },
-  "globalnews.ca/news/12207217/rogers-cyberattack-customer-data": {
-    "reason": "too_short: 122 words < 220",
-    "rejectedAt": "2026-12-26T14:45:52Z"
   },
   "npr.org/2026/12/25/nx-s1-6091298/cases-of-flu-covid-and-rsv-are-rising-what-you-need-to-know": {
     "reason": "truncated: transcript (20 speaker cues)",
@@ -258,6 +250,10 @@
   "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
     "reason": "too_short: 198 words < 220",
     "rejectedAt": "2026-12-28T18:45:16Z"
+  },
+  "spectrum.ieee.org/special-reports/top-tech-2027": {
+    "reason": "too_short: 142 words < 220",
+    "rejectedAt": "2026-12-30T15:53:12Z"
   },
   "theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220": {
     "reason": "too_short: 163 words < 220",
