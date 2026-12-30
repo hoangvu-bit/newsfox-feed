@@ -107,6 +107,18 @@
     "reason": "too_short: 62 words < 220",
     "rejectedAt": "2026-12-29T22:04:19Z"
   },
+  "abc.net.au/news/2026-12-30/steve-smith-retirement-brought-into-focus-after-mcg/107545678": {
+    "reason": "too_short: 62 words < 220",
+    "rejectedAt": "2026-12-30T05:34:55Z"
+  },
+  "abc.net.au/news/2026-12-30/sydney-hobart-yacht-race-overall-bci-origami/107544492": {
+    "reason": "too_short: 72 words < 220",
+    "rejectedAt": "2026-12-30T05:34:55Z"
+  },
+  "abc.net.au/news/2026-12-30/wnbl-not-affected-by-recent-refereeing-controversies/107545324": {
+    "reason": "too_short: 41 words < 220",
+    "rejectedAt": "2026-12-30T05:34:55Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -187,14 +199,6 @@
     "reason": "too_short: 163 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "e.vnexpress.net/news/news/brainteaser/which-asian-country-is-home-to-the-world-s-longest-reigning-current-monarch-5159970.html": {
-    "reason": "too_short: 0 words < 220",
-    "rejectedAt": "2026-12-26T05:08:35Z"
-  },
-  "e.vnexpress.net/news/news/crime/south-korean-man-arrested-for-assaulting-vietnamese-student-5160428.html": {
-    "reason": "too_short: 148 words < 220",
-    "rejectedAt": "2026-12-26T05:08:35Z"
-  },
   "e.vnexpress.net/news/news/cuba-president-rejects-us-justification-for-strike-says-military-ready-to-respond-5161202.html": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -246,6 +250,10 @@
   "npr.org/2026/12/29/nx-s1-6085436/health-economist-discusses-the-annual-influx-in-gym-memberships-in-the-new-year": {
     "reason": "too_short: 113 words < 220",
     "rejectedAt": "2026-12-29T12:07:04Z"
+  },
+  "npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk": {
+    "reason": "too_short: 112 words < 220",
+    "rejectedAt": "2026-12-30T05:34:55Z"
   },
   "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
     "reason": "too_short: 198 words < 220",
