@@ -1,56 +1,4 @@
 {
-  "abc.net.au/news/2026-12-24/cricket-cummins-hazlewood-set-for-boxing-day-return-australia/107535142": {
-    "reason": "too_short: 66 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-24/lebron-james-nike-deal-pulls-out-futures-basketball-league/107535430": {
-    "reason": "too_short: 71 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-24/tony-modra-family-reflect-on-recovery-since-truck-crash/107534296": {
-    "reason": "too_short: 68 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-25/boxing-day-test-australia-vs-new-zealand/107534772": {
-    "reason": "too_short: 27 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586": {
-    "reason": "too_long: 6435 words > 4500",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-26/clarence-munyai-sprinter-dies-aged-28/107537544": {
-    "reason": "too_short: 133 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-26/melbourne-to-hobart-yacht-race-cancelled/107537642": {
-    "reason": "too_short: 48 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-26/nbl-advertising-stickers-gaining-unwanted-attention/107537584": {
-    "reason": "too_short: 43 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-26/sydney-hobart-2026-live-race-start/107531270": {
-    "reason": "too_long: 5613 words > 4500",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-27/australia-vs-new-zealand-boxing-day-test-live-updates-day-two/107534702": {
-    "reason": "too_long: 12699 words > 4500",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-27/craig-overton-catch-helps-melbourne-stars/107538656": {
-    "reason": "too_short: 59 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-27/england-suffer-injury-scare-joe-root-vs-south-africa/107538678": {
-    "reason": "too_short: 61 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-27/sydney-sixers-player-jafer-chohan-needs-surgery-/107539002": {
-    "reason": "too_short: 39 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
   "abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726": {
     "reason": "too_long: 12098 words > 4500",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -102,6 +50,10 @@
   "abc.net.au/news/2026-12-30/wnbl-not-affected-by-recent-refereeing-controversies/107545324": {
     "reason": "too_short: 41 words < 220",
     "rejectedAt": "2026-12-30T05:34:55Z"
+  },
+  "abc.net.au/news/2026-12-31/australia-coach-addresses-smith-retirement-speculation/106796836": {
+    "reason": "too_short: 52 words < 220",
+    "rejectedAt": "2026-12-31T16:06:21Z"
   },
   "abc.net.au/news/2026-12-31/australia-new-zealand-black-caps-scg-test-starc-renshaw/107547478": {
     "reason": "too_short: 65 words < 220",
@@ -191,10 +143,6 @@
     "reason": "too_short: 212 words < 220",
     "rejectedAt": "2026-12-29T22:04:19Z"
   },
-  "e.vnexpress.net/news/life/trend/chinese-woman-wins-praise-for-gifting-daughter-in-law-15-000-money-garland-after-childbirth-5150621.html": {
-    "reason": "too_short: 163 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
   "e.vnexpress.net/news/news/brainteaser/which-country-s-king-is-the-philippines-named-after-5161525.html": {
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-31T05:36:33Z"
@@ -214,14 +162,6 @@
   "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
     "reason": "too_short: 137 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
-  },
-  "npr.org/2026/12/25/nx-s1-6091298/cases-of-flu-covid-and-rsv-are-rising-what-you-need-to-know": {
-    "reason": "truncated: transcript (20 speaker cues)",
-    "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news": {
-    "reason": "too_short: 77 words < 220",
-    "rejectedAt": "2026-12-27T15:11:08Z"
   },
   "npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease": {
     "reason": "too_short: 118 words < 220",
