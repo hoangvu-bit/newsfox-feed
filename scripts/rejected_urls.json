@@ -39,25 +39,13 @@
     "reason": "too_long: 12699 words > 4500",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944": {
-    "reason": "too_short: 79 words < 220",
-    "rejectedAt": "2026-12-27T04:55:26Z"
-  },
   "abc.net.au/news/2026-12-27/craig-overton-catch-helps-melbourne-stars/107538656": {
     "reason": "too_short: 59 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
-  "abc.net.au/news/2026-12-27/electrolux-malicious-code-18000-customers/107538966": {
-    "reason": "too_short: 52 words < 220",
-    "rejectedAt": "2026-12-27T04:55:26Z"
-  },
   "abc.net.au/news/2026-12-27/england-suffer-injury-scare-joe-root-vs-south-africa/107538678": {
     "reason": "too_short: 61 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
-  },
-  "abc.net.au/news/2026-12-27/qld-e-bike-e-scooter-battery-fires-charging-safety-warning/107534094": {
-    "reason": "too_short: 62 words < 220",
-    "rejectedAt": "2026-12-26T23:33:54Z"
   },
   "abc.net.au/news/2026-12-27/sydney-sixers-player-jafer-chohan-needs-surgery-/107539002": {
     "reason": "too_short: 39 words < 220",
@@ -115,6 +103,10 @@
     "reason": "too_short: 41 words < 220",
     "rejectedAt": "2026-12-30T05:34:55Z"
   },
+  "abc.net.au/news/2026-12-31/australia-new-zealand-black-caps-scg-test-starc-renshaw/107547478": {
+    "reason": "too_short: 65 words < 220",
+    "rejectedAt": "2026-12-31T05:36:33Z"
+  },
   "abc.net.au/news/2026-12-31/bbl-sydney-thunder-perth-scorcher-tanveer-sangha-catch/107546716": {
     "reason": "too_short: 55 words < 220",
     "rejectedAt": "2026-12-30T21:54:49Z"
@@ -123,9 +115,21 @@
     "reason": "too_short: 41 words < 220",
     "rejectedAt": "2026-12-30T21:54:49Z"
   },
+  "abc.net.au/news/2026-12-31/melbourne-to-hobart-yacht-race-decided-by-just-59-seconds/107547844": {
+    "reason": "too_short: 37 words < 220",
+    "rejectedAt": "2026-12-31T05:36:33Z"
+  },
+  "abc.net.au/news/2026-12-31/new-zealand-online-ball-tampering-accusations-mcg/107547514": {
+    "reason": "too_short: 62 words < 220",
+    "rejectedAt": "2026-12-31T05:36:33Z"
+  },
   "abc.net.au/news/2026-12-31/pat-cummins-confident-in-australia-after-boxing-day-test/107546310": {
     "reason": "too_short: 59 words < 220",
     "rejectedAt": "2026-12-30T21:54:49Z"
+  },
+  "abc.net.au/news/2026-12-31/perth-lynx-beats-geelong-venom-wnbl/107546860": {
+    "reason": "too_short: 47 words < 220",
+    "rejectedAt": "2026-12-31T05:36:33Z"
   },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
@@ -139,13 +143,9 @@
     "reason": "too_short: 190 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
   },
-  "bbc.co.uk/news/articles/cv5yye85lrrro": {
-    "reason": "too_short: 167 words < 220",
-    "rejectedAt": "2026-12-27T04:55:26Z"
-  },
-  "channelnewsasia.com/business/coinbase-says-hackers-exploited-bug-steal-corporate-cash-6737926": {
-    "reason": "too_short: 193 words < 220",
-    "rejectedAt": "2026-12-26T23:33:54Z"
+  "channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166": {
+    "reason": "too_short: 6 sentences < 8",
+    "rejectedAt": "2026-12-31T05:36:33Z"
   },
   "channelnewsasia.com/world/russia-ukraine-prisoner-swap-us-brokered-6743301": {
     "reason": "too_short: 7 sentences < 8",
@@ -195,6 +195,10 @@
     "reason": "too_short: 163 words < 220",
     "rejectedAt": "2026-12-27T15:11:08Z"
   },
+  "e.vnexpress.net/news/news/brainteaser/which-country-s-king-is-the-philippines-named-after-5161525.html": {
+    "reason": "too_short: 0 words < 220",
+    "rejectedAt": "2026-12-31T05:36:33Z"
+  },
   "e.vnexpress.net/news/news/cuba-president-rejects-us-justification-for-strike-says-military-ready-to-respond-5161202.html": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -203,13 +207,9 @@
     "reason": "too_short: 180 words < 220",
     "rejectedAt": "2026-12-29T12:07:04Z"
   },
-  "e.vnexpress.net/news/news/indonesia-pushes-ahead-with-first-floating-nuclear-plant-project-5160645.html": {
-    "reason": "too_short: 197 words < 220",
-    "rejectedAt": "2026-12-27T04:55:26Z"
-  },
-  "e.vnexpress.net/news/news/traffic/hanoi-to-offer-23-days-of-free-bus-metro-rides-in-2027-5160647.html": {
-    "reason": "too_short: 131 words < 220",
-    "rejectedAt": "2026-12-27T04:55:26Z"
+  "e.vnexpress.net/news/news/thailand-extends-work-permits-for-more-than-2-37-million-migrant-workers-5162203.html": {
+    "reason": "too_short: 199 words < 220",
+    "rejectedAt": "2026-12-31T05:36:33Z"
   },
   "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
     "reason": "too_short: 137 words < 220",
