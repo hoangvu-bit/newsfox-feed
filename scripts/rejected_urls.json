@@ -3,10 +3,6 @@
     "reason": "too_long: 12098 words > 4500",
     "rejectedAt": "2026-12-28T18:45:16Z"
   },
-  "abc.net.au/news/2026-12-28/beau-greaves-first-woman-to-reach-last-16-at-world-darts-titles/107540476": {
-    "reason": "too_short: 60 words < 220",
-    "rejectedAt": "2026-12-28T05:24:56Z"
-  },
   "abc.net.au/news/2026-12-29/abc-sport-jim-maxwell-announces-cricket-broadcasting-retirement/107542524": {
     "reason": "too_short: 28 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
@@ -83,13 +79,33 @@
     "reason": "too_short: 47 words < 220",
     "rejectedAt": "2026-12-31T05:36:33Z"
   },
+  "abc.net.au/news/2027-01-01/alex-de-minaur-begins-2027-against-argentine-in-brisbane/107550442": {
+    "reason": "too_short: 45 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
+  },
+  "abc.net.au/news/2027-01-01/anthony-albanese-praises-terrific-pat-cummins/107550476": {
+    "reason": "too_short: 57 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
+  },
+  "abc.net.au/news/2027-01-01/australia-men-and-women-qualify-cricket-la-olympics/107550078": {
+    "reason": "too_short: 54 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
+  },
   "abc.net.au/news/2027-01-01/bbl-adelaide-strikers-melbourne-stars-ben-stokes-new-years-eve/107549078": {
     "reason": "too_short: 62 words < 220",
     "rejectedAt": "2027-01-01T01:16:50Z"
   },
+  "abc.net.au/news/2027-01-01/carlton-legend-rod-ashman-dies-aged-72/107550460": {
+    "reason": "too_short: 184 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
+  },
   "abc.net.au/news/2027-01-01/iga-%C5%9Bwi%C4%85tek-begins-australian-open-preparation-brisbane/107548596": {
     "reason": "too_short: 60 words < 220",
     "rejectedAt": "2027-01-01T01:16:50Z"
+  },
+  "abc.net.au/news/2027-01-01/mitchell-starc-set-to-stop-playing-white-ball-cricket/107549976": {
+    "reason": "too_short: 61 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
   },
   "abc.net.au/news/2027-01-01/tony-popovic-south-korea/107548838": {
     "reason": "too_short: 72 words < 220",
@@ -115,6 +131,10 @@
     "reason": "too_short: 190 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
   },
+  "bbc.co.uk/news/articles/crgjj845g0ewo": {
+    "reason": "too_short: 32 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
+  },
   "channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-31T05:36:33Z"
@@ -126,10 +146,6 @@
   "channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
-  },
-  "e.vnexpress.net/news/business/companies/ai-powered-hack-hits-over-50-chinese-payment-firms-5160819.html": {
-    "reason": "too_short: 149 words < 220",
-    "rejectedAt": "2026-12-28T05:24:56Z"
   },
   "e.vnexpress.net/news/business/companies/billionaire-pham-nhat-vuong-s-eldest-son-named-ceo-of-property-developer-5162377.html": {
     "reason": "too_short: 163 words < 220",
@@ -163,6 +179,10 @@
     "reason": "too_short: 212 words < 220",
     "rejectedAt": "2026-12-29T22:04:19Z"
   },
+  "e.vnexpress.net/news/life/trend/singapore-funeral-company-provides-free-services-for-malaysian-man-21-found-dead-at-sea-5162650.html": {
+    "reason": "too_short: 183 words < 220",
+    "rejectedAt": "2027-01-01T12:19:39Z"
+  },
   "e.vnexpress.net/news/news/brainteaser/which-country-s-king-is-the-philippines-named-after-5161525.html": {
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-31T05:36:33Z"
@@ -178,10 +198,6 @@
   "e.vnexpress.net/news/news/thailand-extends-work-permits-for-more-than-2-37-million-migrant-workers-5162203.html": {
     "reason": "too_short: 199 words < 220",
     "rejectedAt": "2026-12-31T05:36:33Z"
-  },
-  "globalnews.ca/news/12205113/cohere-merger-german-ai-company": {
-    "reason": "too_short: 137 words < 220",
-    "rejectedAt": "2026-12-28T05:24:56Z"
   },
   "globalnews.ca/news/12211288/mers-spread-china": {
     "reason": "too_short: 165 words < 220",
