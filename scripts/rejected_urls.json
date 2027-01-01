@@ -1,8 +1,4 @@
 {
-  "abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726": {
-    "reason": "too_long: 12098 words > 4500",
-    "rejectedAt": "2026-12-28T18:45:16Z"
-  },
   "abc.net.au/news/2026-12-29/abc-sport-jim-maxwell-announces-cricket-broadcasting-retirement/107542524": {
     "reason": "too_short: 28 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
@@ -115,13 +111,17 @@
     "reason": "too_short: 48 words < 220",
     "rejectedAt": "2027-01-01T01:16:50Z"
   },
+  "abc.net.au/news/2027-01-02/heat-goes-top-of-bbl-as-hobart-suffers-injury-blow/107550974": {
+    "reason": "too_short: 64 words < 220",
+    "rejectedAt": "2027-01-01T22:00:29Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
-    "rejectedAt": "2026-12-28T18:45:16Z"
+    "rejectedAt": "2027-01-01T22:00:29Z"
   },
   "arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day": {
     "reason": "too_short: 6 sentences < 8",
-    "rejectedAt": "2026-12-28T18:45:16Z"
+    "rejectedAt": "2027-01-01T22:00:29Z"
   },
   "bbc.co.uk/news/articles/cmwyynz2qyvlo": {
     "reason": "too_short: 217 words < 220",
@@ -155,18 +155,6 @@
     "reason": "too_short: 160 words < 220",
     "rejectedAt": "2026-12-29T12:07:04Z"
   },
-  "e.vnexpress.net/news/business/markets/dollar-slides-against-dong-5160994.html": {
-    "reason": "too_short: 198 words < 220",
-    "rejectedAt": "2026-12-28T18:45:16Z"
-  },
-  "e.vnexpress.net/news/business/markets/gold-prices-decline-5160991.html": {
-    "reason": "too_short: 210 words < 220",
-    "rejectedAt": "2026-12-28T18:45:16Z"
-  },
-  "e.vnexpress.net/news/business/property/trump-international-hung-yen-complex-to-pay-462m-land-use-fees-5160901.html": {
-    "reason": "too_short: 186 words < 220",
-    "rejectedAt": "2026-12-28T18:45:16Z"
-  },
   "e.vnexpress.net/news/life/3-chinese-zodiac-signs-set-to-attract-helpful-people-in-year-of-the-fire-goat-5160880.html": {
     "reason": "too_short: 156 words < 220",
     "rejectedAt": "2026-12-30T15:53:12Z"
@@ -186,10 +174,6 @@
   "e.vnexpress.net/news/news/brainteaser/which-country-s-king-is-the-philippines-named-after-5161525.html": {
     "reason": "too_short: 0 words < 220",
     "rejectedAt": "2026-12-31T05:36:33Z"
-  },
-  "e.vnexpress.net/news/news/cuba-president-rejects-us-justification-for-strike-says-military-ready-to-respond-5161202.html": {
-    "reason": "too_short: 6 sentences < 8",
-    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "e.vnexpress.net/news/news/environment/hcmc-s-brief-year-end-chill-to-give-way-to-another-heatwave-5161408.html": {
     "reason": "too_short: 180 words < 220",
@@ -230,10 +214,6 @@
   "npr.org/2026/12/30/nx-s1-6062500/with-few-federal-or-state-rules-on-kratom-counties-make-their-own": {
     "reason": "too_short: 94 words < 220",
     "rejectedAt": "2027-01-01T01:16:50Z"
-  },
-  "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
-    "reason": "too_short: 198 words < 220",
-    "rejectedAt": "2026-12-28T18:45:16Z"
   },
   "spectrum.ieee.org/special-reports/top-tech-2027": {
     "reason": "too_short: 142 words < 220",
