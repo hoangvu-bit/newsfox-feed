@@ -83,6 +83,22 @@
     "reason": "too_short: 47 words < 220",
     "rejectedAt": "2026-12-31T05:36:33Z"
   },
+  "abc.net.au/news/2027-01-01/bbl-adelaide-strikers-melbourne-stars-ben-stokes-new-years-eve/107549078": {
+    "reason": "too_short: 62 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
+  },
+  "abc.net.au/news/2027-01-01/iga-%C5%9Bwi%C4%85tek-begins-australian-open-preparation-brisbane/107548596": {
+    "reason": "too_short: 60 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
+  },
+  "abc.net.au/news/2027-01-01/tony-popovic-south-korea/107548838": {
+    "reason": "too_short: 72 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
+  },
+  "abc.net.au/news/2027-01-01/wnbl-basketball-bendigo-spirit-townsville-fire/107549190": {
+    "reason": "too_short: 48 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
+  },
   "arstechnica.com/information-technology/2026/11/backblaze-explains-why-its-sharing-customer-information-with-advertisers": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
@@ -90,6 +106,10 @@
   "arstechnica.com/tech-policy/2026/11/shareholders-sue-intel-its-ceo-and-cfo-after-stock-drops-28-6-percent-in-one-day": {
     "reason": "too_short: 6 sentences < 8",
     "rejectedAt": "2026-12-28T18:45:16Z"
+  },
+  "bbc.co.uk/news/articles/cmwyynz2qyvlo": {
+    "reason": "too_short: 217 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
   },
   "bbc.co.uk/news/articles/cmx22n1ekdz3o": {
     "reason": "too_short: 190 words < 220",
@@ -103,10 +123,6 @@
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-30T15:53:12Z"
   },
-  "channelnewsasia.com/world/three-dead-greece-migrant-boat-sink-6738526": {
-    "reason": "too_short: 187 words < 220",
-    "rejectedAt": "2026-12-27T20:27:59Z"
-  },
   "channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361": {
     "reason": "too_short: 178 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
@@ -114,6 +130,10 @@
   "e.vnexpress.net/news/business/companies/ai-powered-hack-hits-over-50-chinese-payment-firms-5160819.html": {
     "reason": "too_short: 149 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
+  },
+  "e.vnexpress.net/news/business/companies/billionaire-pham-nhat-vuong-s-eldest-son-named-ceo-of-property-developer-5162377.html": {
+    "reason": "too_short: 163 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
   },
   "e.vnexpress.net/news/business/markets/dollar-gains-0-04-against-dong-5161340.html": {
     "reason": "too_short: 160 words < 220",
@@ -163,6 +183,14 @@
     "reason": "too_short: 137 words < 220",
     "rejectedAt": "2026-12-28T05:24:56Z"
   },
+  "globalnews.ca/news/12211288/mers-spread-china": {
+    "reason": "too_short: 165 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
+  },
+  "globalnews.ca/news/12211328/france-id-passport-website-hack": {
+    "reason": "too_short: 157 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
+  },
   "npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease": {
     "reason": "too_short: 118 words < 220",
     "rejectedAt": "2026-12-29T02:51:04Z"
@@ -182,6 +210,10 @@
   "npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk": {
     "reason": "too_short: 112 words < 220",
     "rejectedAt": "2026-12-30T05:34:55Z"
+  },
+  "npr.org/2026/12/30/nx-s1-6062500/with-few-federal-or-state-rules-on-kratom-counties-make-their-own": {
+    "reason": "too_short: 94 words < 220",
+    "rejectedAt": "2027-01-01T01:16:50Z"
   },
   "space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026": {
     "reason": "too_short: 198 words < 220",
