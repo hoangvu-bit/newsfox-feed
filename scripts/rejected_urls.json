@@ -1,19 +1,7 @@
 {
-  "abc.net.au/news/2026-12-29/abc-sport-jim-maxwell-announces-cricket-broadcasting-retirement/107542524": {
-    "reason": "too_short: 28 words < 220",
-    "rejectedAt": "2026-12-29T02:51:04Z"
-  },
   "abc.net.au/news/2026-12-29/australia-vs-new-zealand-boxing-day-test-live-updates-day-four/107542326": {
     "reason": "too_long: 12542 words > 4500",
     "rejectedAt": "2026-12-29T12:07:04Z"
-  },
-  "abc.net.au/news/2026-12-29/bbl-brisbane-heat-adelaide-strikers-three-run-win-gabba/107542122": {
-    "reason": "too_short: 63 words < 220",
-    "rejectedAt": "2026-12-29T02:51:04Z"
-  },
-  "abc.net.au/news/2026-12-29/socceroos-coach-tony-popovic-kevin-muscat/107542058": {
-    "reason": "too_short: 65 words < 220",
-    "rejectedAt": "2026-12-29T02:51:04Z"
   },
   "abc.net.au/news/2026-12-30/australia-vs-new-zealand-boxing-day-test-live-updates-day-five/107543468": {
     "reason": "too_long: 7150 words > 4500",
@@ -127,10 +115,6 @@
     "reason": "too_short: 217 words < 220",
     "rejectedAt": "2027-01-01T01:16:50Z"
   },
-  "bbc.co.uk/news/articles/cmx22n1ekdz3o": {
-    "reason": "too_short: 190 words < 220",
-    "rejectedAt": "2026-12-29T02:51:04Z"
-  },
   "bbc.co.uk/news/articles/crgjj845g0ewo": {
     "reason": "too_short: 32 words < 220",
     "rejectedAt": "2027-01-01T12:19:39Z"
@@ -142,10 +126,6 @@
   "channelnewsasia.com/world/russia-ukraine-prisoner-swap-us-brokered-6743301": {
     "reason": "too_short: 7 sentences < 8",
     "rejectedAt": "2026-12-30T15:53:12Z"
-  },
-  "channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361": {
-    "reason": "too_short: 178 words < 220",
-    "rejectedAt": "2026-12-29T02:51:04Z"
   },
   "e.vnexpress.net/news/business/companies/billionaire-pham-nhat-vuong-s-eldest-son-named-ceo-of-property-developer-5162377.html": {
     "reason": "too_short: 163 words < 220",
@@ -193,7 +173,7 @@
   },
   "npr.org/2026/12/28/nx-s1-6019546-e1/new-blood-test-can-detect-changes-associated-with-alzheimers-disease": {
     "reason": "too_short: 118 words < 220",
-    "rejectedAt": "2026-12-29T02:51:04Z"
+    "rejectedAt": "2027-01-02T05:26:04Z"
   },
   "npr.org/2026/12/29/nx-s1-6069964/the-last-working-day-for-link-the-hospital-dog": {
     "reason": "too_short: 104 words < 220",
